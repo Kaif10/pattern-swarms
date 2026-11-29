@@ -28,6 +28,36 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 > [!TIP]
 > **Interactive explorer.** [`docs/explorer/index.html`](docs/explorer/index.html) plays every walkthrough step by step, with play and pause controls, clickable agents and a side-by-side compare view. GitHub can't run it inside a README, so download the file and open it in a browser, or run `uv run python -m http.server -d docs/explorer`. It is built from the same storyboards as the animations; see [docs/explorer/README.md](docs/explorer/README.md).
 
+## Pilot results
+
+> [!WARNING]
+> **Not a ranking, and not each architecture's real capability.** One run per architecture per task, with OpenAI's smallest model (`gpt-5-nano`) at low reasoning effort, on four small tasks, for $0.224 in total. The architectures were built and reported on with frontier models, often on tasks lasting hours or days, so a cheap model on minute-long tasks understates what they can do. It particularly hurts designs that pass work between many agents, because every hand-off is another chance for a weak model to fail. Read these numbers as "everything runs end to end, and here is what each costs", not as which architecture is best.
+
+| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens vs baseline | $ per run |
+|---|---|---|---|---|---|---|---|
+| [claim_board](patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 10.8× | 0.0105 |
+| [dual_ledger](patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 10.0× | 0.0072 |
+| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 6.9× | 0.0074 |
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 1.1× | 0.0011 |
+| [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 6.9× | 0.0041 |
+| [**single_agent** (baseline)](patterns/single_agent/README.md) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 1.0× | 0.0008 |
+| [agent_teams](patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 6.8× | 0.0046 |
+| [tournament_evolution](patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 8.9× | 0.0096 |
+| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 5.9× | 0.0028 |
+| [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 3.6× | 0.0022 |
+
+Scores run from 0 to 1. The tasks are the four of seven where the single agent did not already score 1.00 in a calibration sweep.
+
+**How noisy one run is.** The single agent scored 0.93 and then 0.00 on the identical scheduling task, an hour apart. Gaps of this size between single runs are within the noise.
+
+**What the traces show:**
+- **Agents claiming work they didn't do.** Most zeros on `code_impl` are agents stating they wrote `solution.py` when nothing was written. No architecture's review step caught it.
+- **A wrong tournament winner.** `tournament_evolution` had three candidates with working code but crowned one that had written nothing.
+- **Handoffs that rarely happened.** In `swarm_handoff`, the first agent usually answered on its own, so it behaved almost exactly like the single agent.
+- **Crafting.** Only `dual_ledger` solved the strictly sequential crafting task.
+
+Full write-up, costs, raw data and how to reproduce: [docs/RESULTS.md](docs/RESULTS.md). Getting representative results needs a strong model and the full protocol in [docs/PLAN.md](docs/PLAN.md) (5 instances per task, 3 repeats each).
+
 ## The architectures
 
 How architectures were chosen: a lab, company or engineer built it, used it on real work, and published how it works. The baseline is [`single_agent`](patterns/single_agent/README.md), one agent in a tool loop with the four workspace tools. Every architecture is measured against it on the same task instances.

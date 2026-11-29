@@ -54,7 +54,9 @@ The single agent ran the identical `scheduling` instance twice: in the calibrati
 - Typical cost with this model: about $0.001 per run for the single agent, and roughly $0.002 to $0.011 for the multi-agent architectures, which used about 4 to 11 times the baseline's tokens.
 - A recurring failure with this model at low effort: agents stating they did work that is not in the workspace. Architectures that hand work between agents gave this failure more places to occur, and none of their review steps caught it in these runs.
 
-**Does not show:** which architecture is better. Differences of this size between single runs are within run-to-run noise. The protocol in [PLAN.md](PLAN.md) (5 seeds, 3 repeats, paired comparison against the baseline) is what can answer that, and it needs a larger budget or a cheaper path to many runs.
+**Does not show:** what each architecture can do as its authors built it. The model is OpenAI's smallest, run at low reasoning effort. The sources built and reported on their systems with frontier models (Anthropic with Opus and Sonnet, Microsoft with o1 for some agents, Cursor with a model chosen per role), and some say outright that their design depends on strong models: Cognition reports its "smart friend" setup failed with a weak primary model. Most failures here were model failures, such as claiming work that was never done, and designs that pass work between many agents give such failures more places to happen. The tasks also take minutes, while several of these systems were built for work lasting hours or days, where coordination has room to pay off.
+
+It also does not show which architecture is better. Differences of this size between single runs are within run-to-run noise. The protocol in [PLAN.md](PLAN.md) (5 seeds, 3 repeats, paired comparison against the baseline) is what can answer that, and it needs a larger budget or a cheaper path to many runs.
 
 ## Reproduce
 
