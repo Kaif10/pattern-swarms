@@ -1,68 +1,56 @@
 # Architectures under test
 
-One baseline and five swarm architectures. Selection rule: a leading lab or engineer **built it, ran it on real work, and published what happened**. Designs that exist only as a framework feature, a tutorial or an untested proposal were left out.
+One baseline and nine multi-agent architectures. Selection rule: a leading lab, company or engineer **built it, used it on real work, and published how it works**. Some publish measured results and some publish only design guidance; the column below says which, so the benchmark can supply the evidence that is missing.
 
-Figures below came through a summarising fetch tool in November 2026. **Re-check a number against its source before quoting it elsewhere.**
+Each pattern folder has a `SOURCE.md` with the full provenance: every mechanism matched to a quote from the source, every parameter marked as either from the source or our choice, every deviation with its reason, and what could not be verified. Except where `SOURCE.md` says otherwise, quotes there come from the raw source pages, downloaded and read in full.
 
 ## The baseline
 
-**`single_agent`**: one agent in a tool loop. Every swarm is measured against it on the same instances.
+**`single_agent`**: one agent in a tool loop. Every architecture is measured against it on the same instances.
 
-## The five
+## The nine
 
-### 1. `orchestrator_workers`: Anthropic
-A lead agent decides at run time what to hand to fresh-context workers, and keeps its own tools.
-
-- **Source:** [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system); pattern defined in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). OpenAI's agents-as-tools and LangGraph's supervisor are the same shape.
-- **Reported:** beat a single agent by 90.2% on Anthropic's internal research eval, at roughly 15× the tokens of chat. They call it a poor fit for tightly coupled work, including most coding.
-
-### 2. `planner_worker_judge`: Cursor
-Planners explore and emit tasks but never implement; large tasks go to sub-planners. Workers each take one task and do not coordinate. A judge verifies at the end of each cycle, and the next cycle starts with a fresh planner.
-
-- **Source:** [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents); Simon Willison's [interview on FastRender](https://simonwillison.net/2026/Jan/23/fastrender/).
-- **Reported:** built a browser of over a million lines in about a week with hundreds of concurrent agents. They tried an integrator role and removed it as a bottleneck, and they tried flat peer coordination first and abandoned it (see 3).
-
-### 3. `claim_board`: Nicholas Carlini, Anthropic
-Identical agents, no leader. The only coordination is claiming items on a shared board, so two agents never take the same one.
-
-- **Source:** [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) (the original used lock files committed to a shared git repo).
-- **Reported:** 16 agents, about 2,000 sessions and just under $20k produced a 100k-line Rust C compiler passing about 99% of compiler test suites.
-- **Counter-evidence:** Cursor reports the same flat shape collapsing: "twenty agents would slow down to the effective throughput of two or three". This pattern is here to see which account holds on which tasks.
-
-### 4. `dual_ledger`: Microsoft Research
-An orchestrator keeps a task ledger (facts, guesses, plan) and writes a progress ledger every step (done? progressing? looping? who next?). A stall counter triggers rewriting the facts and the plan.
-
-- **Source:** [Magentic-One](https://arxiv.org/abs/2411.04468).
-- **Reported:** 38.0% on GAIA, 27.7% on AssistantBench, 32.8% on WebArena. Replacing the ledgers with a plain group chat cut GAIA validation performance by about 31%.
-
-### 5. `tournament_evolution`: Google DeepMind
-A population of candidate solutions is ranked by pairwise matches (Elo); the best are evolved using the judges' critiques, then ranked again.
-
-- **Source:** [AI co-scientist](https://arxiv.org/abs/2502.18864).
-- **Reported:** quality kept rising with compute across 203 research goals; top-ranked answers reached 78.4% on GPQA diamond; domain experts preferred its outputs.
-
-## How they differ
-
-| | Who decides the split | When | Do agents share a workspace | What ends the run |
+| # | Pattern | Built by | Source | Published evidence |
 |---|---|---|---|---|
-| `orchestrator_workers` | the lead | as it goes | yes | the lead |
-| `planner_worker_judge` | planners | fresh each cycle | yes | a judge |
-| `claim_board` | each agent for itself | as it goes | yes | nothing left to claim |
-| `dual_ledger` | the orchestrator | every step | yes | the orchestrator |
-| `tournament_evolution` | no split: whole solutions compete | n/a | no, one copy each | the ranking |
+| 1 | `orchestrator_workers` | Anthropic | [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) and the example prompts it links to | internal eval results |
+| 2 | `planner_worker_judge` | Cursor | [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) | case study (a browser) |
+| 3 | `claim_board` | Nicholas Carlini, Anthropic | [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler) | case study (a C compiler) |
+| 4 | `dual_ledger` | Microsoft Research | [Magentic-One](https://arxiv.org/abs/2411.04468) and its open-source code | benchmark results and ablations |
+| 5 | `tournament_evolution` | Google | [AI co-scientist](https://arxiv.org/abs/2502.18864) (v1 and v2) | benchmark and expert evaluations |
+| 6 | `agent_teams` | Anthropic | [Claude Code agent teams docs](https://code.claude.com/docs/en/agent-teams) | none: design guidance only, marked experimental |
+| 7 | `planner_generator_evaluator` | Anthropic | [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) | case studies (two app builds) |
+| 8 | `single_writer_reviewer` | Cognition | [Don't build multi-agents](https://cognition.com/blog/dont-build-multi-agents) and [Multi-agents: what's actually working](https://cognition.com/blog/multi-agents-working) | production statistics for the reviewer |
+| 9 | `swarm_handoff` | OpenAI | [Swarm](https://github.com/openai/swarm), [Agents SDK handoffs](https://openai.github.io/openai-agents-python/handoffs/), benchmarked by [LangChain](https://www.langchain.com/blog/benchmarking-multi-agent-architectures) | third-party benchmark (charts only) |
+
+## How each works
+
+1. **`orchestrator_workers`**: a lead agent plans, saves the plan to memory, and spawns subagents in parallel with structured briefs (objective, output format, tools and sources, boundaries), scaling the number to the task's complexity. It synthesises their condensed reports, decides whether another round is needed, and writes the answer itself.
+2. **`planner_worker_judge`**: planners explore and create tasks, recursively spawning sub-planners, and never implement. Workers each take one task, see only that task, don't coordinate, and resolve collisions themselves. There is no integrator. A judge decides whether to continue; each new cycle starts fresh, with only the codebase carried over.
+3. **`claim_board`**: identical agents with no leader, each in a fresh clone of a shared git repo, restarted in a loop with the same prompt. They claim work by pushing lock files; git rejects a conflicting push. They pull, merge, push and release the lock, and keep notes in progress files.
+4. **`dual_ledger`**: an orchestrator writes a task ledger (facts given, to look up, to derive, educated guesses, plan) and answers a five-question progress ledger every step to pick the next specialist: FileSurfer (reads files), Coder (writes code, cannot run it) or ComputerTerminal (runs it). When it stalls more than twice it rewrites facts and plan and every agent's context is cleared. The prompts are Microsoft's own.
+5. **`tournament_evolution`**: a supervisor runs Generation, Reflection, Ranking, Proximity, Evolution and Meta-review agents over a population of whole solutions. Candidates are reviewed, then ranked by Elo, with debates for top candidates and similar opponents paired. The best are evolved into new candidates that must compete, and meta-review feedback goes into every agent's next round. The highest Elo wins.
+6. **`agent_teams`**: a lead spawns teammates who start with only the lead's prompt. They share a task list with dependencies, claim unblocked tasks under a lock, and message each other directly. Idle teammates are woken by messages, and the lead is notified when they go idle.
+7. **`planner_generator_evaluator`**: a planner expands the task into an ambitious spec. A generator builds it in one continuous session. A sceptical evaluator exercises the result and scores each criterion against a hard threshold; any failure sends it back for another build. Handoffs go through files. This is the article's later, simplified version, which removed sprints and sprint contracts.
+8. **`single_writer_reviewer`**: one writer owns every change. It may consult read-only helpers, one at a time. A fresh reviewer that has never seen the task or the writer's reasoning reviews only the diff, and the writer filters the findings against its own context before fixing.
+9. **`swarm_handoff`**: no supervisor. The active agent calls a `transfer_to_<agent>` tool, and the receiving agent continues the identical conversation history. The agent that replies without handing off gives the answer.
+
+## Limits that apply across the board
+
+- **One model for every agent.** Several sources pair models (Anthropic's research system used Opus as lead and Sonnet as workers; Cursor picks a model per role; Magentic-One used o1 for some agents). The benchmark uses one model everywhere, so these are tested without that advantage.
+- **Same four tools for every agent** (list, read, write files; run Python), or a subset. Web browsing, Playwright, containers and domain tools are mapped to these or left out. This matters most for `swarm_handoff`, whose sources define specialists partly by giving them different tools.
+- **Scaled down.** Systems that ran for hours or days with tens to thousands of agents run here for minutes with a handful. Every cap is recorded in each `SOURCE.md` as our choice.
+- **A final-answer step** is added where the source has none, labelled "benchmark adapter".
 
 ## Considered and left out
 
-Seventeen other patterns were built and then removed to keep the comparison focused. They are in git history (commit `552806b`) if any is wanted back: self-consistency, Reflexion, tree search, mixture-of-agents, planner-executor, plan-execute-replan, hierarchical, evaluator-optimizer, debate, vote-or-revise, blackboard, pipeline, parallel fan-out, peer handoff, session relay, dynamic team, cascade.
-
-Two with real provenance that narrowly missed the five:
-- **Peer handoff** ([OpenAI Swarm](https://github.com/openai/swarm)): OpenAI describes Swarm as educational, and it is a routing pattern more than a way to divide work.
-- **Advisor / executor** ([Anthropic](https://claude.com/blog/the-advisor-strategy)): a weak model consulting a strong one, so it cannot be tested when every agent runs the same model.
+- **Advisor / executor** ([Anthropic](https://claude.com/blog/the-advisor-strategy)) and Cognition's **smart friend**: both depend on a weaker model consulting a stronger one, which the one-model rule excludes.
+- **Seventeen generic patterns** (debate, self-consistency, Reflexion, tree search, mixture-of-agents, blackboard, pipeline and others) were built first and removed to keep the comparison to architectures with real-world provenance. They are in git history at commit `552806b`.
 
 ## What the literature says to expect
 
-Claims to test, not conclusions.
+Claims to test, not conclusions. Figures came through a summarising tool; check them against the source before quoting.
 
-- A Google/DeepMind study of 260 configurations ([arXiv 2512.08296](https://arxiv.org/abs/2512.08296)) reports multi-agent systems averaging about the same as a single agent overall: large gains on work that splits into parallel parts, losses of 39-70% on strictly sequential planning.
-- Several papers find that much of the reported gain from multi-agent methods is matched by simply sampling the single agent several times ([2311.17371](https://arxiv.org/abs/2311.17371), [2502.08788](https://arxiv.org/abs/2502.08788)). This benchmark no longer includes that comparison; see the note in `PLAN.md`.
-- The MAST study ([arXiv 2503.13657](https://arxiv.org/abs/2503.13657)) catalogues how multi-agent systems fail: repeated steps, not knowing when to stop, ignoring another agent's input, and missing or wrong verification are the common ones.
+- A Google/DeepMind study of 260 configurations ([arXiv 2512.08296](https://arxiv.org/abs/2512.08296)) reports multi-agent systems averaging about the same as a single agent overall, with large gains on work that splits into parallel parts and losses on strictly sequential planning.
+- Several papers find that much of the reported gain from multi-agent methods is matched by sampling the single agent several times ([2311.17371](https://arxiv.org/abs/2311.17371), [2502.08788](https://arxiv.org/abs/2502.08788)). This benchmark has no such comparison; see `PLAN.md`.
+- The MAST study ([arXiv 2503.13657](https://arxiv.org/abs/2503.13657)) catalogues how multi-agent systems fail: repeated steps, not knowing when to stop, ignoring another agent's input, and missing or wrong verification.
+- Carlini reports a leaderless swarm succeeding; Cursor reports the same flat shape failing at scale and replaced it with planners and workers. Patterns 2 and 3 test both.

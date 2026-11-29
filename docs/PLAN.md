@@ -2,12 +2,12 @@
 
 ## Question
 
-Of the five swarm architectures that leading labs have built and reported on, which hold up across many kinds of task, and is the gain over a single agent worth the tokens, when every agent uses the same model and the same harness?
+Of nine multi-agent architectures that leading labs and companies have built and published, which hold up across many kinds of task, and is the gain over a single agent worth the tokens, when every agent uses the same model and the same harness?
 
 ## Fairness rules (enforced in code)
 
 1. **One model, one effort level** for every agent in every pattern. `Context.complete` is the only path to the model; a test asserts no pattern can vary it.
-2. **Same tools.** Every agent gets the same four workspace tools (`list_files`, `read_file`, `write_file`, `run_python`). Patterns may add coordination tools only (delegate, board).
+2. **Same tools.** Every agent gets the same four workspace tools (`list_files`, `read_file`, `write_file`, `run_python`). Patterns may add coordination tools only (delegate, handoff, task list, mailbox, git sync).
 3. **Same token cap per run**, counted from actual usage, not requested limits. A run that exceeds it is stopped and graded on what is in the workspace.
 4. **No model fallback.** A refused request is recorded, not silently served by another model.
 5. **Deterministic grading.** Hidden tests, exact answers or a simulator. No LLM decides a score.
@@ -16,7 +16,7 @@ Of the five swarm architectures that leading labs have built and reported on, wh
 
 Known gap: prompts were written once by hand and not tuned per pattern. One paper (MASS) finds prompt quality can matter more than topology, so a prompt-sensitivity check is in phase 3.
 
-Known gap: there is no "same tokens, no teamwork" comparison (for example, sampling the single agent several times and picking one). It was removed to keep the set to five. Without it, a swarm that beats the baseline may be winning only because it spent more tokens; the `× baseline tokens` and `score per 100k tokens` columns are the partial check on that.
+Known gap: there is no "same tokens, no teamwork" comparison (for example, sampling the single agent several times and picking one). It was removed to keep the set to architectures with real-world provenance. Without it, a swarm that beats the baseline may be winning only because it spent more tokens; the `× baseline tokens` and `score per 100k tokens` columns are the partial check on that.
 
 ## Task suite
 
@@ -56,14 +56,14 @@ Every run also writes a full trace (each model call and tool call, per agent) fo
 ## Protocol
 
 1. **Pilot** (cheap): all patterns, 1 seed, difficulty 1, 1 repeat. Purpose: find broken prompts and calibrate difficulty, not rank anything. If `single_agent` scores near 1.0 on a family, raise that family's difficulty until it does not, because nothing can be learned from a saturated task.
-2. **Main run**: 6 patterns × 7 families × 5 seeds × 3 repeats = 630 runs. Analyse paired differences against `single_agent`.
+2. **Main run**: 10 patterns × 7 families × 5 seeds × 3 repeats = 1,050 runs. Analyse paired differences against `single_agent`.
 3. **Budget sweep**: rerun the top patterns at 2-3 token caps, since published single-agent advantages depend on the budget.
-4. **Claim only large effects.** With 35 instances the interval on a score is roughly ±0.1-0.15, and five patterns are compared against the baseline at once, so small differences are noise until the suite is larger.
+4. **Claim only large effects.** With 35 instances the interval on a score is roughly ±0.1-0.15, and nine patterns are compared against the baseline at once, so small differences are noise until the suite is larger.
 
 ## Phases
 
 - [x] **1. Harness**: context, agent loop, workspace forking, budget, tracing, offline stub model, runner, leaderboard.
-- [x] **1. Patterns**: the baseline and five swarms. See `ARCHITECTURES.md`.
+- [x] **1. Patterns**: the baseline and nine architectures, each rebuilt against its primary source by a dedicated agent, with provenance in its folder's `SOURCE.md`. See `ARCHITECTURES.md`.
 - [x] **1. Tasks**: 7 generated families with tested graders.
 - [ ] **2. Pilot run** on the real model; fix prompts; calibrate difficulty. Needs API credentials.
 - [ ] **2. Main run** and first leaderboard.
@@ -75,4 +75,4 @@ Every run also writes a full trace (each model call and tool call, per agent) fo
 
 ## Status
 
-Everything in phase 1 is verified offline only: 174 tests pass using a stub model that exercises every pattern on every task family, including the branch where every reviewer rejects. **No pattern has been run against a real model yet, so there are no results and no ranking.**
+Everything in phase 1 is verified offline only: 273 tests pass using a stub model that exercises every pattern on every task family, including the branch where every reviewer rejects. **No pattern has been run against a real model yet, so there are no results and no ranking.**

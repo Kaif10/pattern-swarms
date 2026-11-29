@@ -3,14 +3,15 @@
 A benchmark for multi-agent architectures. Each architecture is a small project under `patterns/`, every one runs on the same harness with the same model, tools and token budget, and all are scored on the same generated tasks by deterministic graders.
 
 - [`docs/PLAN.md`](docs/PLAN.md): the question, fairness rules, task suite, metrics, protocol and status.
-- [`docs/ARCHITECTURES.md`](docs/ARCHITECTURES.md): the baseline and the five swarm architectures under test, who built each, and what they reported.
+- [`docs/ARCHITECTURES.md`](docs/ARCHITECTURES.md): the baseline and the nine architectures under test, who built each, and what they published.
+- `patterns/<name>/SOURCE.md`: per architecture, every mechanism traced to its source, and every deviation.
 
 **Status: built and tested offline; not yet run against a real model, so there are no results yet.**
 
 ## Setup
 
 ```
-uv sync
+uv sync                       # needs Python 3.11+ and git (claim_board uses git internally)
 uv run pytest                 # offline, no API calls
 uv run swarmbench list
 ```
@@ -35,7 +36,7 @@ uv run swarmbench report runs/<timestamp>
 
 Credentials come from `ANTHROPIC_API_KEY` (or an `ant auth login` profile). The default model is `claude-opus-5-5` at `medium` effort for every agent; change both with `--model` and `--effort`. `--budget` caps tokens per run (default 2,000,000).
 
-A swarm run costs several times a single-agent run. Start with the pilot (42 runs).
+A swarm run costs several times a single-agent run. Start with the pilot (70 runs).
 
 Each run directory holds `results.jsonl`, `leaderboard.md` and, per run, the final workspace, the answer and a `trace.jsonl` of every model and tool call.
 
@@ -45,7 +46,7 @@ Each run directory holds `results.jsonl`, `leaderboard.md` and, per run, the fin
 
 ## Adding a pattern
 
-Create `patterns/<name>/pattern.py`:
+Create `patterns/<name>/pattern.py` (and a `SOURCE.md` recording where each mechanism comes from):
 
 ```python
 """One-line description (shown by `swarmbench list`)."""
