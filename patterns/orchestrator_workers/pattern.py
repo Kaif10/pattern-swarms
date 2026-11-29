@@ -61,7 +61,7 @@ SUBAGENT = (
     "with the tools in the working directory. Other subagents may be working in the same directory at the same "
     "time on other parts of the larger task, so stay within your brief's boundaries.\n\n"
     "First plan: review what the brief requires, decide which tools fit, and set yourself a rough budget of tool "
-    "calls matched to the difficulty, from under 5 for a simple task to about 10 for a hard one and up to 15 "
+    "calls matched to the difficulty, from under 5 for a simple task, about 5 for a medium one, about 10 for a hard one, and up to 15 "
     "for a very difficult or multi-part one. Start broad, see what is available, then narrow down. Run "
     "independent tool calls in parallel. After each result, evaluate it: judge its quality, identify gaps and "
     "refine your next step. Stop as soon as you have what the task needs, or when further calls no longer "

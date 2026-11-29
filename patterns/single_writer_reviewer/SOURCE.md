@@ -11,7 +11,7 @@ are images and were not read.
 ## 1. Summary
 
 Cognition (makers of Devin) argue in A that agents which act in parallel make conflicting implicit decisions
-("Actions carry implicit decisions, and conflicting decisions carry bad results"). A recommends a single-threaded
+("Share context, and share full agent traces, not just individual messages" and "Actions carry implicit decisions, and conflicting decisions carry bad results"). A recommends a single-threaded
 linear agent. It holds up Claude Code's subagents, which answer well-defined questions one at a time and don't write
 code, as an example consistent with that. In B they report "a narrower class of patterns" that work: "setups where
 multiple agents contribute intelligence to a task while writes stay single-threaded". The worked example is the

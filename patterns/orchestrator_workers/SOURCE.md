@@ -38,7 +38,7 @@ Sources:
 | Max subagents per run | 20 | C (lead): "Never create more than 20 subagents unless strictly necessary". Enforced in code as a hard cap, which is our choice; C states it only as a prompt rule. |
 | Subagents per parallel batch | prompt says "typically 3 to 5" | A ("3-5 subagents in parallel"). Concurrency is limited by the harness's `max_parallel` = 6. |
 | Effort-scaling numbers (1 agent / 3-10 calls; 2-4 / 10-15; >10) | as in the source | A |
-| Subagent tool-call budget (<5 / ~10 / up to 15) | prompt only | C |
+| Subagent tool-call budget (<5 / 5 / ~10 / up to 15) | prompt only | C |
 | Number of research rounds | no fixed number; the lead decides | A gives no number. Bounded by the harness turn limit (40 turns per agent) and the subagent cap. |
 | Memory location | `.swarm/memory.md` | Our choice. The source does not say how Memory is stored. |
 | Brief field `background` | included | C ("Relevant background context"). A's list has four elements. |

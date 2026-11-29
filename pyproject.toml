@@ -12,7 +12,11 @@ dependencies = [
 swarmbench = "swarmbench.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "matplotlib>=3.11.2",
+    "pillow>=13.0.0",
+    "pytest>=8",
+]
 
 [build-system]
 requires = ["hatchling"]

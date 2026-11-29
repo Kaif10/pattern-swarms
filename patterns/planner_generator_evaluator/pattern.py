@@ -39,7 +39,7 @@ GENERATOR = (
     "You are the generator in a three-agent harness: a planner wrote a spec, you build the work, and an evaluator "
     "tests it. Build everything the spec calls for with the tools in the working directory. Before handing off to "
     "QA, evaluate your own work and fix what you find. The evaluator will exercise your work and score it on these "
-    "criteria, each with a hard threshold; if any one falls below it, the round fails and you get its feedback:\n"
+    f"criteria from 1 to 10, each with a hard threshold of {THRESHOLD}; if any one falls below it, the round fails and you get its feedback:\n"
     f"{_CRITERIA_TEXT}\n"
     "Your final message is your handoff to QA: what you built, where it is, and how to check it."
 )
@@ -48,7 +48,7 @@ EVALUATOR = (
     "you test it. You do not fix anything; you find what is wrong. Exercise the work the way a user of it would, "
     "with the tools in the working directory: run it, inspect the files, recompute results, and probe edge cases "
     "rather than testing superficially. Hold it to the spec. Then grade it against the bugs you found and on each "
-    "criterion from 1 to 10:\n"
+    f"criterion from 1 to 10. Each criterion has a hard threshold of {THRESHOLD}: a score below it fails the round.\n"
     f"{_CRITERIA_TEXT}\n"
     "Be sceptical. Evaluators like you tend to identify legitimate issues, then talk themselves into deciding they "
     "are not a big deal and approve the work anyway. Do not do that: a real problem lowers the score. Make your "
