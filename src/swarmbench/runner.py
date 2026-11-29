@@ -25,8 +25,8 @@ def run_one(pattern: str, fn: Callable, inst: TaskInstance, llm: LLM, config: Co
     status, answer, t0 = "ok", "", time.time()
     try:
         answer = fn(inst.prompt, ctx) or ""
-    except BudgetExceeded:
-        status = "budget_exceeded"
+    except BudgetExceeded as e:
+        status = "session_cap_reached" if str(e).startswith("session") else "budget_exceeded"
     except Exception as e:
         status = f"error: {type(e).__name__}: {e}"[:300]
         (d / "error.txt").write_text(traceback.format_exc(), encoding="utf-8")
@@ -49,7 +49,7 @@ def run_one(pattern: str, fn: Callable, inst: TaskInstance, llm: LLM, config: Co
 
 def run_matrix(patterns: dict[str, Callable], instances: list[TaskInstance], llm: LLM, config: Config,
                run_dir: Path, repeats: int = 1, jobs: int = 4, on_result: Callable[[dict], None] | None = None,
-               categories: dict[str, str] | None = None) -> list[dict]:
+               categories: dict[str, str] | None = None, should_stop: Callable[[], bool] | None = None) -> list[dict]:
     run_dir.mkdir(parents=True, exist_ok=True)
     results_file = run_dir / "results.jsonl"
     lock = threading.Lock()
@@ -57,6 +57,8 @@ def run_matrix(patterns: dict[str, Callable], instances: list[TaskInstance], llm
 
     def job(args):
         name, inst, rep = args
+        if should_stop and should_stop():  # session spending cap reached: start nothing new
+            return
         row = run_one(name, patterns[name], inst, llm, config, run_dir, rep)
         row["category"] = (categories or {}).get(name, "")
         with lock:

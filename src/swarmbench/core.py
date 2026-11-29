@@ -118,7 +118,7 @@ class Context:
         resp = self.llm.complete(model=model, effort=self.config.effort, **kw)
         with self._lock:
             self.usage.add(resp.usage)
-            self.cost += resp.usage.cost(model)
+            self.cost += resp.extra["cost"] if "cost" in resp.extra else resp.usage.cost(model)
             self.calls += 1
         self.log("llm", agent=agent, tier=tier, model=model, served_by=resp.model, stop=resp.stop_reason,
                  tokens_in=resp.usage.input_tokens + resp.usage.cache_read_tokens + resp.usage.cache_write_tokens,

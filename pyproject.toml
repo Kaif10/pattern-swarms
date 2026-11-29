@@ -3,7 +3,10 @@ name = "swarmbench"
 version = "0.1.0"
 description = "Benchmark multi-agent (swarm) architectures against each other on a shared task suite"
 requires-python = ">=3.11"
-dependencies = ["anthropic>=1.0"]
+dependencies = [
+    "anthropic>=1.0",
+    "openai>=3.60.0",
+]
 
 [project.scripts]
 swarmbench = "swarmbench.cli:main"
