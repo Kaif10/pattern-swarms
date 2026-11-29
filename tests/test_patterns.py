@@ -15,7 +15,31 @@ FAMILIES = registry.tasks()
 @pytest.mark.parametrize("pattern", list(PATTERNS))
 @pytest.mark.parametrize("family", list(FAMILIES))
 def test_pattern_runs(pattern, family, tmp_path):
-    row = run_one(pattern, PATTERNS[pattern], FAMILIES[family](0, 1), FakeLLM(), Config(), tmp_path)
+    _check(pattern, family, True, tmp_path)
+
+
+@pytest.mark.parametrize("pattern", list(PATTERNS))
+@pytest.mark.parametrize("family", list(FAMILIES))
+def test_pattern_runs_when_every_check_fails(pattern, family, tmp_path):
+    """Every boolean the model returns is False: reviewers reject, judges never say done, nothing passes.
+    Every loop must hit its cap and the pattern must still return."""
+    _check(pattern, family, False, tmp_path)
+
+
+def test_end_turn_stops_the_loop_after_the_tool_result(tmp_path):
+    from swarmbench import Tool, obj
+    ws = Workspace(tmp_path / "ws")
+    ws.root.mkdir()
+    ctx = Context(FakeLLM(), Config(), ws)
+    holder = {}
+    agent = ctx.agent("a", "sys", tools=[Tool("stop", "Stop.", obj(), lambda a: (holder["agent"].end_turn(), "stopping")[1])])
+    holder["agent"] = agent
+    agent.run("go")
+    assert ctx.calls == 1 and agent.messages[-1]["role"] == "user"  # ended on the tool result, no second model call
+
+
+def _check(pattern, family, boolean, tmp_path):
+    row = run_one(pattern, PATTERNS[pattern], FAMILIES[family](0, 1), FakeLLM(boolean=boolean), Config(), tmp_path)
     assert row["status"] == "ok", row
     assert row["llm_calls"] >= 1 and 0.0 <= row["score"] <= 1.0
     assert (tmp_path / pattern / f"{row['instance']}_r0" / "trace.jsonl").exists()

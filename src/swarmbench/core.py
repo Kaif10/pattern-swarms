@@ -137,6 +137,7 @@ class Agent:
         self.tools = {t.name: t for t in tools}
         self.tier = tier
         self.messages: list = []
+        self._end_requested = False
 
     def send(self, prompt: str, schema: dict | None = None) -> str:
         """Add a user message to this agent's conversation and run to its final text."""
@@ -158,10 +159,21 @@ class Agent:
             if turn == self.ctx.config.max_turns - 1:
                 results.append({"type": "text", "text": "Turn limit reached. Give your final answer now; do not call more tools."})
             self.messages.append({"role": "user", "content": results})
+            if self._end_requested:  # a tool asked to hand control back to the pattern right after its result
+                self._end_requested = False
+                return text
         self.ctx.log("warning", agent=self.name, stop="max_turns")
         return text
 
     run = send
+
+    def end_turn(self) -> None:
+        """Called from inside a tool: stop this agent's loop once the current tool results are recorded.
+
+        The conversation ends on the tool results, so it can be continued later with send(),
+        or its messages handed to another agent (as in a handoff).
+        """
+        self._end_requested = True
 
     def ask_json(self, prompt: str, schema: dict) -> dict:
         """Like send(), but the final message is constrained to `schema` and returned parsed."""
