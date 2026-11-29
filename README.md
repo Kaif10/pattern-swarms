@@ -3,7 +3,7 @@
 A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source and run on one shared harness. Every agent in every architecture gets the same model, the same tools and the same token budget, and a single-agent baseline runs on the same footing. All of them are scored on seven generated task families by deterministic graders.
 
 > [!NOTE]
-> **Status:** built and tested offline with a stub model. Nothing has been run against a real model yet, so there are no benchmark results and no ranking. Each architecture's README says "Not run yet" under its results heading.
+> **Status:** built, tested offline, and run once on a real model. A 20-cent pilot with `gpt-5-nano` ran every architecture on three tasks; it shows they all work end to end and what each costs, but it is far too small to rank them. See [docs/RESULTS.md](docs/RESULTS.md).
 
 Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pattern.py` (the implementation) and `SOURCE.md`, which traces every mechanism to a quote from the source and records every deviation. There is also a `README.md` (a learning guide with diagrams and an animated walkthrough) and `storyboard.py`, which produces the animation.
 

@@ -218,7 +218,7 @@ SOURCE.md, section 6, lists what could not be verified: mid-turn delivery "betwe
 
 ## Results in this benchmark
 
-Not run yet. Results will appear here after the first benchmark run.
+A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.20; crafting 0.00; multi_doc 0.80; scheduling 0.00. Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
 
 ## Run it
 

@@ -183,7 +183,7 @@ Main deviations (full list in [SOURCE.md, section 4](SOURCE.md)):
 
 ## Results in this benchmark
 
-Not run yet. Results will appear here after the first benchmark run.
+A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 1.00; crafting 0.00; multi_doc 0.60; scheduling 0.00. Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
 
 ## Run it
 

@@ -73,7 +73,7 @@ The baseline uses the shared `SOLVER` prompt from [`helpers.py`](../../src/swarm
 
 ## Results in this benchmark
 
-Not run yet. Results will appear here after the first benchmark run.
+A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.93; crafting 0.00; multi_doc 0.60; scheduling not scored (spending cap). Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
 
 ## Run it
 
