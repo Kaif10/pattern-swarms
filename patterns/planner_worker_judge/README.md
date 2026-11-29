@@ -202,7 +202,7 @@ Main deviations; [SOURCE.md](SOURCE.md) has the full list with reasons.
 
 ## Results in this benchmark
 
-A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.67; crafting 0.00; multi_doc 0.40; scheduling not scored (spending cap). Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
+A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.67; crafting 0.00; multi_doc 0.40; scheduling 1.00. Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
 
 ## Run it
 

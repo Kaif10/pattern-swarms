@@ -65,7 +65,7 @@ Every run also writes a full trace (each model call and tool call, per agent) fo
 - [x] **1. Harness**: context, agent loop, workspace forking, budget, tracing, offline stub model, runner, leaderboard.
 - [x] **1. Patterns**: the baseline and nine architectures, each rebuilt against its primary source by a dedicated agent, with provenance in its folder's `SOURCE.md`. See `ARCHITECTURES.md`.
 - [x] **1. Tasks**: 7 generated families with tested graders.
-- [x] **2. Pilot run** on a real model (`gpt-5-nano`, $0.19): calibration showed three families saturated at difficulty 3; every architecture ran once on three tasks. See [RESULTS.md](RESULTS.md).
+- [x] **2. Pilot run** on a real model (`gpt-5-nano`, $0.224): calibration showed three families saturated at difficulty 3; every architecture ran once on the other four. See [RESULTS.md](RESULTS.md).
 - [ ] **2. Main run** and first leaderboard.
 - [ ] **3. Failure tagging**: an LLM labels each failed trace with a MAST failure mode, validated against a hand-labelled sample. Diagnostic only; never part of the score.
 - [ ] **3. Coordination diagnostics**: redundancy (duplicated tool calls and edits between agents), error amplification (wrong intermediate claims that survive to the final answer).
@@ -75,4 +75,4 @@ Every run also writes a full trace (each model call and tool call, per agent) fo
 
 ## Status
 
-301 offline tests pass, using a stub model that runs every pattern on every task family, including the branch where every reviewer rejects. One real-model pilot has run (`gpt-5-nano`, $0.19, one run per task): every architecture works end to end, but the sample is far too small to rank them. See [RESULTS.md](RESULTS.md). The main run in the protocol above has not been done.
+301 offline tests pass, using a stub model that runs every pattern on every task family, including the branch where every reviewer rejects. One real-model pilot has run (`gpt-5-nano`, $0.224, one run per task): every architecture works end to end, but the sample is far too small to rank them. See [RESULTS.md](RESULTS.md). The main run in the protocol above has not been done.
