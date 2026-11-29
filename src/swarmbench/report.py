@@ -81,8 +81,6 @@ def leaderboard(rows: list[dict]) -> str:
     instances = len({r["instance"] for r in rows})
     return "\n".join(lines) + (
         f"\n\n{len(rows)} runs over {instances} task instances; every agent in every pattern used {', '.join(models)}.\n\n"
-        "- `type`: baseline = one agent; control = test-time compute scaling with no team structure; swarm = coordinating agents. "
-        "A swarm only earns its place if it beats the controls at similar token cost, not just the baseline.\n"
         "- `score`: mean of per-family mean scores (0-1), ± a 95% interval over task instances.\n"
         f"- `Δ vs {BASELINE}`: mean per-instance score difference against the baseline on the same instances, ± 95% interval. "
         "An interval that includes 0 means this run does not show a difference.\n"

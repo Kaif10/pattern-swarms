@@ -22,8 +22,8 @@ def test_pattern_runs(pattern, family, tmp_path):
 
 
 def test_budget_is_enforced(tmp_path):
-    row = run_one("debate", PATTERNS["debate"], FAMILIES["logic_grid"](0, 1), FakeLLM(), Config(budget_tokens=1), tmp_path)
-    assert row["status"] == "budget_exceeded" and row["llm_calls"] <= 3
+    row = run_one("tournament_evolution", PATTERNS["tournament_evolution"], FAMILIES["logic_grid"](0, 1), FakeLLM(), Config(budget_tokens=1), tmp_path)
+    assert row["status"] == "budget_exceeded" and row["llm_calls"] <= 4
 
 
 def test_every_agent_gets_the_same_model(tmp_path):
@@ -40,11 +40,11 @@ def test_every_agent_gets_the_same_model(tmp_path):
 
 
 def test_matrix_and_leaderboard(tmp_path):
-    two = {k: PATTERNS[k] for k in ("single_agent", "pipeline")}
+    two = {k: PATTERNS[k] for k in ("single_agent", "dual_ledger")}
     rows = run_matrix(two, [FAMILIES["logic_grid"](0, 1), FAMILIES["scheduling"](0, 1)], FakeLLM(), Config(), tmp_path, repeats=2, jobs=2)
     assert len(rows) == 8
     board = leaderboard(rows)
-    assert "single_agent" in board and "pipeline" in board
+    assert "single_agent" in board and "dual_ledger" in board
 
 
 def test_workspace_fork_is_isolated_and_escape_is_blocked(tmp_path):

@@ -3,7 +3,7 @@
 A benchmark for multi-agent architectures. Each architecture is a small project under `patterns/`, every one runs on the same harness with the same model, tools and token budget, and all are scored on the same generated tasks by deterministic graders.
 
 - [`docs/PLAN.md`](docs/PLAN.md): the question, fairness rules, task suite, metrics, protocol and status.
-- [`docs/ARCHITECTURES.md`](docs/ARCHITECTURES.md): the 22 implemented patterns with sources, what named frameworks reduce to, and the backlog.
+- [`docs/ARCHITECTURES.md`](docs/ARCHITECTURES.md): the baseline and the five swarm architectures under test, who built each, and what they reported.
 
 **Status: built and tested offline; not yet run against a real model, so there are no results yet.**
 
@@ -27,15 +27,15 @@ uv run swarmbench run --patterns all --tasks all --seeds 0 --difficulty 1
 # main run
 uv run swarmbench run --seeds 0,1,2,3,4 --repeats 3 --difficulty 2 --jobs 6
 
-# subsets: pattern names and/or categories (baseline, control, swarm)
-uv run swarmbench run --patterns baseline,control,debate --tasks crafting,multi_doc
+# subsets
+uv run swarmbench run --patterns single_agent,claim_board --tasks crafting,multi_doc
 
 uv run swarmbench report runs/<timestamp>
 ```
 
 Credentials come from `ANTHROPIC_API_KEY` (or an `ant auth login` profile). The default model is `claude-opus-5-5` at `medium` effort for every agent; change both with `--model` and `--effort`. `--budget` caps tokens per run (default 2,000,000).
 
-A swarm run costs several times a single-agent run, and the full matrix is 22 patterns × instances × repeats. Start with the pilot.
+A swarm run costs several times a single-agent run. Start with the pilot (42 runs).
 
 Each run directory holds `results.jsonl`, `leaderboard.md` and, per run, the final workspace, the answer and a `trace.jsonl` of every model and tool call.
 
@@ -49,14 +49,14 @@ Create `patterns/<name>/pattern.py`:
 
 ```python
 """One-line description (shown by `swarmbench list`)."""
-CATEGORY = "swarm"            # or "control" / "baseline"
+CATEGORY = "swarm"            # or "baseline"
 from swarmbench.helpers import SOLVER
 
 def run(task, ctx):           # task: the prompt text. Return the final answer text.
     return ctx.agent("solver", SOLVER).run(task)
 ```
 
-Building blocks on `ctx`: `agent(name, system, tools=None)` (fresh context; `.run()`, `.send()` to continue, `.ask_json(prompt, schema)`), `tools()`, `parallel([...])`, `workspace.fork(label)` / `workspace.adopt(fork)` for isolation, and `helpers.delegate_tool` / `helpers.pick_best`. The tests pick up new patterns automatically.
+Building blocks on `ctx`: `agent(name, system, tools=None)` (fresh context; `.run()`, `.send()` to continue, `.ask_json(prompt, schema)`), `tools()`, `parallel([...])`, `workspace.fork(label)` / `workspace.adopt(fork)` for isolation, and `helpers.delegate_tool`. The tests pick up new patterns automatically.
 
 ## Adding a task family
 

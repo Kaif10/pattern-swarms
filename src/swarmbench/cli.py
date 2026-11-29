@@ -29,7 +29,7 @@ def main(argv=None) -> None:
     sub.add_parser("list", help="show available patterns and task families")
 
     r = sub.add_parser("run", help="run patterns against tasks")
-    r.add_argument("--patterns", default="all", help="comma-separated pattern names and/or categories (baseline, control, swarm), or 'all'")
+    r.add_argument("--patterns", default="all", help="comma-separated pattern names and/or categories (baseline, swarm), or 'all'")
     r.add_argument("--tasks", default="all", help="comma-separated task families, or 'all'")
     r.add_argument("--seeds", default="0", help="comma-separated seeds; each seed is a different instance")
     r.add_argument("--difficulty", default="1", help="comma-separated difficulty levels (1-3)")

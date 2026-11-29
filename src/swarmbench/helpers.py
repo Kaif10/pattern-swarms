@@ -3,8 +3,7 @@ from __future__ import annotations
 
 import itertools
 
-from .core import INT, STR, Context, Tool, obj
-from .workspace import Workspace
+from .core import STR, Context, Tool, obj
 
 SOLVER = (
     "You are solving a task autonomously. Use the tools to inspect files, write files and run Python "
@@ -24,20 +23,6 @@ JUDGE = (
     "most likely to be completely correct, reasoning from the task's requirements rather than from how "
     "confident a candidate sounds."
 )
-
-
-def pick_best(ctx: Context, task: str, answers: list[str], forks: list[Workspace], base: dict[str, str]) -> int:
-    """Ask a judge to choose among candidate (answer, workspace) pairs. Returns the index."""
-    blocks = [
-        f"## Candidate {i}\nFinal answer:\n{a}\n\nFiles it changed:\n{w.changes(base)}"
-        for i, (a, w) in enumerate(zip(answers, forks))
-    ]
-    verdict = ctx.agent("judge", JUDGE, tools=[]).ask_json(
-        f"# Task\n{task}\n\n" + "\n\n".join(blocks) + "\n\nWhich candidate number is best?",
-        obj(reason=STR, choice=INT),
-    )
-    choice = verdict.get("choice", 0)
-    return choice if isinstance(choice, int) and 0 <= choice < len(answers) else 0
 
 
 def delegate_tool(ctx: Context, depth: int = 1, counter=None) -> Tool:

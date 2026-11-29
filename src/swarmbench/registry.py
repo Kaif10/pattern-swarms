@@ -38,9 +38,7 @@ def patterns() -> dict[str, Callable]:
 def pattern_info() -> dict[str, tuple[str, str]]:
     """name -> (category, one-line description).
 
-    Categories: "baseline" (one agent), "control" (test-time compute scaling with no team structure:
-    sampling, retrying, searching), "swarm" (agents that divide, coordinate or contest the work).
-    Controls show how much of a swarm's gain is just extra compute.
+    Categories: "baseline" (one agent) and "swarm" (agents that divide, coordinate or contest the work).
     """
     return {
         name: (getattr(mod, "CATEGORY", "swarm"), (mod.__doc__ or "").strip().splitlines()[0])
