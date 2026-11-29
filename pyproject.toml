@@ -1,0 +1,22 @@
+[project]
+name = "swarmbench"
+version = "0.1.0"
+description = "Benchmark multi-agent (swarm) architectures against each other on a shared task suite"
+requires-python = ">=3.11"
+dependencies = ["anthropic>=1.0"]
+
+[project.scripts]
+swarmbench = "swarmbench.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/swarmbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
