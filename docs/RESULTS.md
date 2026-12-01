@@ -1,5 +1,59 @@
 # Results
 
+Two runs so far, newest first: a run with Claude frontier models on two tasks, and an earlier pilot with OpenAI's smallest model on four.
+
+## Claude run, 2026-12-01
+
+The single-agent baseline and the three highest scorers from the pilot (`claim_board`, `dual_ledger`, `planner_worker_judge`), run with Claude models as Claude Code subagents, on the two pilot tasks the small model found hardest.
+
+| | |
+|---|---|
+| Models | Opus 5.5, plus Sonnet 5.5 where the source used a weaker model for some roles (below) |
+| Tasks | `code_impl` and `crafting`, difficulty 3, seed 0: the same instances as the pilot |
+| Repeats | 1 |
+| How it ran | Each architecture's control flow and prompts from its `pattern.py`, run as a Claude Code workflow. Every agent worked in its own task folder outside the repo. Scores come from the repo's graders, unchanged. |
+| Raw data | [claude-2026-12-01.json](results/claude-2026-12-01.json) |
+
+**Models per role, following each source:**
+
+| Architecture | What the source used | Here |
+|---|---|---|
+| single_agent | n/a | Opus |
+| claim_board | Opus 4.6 for every agent | Opus for every agent |
+| dual_ledger | o1 for the Orchestrator's planning loop and the Coder, GPT-4o for the rest | Opus for those two roles, Sonnet for the rest |
+| planner_worker_judge | GPT-5.2 as planner ("a better planner than GPT-5.1-Codex"), a model per role | Opus for planners, Sonnet for workers. The judge's model isn't stated; Opus is our choice. |
+
+### Scores
+
+| Architecture | code_impl | crafting | Agents per task | Tokens per task | Tokens vs single agent |
+|---|---|---|---|---|---|
+| [single_agent](../patterns/single_agent/README.md) | 1.00 | 1.00 | 1 | 38k-44k | 1× |
+| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 4 | 161k-175k | ~4× |
+| [dual_ledger](../patterns/dual_ledger/README.md) | 1.00 | 1.00 | 8 | 335k-350k | ~8-9× |
+| [claim_board](../patterns/claim_board/README.md) | 1.00 | 1.00 | 13 | 604k-689k | ~16× |
+
+Token counts are as reported by Claude Code for all of a run's agents together.
+
+### What it shows
+
+- **With a frontier model, these two tasks are too easy to separate the architectures.** The single agent solved both on its own, so no architecture could do better; the multi-agent ones reached the same score using about 4 to 16 times the tokens. That is a fair result for tasks of this size, and it matches the sources' own advice that multi-agent systems pay off on work too large or too parallel for one agent. It does not test that regime.
+- **The architectures did little coordinating here.** `planner_worker_judge`'s planner created one task per goal, and the judge stopped after the first cycle. `dual_ledger` finished in two rounds: the Coder wrote the code, the terminal ran it, and the ledger marked the request satisfied. `claim_board`'s four agents converged on the same solution and checked it repeatedly.
+- **The small model's failure is gone.** In the gpt-5-nano pilot, most zeros were agents claiming work they had not done. None of that happened here.
+
+### Problems found and how they were handled
+
+- **dual_ledger's first attempt on code_impl wrote its file to the wrong place.** Claude Code agents are told the directory they start in, which here was the repo; Magentic-One's Coder is normally not told where its code will run. So the Coder hardcoded the repo path, and `solution.py` landed in the repo root instead of the task folder, scoring 0 (the file itself passes 15/15). This was a bug in how the run was set up, not in the architecture. The Coder was then told which folder its code runs in, which is the information Magentic-One's terminal implies, and `dual_ledger` was re-run on that task alone: 15/15. Both attempts are in the raw data.
+- **Answer leakage audit.** All 200 tool calls made by agents were checked. None read the repo, the graders, the hidden tests or the reference solutions. The only call that referenced the repo path was the terminal saving the Coder's script from the bug above.
+- **Role rules.** In Claude Code, "read-only" and "uses no tools" can only be instructions, not enforced limits. The transcripts show every restricted agent kept to them: no planner, judge or FileSurfer wrote a file, and the Coder, Orchestrator and ledger agents used no tools.
+
+### Deviations from the API implementation
+
+- The Claude Code harness replaces this repo's harness, so the tools are Claude Code's own (read, write, edit, shell) rather than the four workspace tools.
+- Magentic-One's ComputerTerminal, which uses no model, was played by a Sonnet agent told to run the Coder's code exactly as written.
+- `planner_worker_judge`'s sub-planners are started by the script after their planner finishes, so the planner does not get their summaries back. Cursor's post does not say either way; the API version returns a summary as our choice.
+
+## Pilot, 2026-11-29
+
 > [!WARNING]
 > **This is a pilot, not a ranking.** Each architecture ran **once** on each of **four** task instances, with a small, cheap model. One run per cell means a single lucky or unlucky run decides each score, and a 95% interval over four instances spans most of the 0-1 range. The single agent scored 0.93 and then 0.00 on the identical scheduling task an hour apart (see below). Read it as "every architecture runs end to end on a real model, and here is roughly what each costs", not as which architecture is best.
 

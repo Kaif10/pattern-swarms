@@ -28,6 +28,21 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 > [!TIP]
 > **Interactive explorer.** [`docs/explorer/index.html`](docs/explorer/index.html) plays every walkthrough step by step, with play and pause controls, clickable agents and a side-by-side compare view. GitHub can't run it inside a README, so download the file and open it in a browser, or run `uv run python -m http.server -d docs/explorer`. It is built from the same storyboards as the animations; see [docs/explorer/README.md](docs/explorer/README.md).
 
+## Results with Claude models
+
+The baseline and the three highest scorers from the pilot below, run as Claude Code subagents: Opus 5.5, plus Sonnet 5.5 in the roles where each source used a weaker model. One run each, on the same two tasks the pilot's small model found hardest.
+
+| Architecture | code_impl | crafting | Agents per task | Tokens vs single agent |
+|---|---|---|---|---|
+| [single_agent](patterns/single_agent/README.md) | 1.00 | 1.00 | 1 | 1× |
+| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 4 | ~4× |
+| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 8 | ~8-9× |
+| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 13 | ~16× |
+
+**What it shows:** with a frontier model, the single agent solves both tasks alone, so no architecture can beat it here. The multi-agent ones match it at 4 to 16 times the tokens. That's an honest result for small tasks, and it agrees with the sources: they say multi-agent systems pay off on work too large or too parallel for one agent, which these tasks are not. The small model's main failure, agents claiming work they had not done, did not occur.
+
+**Checks:** all 200 agent tool calls were audited, and none read the repo, graders or hidden tests. Every read-only or no-tools role kept to its rules. One harness bug (a file written to the wrong folder) was found, fixed and re-run; details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-2026-12-01).
+
 ## Pilot results
 
 > [!WARNING]
