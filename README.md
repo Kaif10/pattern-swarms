@@ -32,12 +32,14 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 The baseline and the three highest scorers from the pilot below, run as Claude Code subagents: Opus 5.5, plus Sonnet 5.5 in the roles where each source used a weaker model. One run each, on the same two tasks the pilot's small model found hardest.
 
-| Architecture | code_impl | crafting | Agents per task | Tokens vs single agent |
+<!-- publish:table claude-2026-12-01 compact -->
+| Architecture | Mean | code_impl | crafting | Tokens vs single agent |
 |---|---|---|---|---|
-| [single_agent](patterns/single_agent/README.md) | 1.00 | 1.00 | 1 | 1× |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 4 | ~4× |
-| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 8 | ~8-9× |
-| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 13 | ~16× |
+| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 15.7× |
+| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | 8.3× |
+| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 4.1× |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.0× |
+<!-- /publish -->
 
 **What it shows:** with a frontier model, the single agent solves both tasks alone, so no architecture can beat it here. The multi-agent ones match it at 4 to 16 times the tokens. That's an honest result for small tasks, and it agrees with the sources: they say multi-agent systems pay off on work too large or too parallel for one agent, which these tasks are not. The small model's main failure, agents claiming work they had not done, did not occur.
 
@@ -48,18 +50,20 @@ The baseline and the three highest scorers from the pilot below, run as Claude C
 > [!WARNING]
 > **Not a ranking, and not each architecture's real capability.** One run per architecture per task, with OpenAI's smallest model (`gpt-5-nano`) at low reasoning effort, on four small tasks, for $0.224 in total. The architectures were built and reported on with frontier models, often on tasks lasting hours or days, so a cheap model on minute-long tasks understates what they can do. It particularly hurts designs that pass work between many agents, because every hand-off is another chance for a weak model to fail. Read these numbers as "everything runs end to end, and here is what each costs", not as which architecture is best.
 
-| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens vs baseline | $ per run |
-|---|---|---|---|---|---|---|---|
-| [claim_board](patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 10.8× | 0.0105 |
-| [dual_ledger](patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 10.0× | 0.0072 |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 6.9× | 0.0074 |
-| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 1.1× | 0.0011 |
-| [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 6.9× | 0.0041 |
-| [**single_agent** (baseline)](patterns/single_agent/README.md) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 1.0× | 0.0008 |
-| [agent_teams](patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 6.8× | 0.0046 |
-| [tournament_evolution](patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 8.9× | 0.0096 |
-| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 5.9× | 0.0028 |
-| [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 3.6× | 0.0022 |
+<!-- publish:table pilot-2026-11-29 compact -->
+| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens vs single agent |
+|---|---|---|---|---|---|---|
+| [claim_board](patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 10.8× |
+| [dual_ledger](patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 10.0× |
+| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 6.9× |
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 1.1× |
+| [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 6.9× |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 1.0× |
+| [agent_teams](patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 6.8× |
+| [tournament_evolution](patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 8.9× |
+| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 5.9× |
+| [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 3.6× |
+<!-- /publish -->
 
 Scores run from 0 to 1. The tasks are the four of seven where the single agent did not already score 1.00 in a calibration sweep.
 
@@ -241,6 +245,15 @@ uv run swarmbench run --llm openai --service-tier flex --effort low --max-cost 0
 ```bash
 uv run swarmbench report runs/<timestamp>
 ```
+
+**Publishing results to the docs.** Copy the run's `results.jsonl` into `docs/results/`, add an entry to [`docs/results/runs.json`](docs/results/runs.json) (id, title, models, files), add the run's markers where its tables should appear (see [`publish.py`](src/swarmbench/publish.py)), then:
+
+```bash
+uv run swarmbench publish        # regenerates every results table: README, docs/RESULTS.md, each architecture's README
+git add -A && git commit -m "Results: <run>" && git push
+```
+
+Tables are rebuilt from the raw data every time, and a test fails if any table is out of date, so the published numbers always match the data. The written analysis around the tables is never touched.
 
 > [!WARNING]
 > `run_python` executes model-written code on your machine with your user's permissions, without a sandbox. It is kept inside the run's working directory by convention only. If that matters to you, run the benchmark in a container or VM.

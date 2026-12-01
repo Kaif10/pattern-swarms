@@ -1,0 +1,6 @@
+[
+  {"id": "claude-2026-12-01", "title": "Claude run, 2026-12-01", "models": "Opus 5.5 + Sonnet 5.5",
+   "files": ["claude-2026-12-01.json"]},
+  {"id": "pilot-2026-11-29", "title": "Pilot, 2026-11-29", "models": "gpt-5-nano, low effort",
+   "files": ["pilot-2026-11-29.jsonl", "pilot-2026-11-29-scheduling-completion.jsonl"]}
+]

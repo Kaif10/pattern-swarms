@@ -218,7 +218,12 @@ SOURCE.md, section 6, lists what could not be verified: mid-turn delivery "betwe
 
 ## Results in this benchmark
 
-A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.20; crafting 0.00; multi_doc 0.80; scheduling 0.00. Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
+<!-- publish:pattern -->
+- **Claude run, 2026-12-01** (Opus 5.5 + Sonnet 5.5): not run.
+- **Pilot, 2026-11-29** (gpt-5-nano, low effort): code_impl 0.20; crafting 0.00; multi_doc 0.80; scheduling 0.00, 6.8× the single agent's tokens.
+
+One run per task in each, so differences between single runs are within the noise. Full tables and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
+<!-- /publish -->
 
 ## Run it
 

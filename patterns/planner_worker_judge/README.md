@@ -202,7 +202,12 @@ Main deviations; [SOURCE.md](SOURCE.md) has the full list with reasons.
 
 ## Results in this benchmark
 
-A first pilot ran on 2026-11-29 with `gpt-5-nano`: one run per task, too small to rank architectures. This architecture scored: code_impl 0.67; crafting 0.00; multi_doc 0.40; scheduling 1.00. Full table, costs and what the traces show: [docs/RESULTS.md](../../docs/RESULTS.md).
+<!-- publish:pattern -->
+- **Claude run, 2026-12-01** (Opus 5.5 + Sonnet 5.5): code_impl 1.00; crafting 1.00, 4.1× the single agent's tokens.
+- **Pilot, 2026-11-29** (gpt-5-nano, low effort): code_impl 0.67; crafting 0.00; multi_doc 0.40; scheduling 1.00, 6.9× the single agent's tokens.
+
+One run per task in each, so differences between single runs are within the noise. Full tables and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
+<!-- /publish -->
 
 ## Run it
 

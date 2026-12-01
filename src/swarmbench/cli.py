@@ -62,6 +62,9 @@ def main(argv=None) -> None:
     rep = sub.add_parser("report", help="print the leaderboard for a run directory")
     rep.add_argument("run_dir")
 
+    pub = sub.add_parser("publish", help="regenerate the results tables in the docs from docs/results/")
+    pub.add_argument("--check", action="store_true", help="exit 1 if any table is out of date, without writing")
+
     args = p.parse_args(argv)
     _load_dotenv()
     for stream in (sys.stdout, sys.stderr):  # the leaderboard uses non-ASCII symbols; Windows consoles default to cp1252
@@ -75,6 +78,17 @@ def main(argv=None) -> None:
         print("\nTask families:")
         for name in registry.tasks():
             print(f"  {name}")
+        return
+
+    if args.cmd == "publish":
+        from .publish import publish
+        stale = publish(registry.root(), check=args.check)
+        for path in stale:
+            print(("out of date: " if args.check else "updated: ") + path.relative_to(registry.root()).as_posix())
+        if not stale:
+            print("all results tables are up to date")
+        if args.check and stale:
+            sys.exit(1)
         return
 
     if args.cmd == "report":

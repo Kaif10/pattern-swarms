@@ -25,12 +25,14 @@ The single-agent baseline and the three highest scorers from the pilot (`claim_b
 
 ### Scores
 
-| Architecture | code_impl | crafting | Agents per task | Tokens per task | Tokens vs single agent |
-|---|---|---|---|---|---|
-| [single_agent](../patterns/single_agent/README.md) | 1.00 | 1.00 | 1 | 38k-44k | 1× |
-| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 4 | 161k-175k | ~4× |
-| [dual_ledger](../patterns/dual_ledger/README.md) | 1.00 | 1.00 | 8 | 335k-350k | ~8-9× |
-| [claim_board](../patterns/claim_board/README.md) | 1.00 | 1.00 | 13 | 604k-689k | ~16× |
+<!-- publish:table claude-2026-12-01 -->
+| Architecture | Mean | code_impl | crafting | Tokens vs single agent | Tokens per run | Agents |
+|---|---|---|---|---|---|---|
+| [claim_board](../patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 15.7× | 646,215 | 13 |
+| [dual_ledger](../patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | 8.3× | 341,030 | 8 |
+| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 4.1× | 168,174 | 4 |
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.0× | 41,198 | 1 |
+<!-- /publish -->
 
 Token counts are as reported by Claude Code for all of a run's agents together.
 
@@ -57,8 +59,6 @@ Token counts are as reported by Claude Code for all of a run's agents together.
 > [!WARNING]
 > **This is a pilot, not a ranking.** Each architecture ran **once** on each of **four** task instances, with a small, cheap model. One run per cell means a single lucky or unlucky run decides each score, and a 95% interval over four instances spans most of the 0-1 range. The single agent scored 0.93 and then 0.00 on the identical scheduling task an hour apart (see below). Read it as "every architecture runs end to end on a real model, and here is roughly what each costs", not as which architecture is best.
 
-## Pilot, 2026-11-29
-
 | | |
 |---|---|
 | Model | `gpt-5-nano` (OpenAI), reasoning effort `low`, flex tier. The same for every agent in every architecture. |
@@ -74,18 +74,20 @@ Token counts are as reported by Claude Code for all of a run's agents together.
 
 Sorted by mean score over the four tasks. `× base` is tokens used relative to the single agent on the same instances. For `scheduling`, five architectures' scores come from the completion session (same settings, about an hour later).
 
-| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens per run | × base | $ per run | Model calls | Agents |
+<!-- publish:table pilot-2026-11-29 -->
+| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens vs single agent | Tokens per run | Agents | Model calls | $ per run |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [claim_board](../patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 213,355 | 10.8 | 0.0105 | 66 | 10 |
-| [dual_ledger](../patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 196,534 | 10.0 | 0.0072 | 26 | 25 |
-| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 136,108 | 6.9 | 0.0074 | 66 | 11 |
-| [swarm_handoff](../patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 21,288 | 1.1 | 0.0011 | 8 | 1 |
-| [planner_generator_evaluator](../patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 136,322 | 6.9 | 0.0041 | 38 | 3 |
-| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 19,682 | 1.0 | 0.0008 | 9 | 1 |
-| [agent_teams](../patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 133,008 | 6.8 | 0.0046 | 50 | 4 |
-| [tournament_evolution](../patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 174,893 | 8.9 | 0.0096 | 49 | 19 |
-| [orchestrator_workers](../patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 116,199 | 5.9 | 0.0028 | 42 | 4 |
-| [single_writer_reviewer](../patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 70,721 | 3.6 | 0.0022 | 30 | 2 |
+| [claim_board](../patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 10.8× | 213,355 | 10 | 66 | 0.0105 |
+| [dual_ledger](../patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 10.0× | 196,534 | 25 | 26 | 0.0072 |
+| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 6.9× | 136,108 | 11 | 66 | 0.0074 |
+| [swarm_handoff](../patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 1.1× | 21,288 | 1 | 8 | 0.0011 |
+| [planner_generator_evaluator](../patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 6.9× | 136,322 | 3 | 38 | 0.0041 |
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 1.0× | 19,682 | 1 | 9 | 0.0008 |
+| [agent_teams](../patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 6.8× | 133,008 | 4 | 50 | 0.0046 |
+| [tournament_evolution](../patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 8.9× | 174,893 | 19 | 49 | 0.0096 |
+| [orchestrator_workers](../patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 5.9× | 116,199 | 4 | 42 | 0.0028 |
+| [single_writer_reviewer](../patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 3.6× | 70,721 | 2 | 30 | 0.0022 |
+<!-- /publish -->
 
 Model calls and agents are means over the four runs. `scheduling` scores 0 for an invalid schedule (a job starting before its dependency finishes, overlapping jobs on one worker, an unknown job name); a valid one scores the reference makespan divided by its own.
 
