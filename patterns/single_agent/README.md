@@ -74,6 +74,7 @@ The baseline uses the shared `SOLVER` prompt from [`helpers.py`](../../src/swarm
 ## Results in this benchmark
 
 <!-- publish:pattern -->
+- **Claude run on claim tests, 2026-12-03** (Opus 5.5 + Sonnet 5.5): dead_end 1.00; many_bugs 1.00; module_build 1.00.
 - **Claude run, 2026-12-01** (Opus 5.5 + Sonnet 5.5): code_impl 1.00; crafting 1.00.
 - **Pilot, 2026-11-29** (gpt-5-nano, low effort): code_impl 0.93; crafting 0.00; multi_doc 0.60; scheduling 0.00.
 

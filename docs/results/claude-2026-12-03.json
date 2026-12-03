@@ -1,0 +1,18 @@
+{
+  "run": "Claude Code workflow on the claim-test tasks, 2026-12-02/03",
+  "models": "same per-role mapping as claude-2026-12-01: Opus 5.5, with Sonnet 5.5 where the source used a weaker model",
+  "results": [
+    {"pattern": "single_agent", "task": "many_bugs-s0-d3", "score": 1.0, "detail": "17/17 hidden tests", "agents": 1, "tokens": 47675},
+    {"pattern": "claim_board", "task": "many_bugs-s0-d3", "score": 1.0, "detail": "17/17 hidden tests", "agents": 13, "tokens": 677535},
+    {"pattern": "dual_ledger", "task": "many_bugs-s0-d3", "score": 1.0, "detail": "17/17 hidden tests; 8 rounds", "agents": 20, "tokens": 927385},
+    {"pattern": "planner_worker_judge", "task": "many_bugs-s0-d3", "score": 1.0, "detail": "17/17 hidden tests; 7 worker tasks", "agents": 10, "tokens": 445690},
+    {"pattern": "single_agent", "task": "module_build-s0-d3", "score": 1.0, "detail": "19/19 hidden tests", "agents": 1, "tokens": 59452},
+    {"pattern": "claim_board", "task": "module_build-s0-d3", "score": 1.0, "detail": "19/19 hidden tests", "agents": 13, "tokens": 666313},
+    {"pattern": "dual_ledger", "task": "module_build-s0-d3", "score": 0.0, "superseded": true, "detail": "INVALID, harness contamination: the user's chat messages to the session leaked into subagent context; the Coder (a no-tools agent) answered 'whats the status on this?' instead of writing code, later Coders inherited that thread, and nothing was built. Not counted; re-run pending.", "agents": 23, "tokens": 1018654},
+    {"pattern": "planner_worker_judge", "task": "module_build-s0-d3", "score": 1.0, "detail": "19/19 hidden tests; 7 worker tasks", "agents": 10, "tokens": 443175},
+    {"pattern": "single_agent", "task": "dead_end-s0-d3", "score": 1.0, "detail": "5/5 correct", "agents": 1, "tokens": 45897},
+    {"pattern": "claim_board", "task": "dead_end-s0-d3", "score": 1.0, "detail": "5/5 correct", "agents": 13, "tokens": 640832},
+    {"pattern": "dual_ledger", "task": "dead_end-s0-d3", "score": 1.0, "detail": "5/5 correct; 13 rounds; one Coder call failed on a network error and the run continued", "agents": 28, "tokens": 1417261},
+    {"pattern": "planner_worker_judge", "task": "dead_end-s0-d3", "score": 1.0, "detail": "5/5 correct; 1 worker task", "agents": 4, "tokens": 184928}
+  ]
+}

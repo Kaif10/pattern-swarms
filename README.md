@@ -30,6 +30,23 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 ## Results with Claude models
 
+### On tasks built to test each architecture's claim (2026-12-03)
+
+Three new tasks, each aimed at one architecture's published advantage: 20 independent bugs for Carlini's leaderless agents, a 9-module build for Cursor's planners, and a data task with three planted dead ends for Magentic-One's re-planning.
+
+<!-- publish:table claude-2026-12-03 compact -->
+| Architecture | Mean | dead_end | many_bugs | module_build | Tokens vs single agent |
+|---|---|---|---|---|---|
+| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 13.0× |
+| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | - | 25.1× |
+| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 7.0× |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.00 | 1.0× |
+<!-- /publish -->
+
+**What it shows:** Opus solved every claim test alone, so no architecture could beat the single agent, and the multi-agent ones used about 4 to 30 times the tokens. The architectures did use their mechanisms: Cursor's planner split the build into 7 worker tasks, Carlini's agents divided the bugs through lock files, and Magentic-One re-planned. But at this size their claimed advantages did not turn into better scores. One result (`dual_ledger` on `module_build`) is excluded as invalid: the session's chat messages leaked into its Coder, which answered them instead of coding. Details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-on-claim-tests-2026-12-03).
+
+### On two earlier tasks (2026-12-01)
+
 The baseline and the three highest scorers from the pilot below, run as Claude Code subagents: Opus 5.5, plus Sonnet 5.5 in the roles where each source used a weaker model. One run each, on the same two tasks the pilot's small model found hardest.
 
 <!-- publish:table claude-2026-12-01 compact -->

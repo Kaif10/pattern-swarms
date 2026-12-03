@@ -1,6 +1,37 @@
 # Results
 
-Two runs so far, newest first: a run with Claude frontier models on two tasks, and an earlier pilot with OpenAI's smallest model on four.
+Three runs so far, newest first: Claude on three tasks built to test the architectures' claims, Claude on two earlier tasks, and a pilot with OpenAI's smallest model.
+
+## Claude run on claim tests, 2026-12-03
+
+The baseline and the same three architectures, on three new tasks each aimed at one architecture's published claim (difficulty 3, seed 0, one run each). Same models per role as the 2026-12-01 run.
+
+| Task | Aimed at | What it is |
+|---|---|---|
+| `many_bugs` | claim_board (Carlini) | 20 independent bugs across 8 modules, a visible test suite, stricter hidden tests |
+| `module_build` | planner_worker_judge (Cursor) | Build a 9-module package from a written spec |
+| `dead_end` | dual_ledger (Magentic-One) | A sales report whose documented route is broken three ways; recoverable from raw logs |
+
+<!-- publish:table claude-2026-12-03 -->
+| Architecture | Mean | dead_end | many_bugs | module_build | Tokens vs single agent | Tokens per run | Agents |
+|---|---|---|---|---|---|---|---|
+| [claim_board](../patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 13.0× | 661,560 | 13 |
+| [dual_ledger](../patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | - | 25.1× | 1,172,323 | 24 |
+| [planner_worker_judge](../patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 7.0× | 357,931 | 8 |
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.00 | 1.0× | 51,008 | 1 |
+<!-- /publish -->
+
+### What it shows
+
+- **Opus solved all three claim tests alone**, so again no architecture could beat the single agent. The multi-agent architectures matched it at roughly 4 to 30 times the tokens. At this size, each architecture's claimed advantage did not show up as a better score.
+- **The architectures did use their mechanisms.** On `many_bugs` and `module_build`, Cursor's planner split the work into 7 worker tasks. Carlini's agents divided the bugs between them through lock files. Magentic-One re-planned once on `module_build`. On `dead_end`, every architecture found all three dead ends.
+- **The open question is scale.** These tasks fit in one Opus agent's working memory. The sources' claims are about work that does not fit: weeks-long codebases, hundreds of agents. Testing that needs much larger tasks than this run.
+
+### Problems found
+
+- **One result is invalid: `dual_ledger` on `module_build`.** The user's chat messages to the Claude Code session leaked into the subagents' context; nearly every agent's transcript contains them. Almost all ignored them, but Magentic-One's Coder, an agent with no tools that only writes replies, answered "whats the status on this?" instead of writing code. Every later Coder inherited that conversation and kept giving status reports, so nothing was built (score 0). That is a failure of the harness, not of the architecture, so the result is excluded from the table and will be re-run.
+- **One agent call failed on a network error:** Magentic-One's Coder in round 9 of `dead_end`. The run continued without that reply and still answered 5/5.
+- **Leakage audit:** no agent read the repo, the graders, the hidden tests or the reference solutions. The audit's matches were all agents quoting the leaked chat messages, not file access.
 
 ## Claude run, 2026-12-01
 
