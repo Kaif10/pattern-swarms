@@ -43,7 +43,7 @@ Three new tasks, each aimed at one architecture's published advantage: 20 indepe
 | [single_agent](patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.00 | 1.0× |
 <!-- /publish -->
 
-**What it shows:** Opus solved every claim test alone, so no architecture could beat the single agent, and the multi-agent ones used about 4 to 30 times the tokens. The architectures did use their mechanisms: Cursor's planner split the build into 7 worker tasks, Carlini's agents divided the bugs through lock files, and Magentic-One re-planned. But at this size their claimed advantages did not turn into better scores. One result (`dual_ledger` on `module_build`) is excluded as invalid: the session's chat messages leaked into its Coder, which answered them instead of coding. Details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-on-claim-tests-2026-12-03).
+**What it shows:** Opus solved every claim test alone, so no architecture could beat the single agent, and the multi-agent ones used about 7 to 25 times the tokens. The architectures did use their mechanisms: Cursor's planner split the build into 7 worker tasks, Carlini's agents divided the bugs through lock files, and Magentic-One re-planned. But at this size their claimed advantages did not turn into better scores. One result (`dual_ledger` on `module_build`) is excluded as invalid: the session's chat messages leaked into its Coder, which answered them instead of coding. Details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-on-claim-tests-2026-12-03).
 
 ### On two earlier tasks (2026-12-01)
 

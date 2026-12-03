@@ -23,7 +23,7 @@ The baseline and the same three architectures, on three new tasks each aimed at 
 
 ### What it shows
 
-- **Opus solved all three claim tests alone**, so again no architecture could beat the single agent. The multi-agent architectures matched it at roughly 4 to 30 times the tokens. At this size, each architecture's claimed advantage did not show up as a better score.
+- **Opus solved all three claim tests alone**, so again no architecture could beat the single agent. The multi-agent architectures matched it at roughly 7 to 25 times the tokens. At this size, each architecture's claimed advantage did not show up as a better score.
 - **The architectures did use their mechanisms.** On `many_bugs` and `module_build`, Cursor's planner split the work into 7 worker tasks. Carlini's agents divided the bugs between them through lock files. Magentic-One re-planned once on `module_build`. On `dead_end`, every architecture found all three dead ends.
 - **The open question is scale.** These tasks fit in one Opus agent's working memory. The sources' claims are about work that does not fit: weeks-long codebases, hundreds of agents. Testing that needs much larger tasks than this run.
 
