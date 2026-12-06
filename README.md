@@ -32,7 +32,19 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 Each benchmark's official data, prompt format and scoring, with a single-agent calibration first so that only benchmarks with headroom are used.
 
-**τ-bench retail** (LangChain's single agent vs supervisor vs swarm comparison), test tasks 0-19, all agents Claude Haiku 5.5, scored by τ-bench's own reward:
+**τ-bench retail** (LangChain's single agent vs supervisor vs swarm comparison), test tasks 0-19, scored by τ-bench's own reward. Run twice: with Claude Haiku 4.5, the oldest and weakest Claude model available, and with Haiku 5.5.
+
+All agents on Haiku 4.5:
+
+<!-- publish:table tau-bench-haiku45-2026-12-06 compact -->
+| Architecture | Mean | tau_retail | Tokens vs single agent |
+|---|---|---|---|
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.90 | 0.90 | - |
+| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.85 | 0.85 | - |
+<!-- /publish -->
+
+All agents on Haiku 5.5:
 
 <!-- publish:table tau-bench-2026-12-06 compact -->
 | Architecture | Mean | tau_retail | Tokens vs single agent |
@@ -42,7 +54,7 @@ Each benchmark's official data, prompt format and scoring, with a single-agent c
 | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - |
 <!-- /publish -->
 
-**What it shows:** no architecture beat the single agent by more than one task out of 20, which is within noise. The swarm never actually handed off (the first agent answered every turn), and the supervisor rarely delegated while costing about 40% more tokens.
+**What it shows:** on both models, no architecture beat the single agent by more than one task out of 20, which is within noise. The weaker model didn't open a gap: Haiku 4.5 alone scored 17/20. In both runs the architectures collapsed into a single agent. The swarm's first agent answered every turn and never handed off. The supervisor rarely delegated: 2 subagents in 20 conversations on Haiku 4.5. With every agent given the same tools, neither model saw a reason to split the work.
 
 **Other benchmarks:**
 - **GPQA Diamond:** every model scored 88-95% alone, so there was no room for an architecture to help.

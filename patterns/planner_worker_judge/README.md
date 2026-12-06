@@ -203,7 +203,8 @@ Main deviations; [SOURCE.md](SOURCE.md) has the full list with reasons.
 ## Results in this benchmark
 
 <!-- publish:pattern -->
-- **τ-bench retail, 2026-12-06** (Haiku 5.5 (agents), Sonnet 5.5 (simulated customer)): not run.
+- **τ-bench retail on Haiku 4.5, 2026-12-06** (Haiku 4.5 (agents), Sonnet 5.5 (simulated customer)): not run.
+- **τ-bench retail on Haiku 5.5, 2026-12-06** (Haiku 5.5 (agents), Sonnet 5.5 (simulated customer)): not run.
 - **Claude run on claim tests, 2026-12-03** (Opus 5.5 + Sonnet 5.5): dead_end 1.00; many_bugs 1.00; module_build 1.00, 7.0× the single agent's tokens.
 - **Claude run, 2026-12-01** (Opus 5.5 + Sonnet 5.5): code_impl 1.00; crafting 1.00, 4.1× the single agent's tokens.
 - **Pilot, 2026-11-29** (gpt-5-nano, low effort): code_impl 0.67; crafting 0.00; multi_doc 0.40; scheduling 1.00, 6.9× the single agent's tokens.

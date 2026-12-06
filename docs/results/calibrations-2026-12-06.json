@@ -1,18 +1,20 @@
 {
  "tau_bench_calibration_tasks_0_9": {
-  "opus": "10/10",
-  "sonnet": "10/10"
+  "opus_5_5": "10/10",
+  "sonnet_5_5": "10/10"
  },
  "tau_bench_calibration_tasks_0_19": {
-  "haiku": "16/20"
+  "haiku_5_5": "16/20",
+  "haiku_4_5": "17/20"
  },
  "gpqa_diamond_40": {
-  "haiku": "38/40",
-  "sonnet": "35/40",
-  "opus": "37/40"
+  "haiku_5_5": "38/40",
+  "sonnet_5_5": "35/40",
+  "opus_5_5": "37/40"
  },
  "browsecomp_20_official_sample": {
-  "opus": "16/18 graded (2 still running when graded; 1 judge misread corrected by hand)",
-  "sonnet_haiku": "invalid: session web-search limit (200 per session) exhausted"
- }
+  "opus_5_5": "16/18 graded (2 still running when graded; 1 judge misread corrected by hand)",
+  "sonnet_haiku_5_5": "invalid: session web-search limit (200 per session) exhausted"
+ },
+ "models_available_note": "Probed 2026-12-06: claude-haiku-4-5, claude-sonnet-4-6 and claude-opus-4-5 are served as requested; claude-opus-4-1/4-0 are silently served by Opus 5.5 and were not used; Claude 3.x and Sonnet 4.0/4.5 are unavailable."
 }

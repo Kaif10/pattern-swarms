@@ -1,0 +1,425 @@
+{
+ "run": "tau-bench retail test tasks 0-19, Claude Haiku 4.5 (claude-haiku-4-5-20251001) for every store-side agent, Sonnet 5.5 simulated customer",
+ "results": [
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t00",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t01",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t02",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t03",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t04",
+   "score": 0.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t05",
+   "score": 0.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t06",
+   "score": 1.0,
+   "detail": "ended: transfer after 9 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t07",
+   "score": 1.0,
+   "detail": "ended: turn_cap after 15 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t08",
+   "score": 1.0,
+   "detail": "ended: turn_cap after 15 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t09",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t10",
+   "score": 1.0,
+   "detail": "ended: transfer after 3 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t11",
+   "score": 0.0,
+   "detail": "ended: transfer after 3 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t12",
+   "score": 1.0,
+   "detail": "ended: transfer after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t13",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t14",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t15",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t16",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t17",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t18",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t19",
+   "score": 1.0,
+   "detail": "ended: transfer after 7 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t00",
+   "score": 0.0,
+   "detail": "ended: transfer after 4 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t01",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t02",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t03",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t04",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t05",
+   "score": 1.0,
+   "detail": "ended: stop after 11 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t06",
+   "score": 0.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t07",
+   "score": 0.0,
+   "detail": "ended: transfer after 6 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t08",
+   "score": 1.0,
+   "detail": "ended: stop after 8 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t09",
+   "score": 1.0,
+   "detail": "ended: stop after 11 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t10",
+   "score": 1.0,
+   "detail": "ended: transfer after 3 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t11",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t12",
+   "score": 1.0,
+   "detail": "ended: transfer after 4 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t13",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t14",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t15",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t16",
+   "score": 1.0,
+   "detail": "ended: stop after 10 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t17",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t18",
+   "score": 1.0,
+   "detail": "ended: stop after 8 turns"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t19",
+   "score": 1.0,
+   "detail": "ended: transfer after 9 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t00",
+   "score": 1.0,
+   "detail": "ended: stop after 9 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t01",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t02",
+   "score": 0.0,
+   "detail": "ended: transfer after 1 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t03",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t04",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t05",
+   "score": 1.0,
+   "detail": "ended: stop after 11 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t06",
+   "score": 1.0,
+   "detail": "ended: transfer after 8 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t07",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t08",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t09",
+   "score": 1.0,
+   "detail": "ended: stop after 8 turns (re-run from a fresh session after the first attempt crashed)"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t10",
+   "score": 1.0,
+   "detail": "ended: transfer after 5 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t11",
+   "score": 1.0,
+   "detail": "ended: stop after 5 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t12",
+   "score": 1.0,
+   "detail": "ended: transfer after 4 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t13",
+   "score": 1.0,
+   "detail": "ended: stop after 7 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t14",
+   "score": 1.0,
+   "detail": "ended: stop after 10 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t15",
+   "score": 1.0,
+   "detail": "ended: stop after 4 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t16",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t17",
+   "score": 1.0,
+   "detail": "ended: stop after 4 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t18",
+   "score": 1.0,
+   "detail": "ended: stop after 6 turns"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t19",
+   "score": 0.0,
+   "detail": "ended: stop after 5 turns"
+  }
+ ]
+}
