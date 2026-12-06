@@ -1,5 +1,13 @@
 [
   {
+    "id": "tau-bench-2026-12-06",
+    "title": "\u03c4-bench retail, 2026-12-06",
+    "models": "Haiku 5.5 (agents), Sonnet 5.5 (simulated customer)",
+    "files": [
+      "tau-bench-2026-12-06.json"
+    ]
+  },
+  {
     "id": "claude-2026-12-03",
     "title": "Claude run on claim tests, 2026-12-03",
     "models": "Opus 5.5 + Sonnet 5.5",

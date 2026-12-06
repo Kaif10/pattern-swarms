@@ -1,0 +1,18 @@
+{
+ "tau_bench_calibration_tasks_0_9": {
+  "opus": "10/10",
+  "sonnet": "10/10"
+ },
+ "tau_bench_calibration_tasks_0_19": {
+  "haiku": "16/20"
+ },
+ "gpqa_diamond_40": {
+  "haiku": "38/40",
+  "sonnet": "35/40",
+  "opus": "37/40"
+ },
+ "browsecomp_20_official_sample": {
+  "opus": "16/18 graded (2 still running when graded; 1 judge misread corrected by hand)",
+  "sonnet_haiku": "invalid: session web-search limit (200 per session) exhausted"
+ }
+}

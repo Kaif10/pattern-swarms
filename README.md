@@ -28,6 +28,29 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 > [!TIP]
 > **Interactive explorer.** [`docs/explorer/index.html`](docs/explorer/index.html) plays every walkthrough step by step, with play and pause controls, clickable agents and a side-by-side compare view. GitHub can't run it inside a README, so download the file and open it in a browser, or run `uv run python -m http.server -d docs/explorer`. It is built from the same storyboards as the animations; see [docs/explorer/README.md](docs/explorer/README.md).
 
+## Results on published benchmarks (2026-12-06)
+
+Each benchmark's official data, prompt format and scoring, with a single-agent calibration first so that only benchmarks with headroom are used.
+
+**τ-bench retail** (LangChain's single agent vs supervisor vs swarm comparison), test tasks 0-19, all agents Claude Haiku 5.5, scored by τ-bench's own reward:
+
+<!-- publish:table tau-bench-2026-12-06 compact -->
+| Architecture | Mean | tau_retail | Tokens vs single agent |
+|---|---|---|---|
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.95 | 0.95 | - |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.90 | 0.90 | - |
+| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - |
+<!-- /publish -->
+
+**What it shows:** no architecture beat the single agent by more than one task out of 20, which is within noise. The swarm never actually handed off (the first agent answered every turn), and the supervisor rarely delegated while costing about 40% more tokens.
+
+**Other benchmarks:**
+- **GPQA Diamond:** every model scored 88-95% alone, so there was no room for an architecture to help.
+- **BrowseComp:** Opus scored 16/18 alone; a full run was blocked by Claude Code's limit of 200 web searches per session.
+- **GAIA:** not run, because it is gated behind a Hugging Face login.
+
+Details, audits and problems found: [docs/RESULTS.md](docs/RESULTS.md#published-benchmarks-2026-12-06).
+
 ## Results with Claude models
 
 ### On tasks built to test each architecture's claim (2026-12-03)
