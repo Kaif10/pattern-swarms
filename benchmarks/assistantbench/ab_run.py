@@ -42,9 +42,11 @@ NAMES = list(DESCRIPTIONS)
 TEAM = "\n".join(f"{n}: {d}" for n, d in DESCRIPTIONS.items())
 
 
-def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800):
+def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800, schema=None):
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--strict-mcp-config",
            "--setting-sources", "", "--dangerously-skip-permissions", "--tools", tools]
+    if schema:
+        cmd += ["--json-schema", schema]
     tmp = None
     if system is not None:
         tmp = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8")
@@ -62,17 +64,23 @@ def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800):
     finally:
         if tmp:
             os.unlink(tmp.name)
-    return d.get("result") or "", d.get("modelUsage", {}), d.get("total_cost_usd") or 0
+    text = d.get("result") or ""
+    if schema and d.get("structured_output") is not None:
+        text = json.dumps(d["structured_output"])
+    return text, d.get("modelUsage", {}), d.get("total_cost_usd") or 0
 
 
 class Run:
     def __init__(self, model, cwd):
         self.model, self.cwd, self.usage, self.cost, self.calls = model, cwd, {}, 0.0, 0
+        self.failed_calls = 0  # calls refused by a usage limit or that crashed: such a run is invalid
 
-    def call(self, prompt, system=None, tools=""):
-        text, usage, cost = claude(prompt, self.model, system, tools, self.cwd)
+    def call(self, prompt, system=None, tools="", schema=None):
+        text, usage, cost = claude(prompt, self.model, system, tools, self.cwd, schema=schema)
         self.calls += 1
         self.cost += cost
+        if text.startswith("(error:") or "hit your" in text[:80]:
+            self.failed_calls += 1
         for m, u in usage.items():
             agg = self.usage.setdefault(m, {"outputTokens": 0, "webSearchRequests": 0})
             agg["outputTokens"] += u.get("outputTokens", 0)
@@ -133,7 +141,7 @@ def parse_ledger(text):
     return p
 
 
-def magentic_one(task, run):
+def magentic_one(task, run, fmt=ANSWER_FORMAT):
     """M.run's control flow, with the WebSurfer added to the team."""
     render = M._render
     orch = M.ORCHESTRATOR_SYSTEM
@@ -182,8 +190,108 @@ def magentic_one(task, run):
         else:
             reply = terminal(thread, run.cwd)
         thread.append((speaker, (reply or "(no reply)")[:20000]))
-    final = run.call(render(thread) + "\n\n" + M.FINAL_ANSWER_PROMPT.format(task=task) + M.FINAL_FORMAT + "\n" + ANSWER_FORMAT, orch)
+    final = run.call(render(thread) + "\n\n" + M.FINAL_ANSWER_PROMPT.format(task=task) + M.FINAL_FORMAT + ("\n" + fmt if fmt else ""), orch)
     return final, trace
+
+
+# ---- Anthropic's research system (same configuration as benchmarks/browsecomp/bc_run.py) ----
+BC_DIR = os.path.join(ROOT, "benchmarks", "browsecomp")
+sys.path.insert(0, BC_DIR)
+import bc_run  # noqa: E402
+PROMPTS_DIR = os.environ.get("RESEARCH_PROMPTS_DIR", "")  # folder holding the cookbook prompts
+
+
+def orchestrator_workers(prompt, run):
+    """One headless session: lead with Anthropic's cookbook lead prompt, research_subagent subagents."""
+    cmd = bc_run.build_cmd("orchestrator_workers", run.model, PROMPTS_DIR)
+    env = dict(os.environ, CLAUDE_CODE_SUBAGENT_MODEL=run.model, ANTHROPIC_DEFAULT_HAIKU_MODEL=run.model,
+               ANTHROPIC_SMALL_FAST_MODEL=run.model)
+    try:
+        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=run.cwd,
+                           env=env, timeout=3600)
+        d = json.loads(p.stdout)
+    except Exception as e:  # noqa: BLE001
+        d = {"result": f"(error: {e!r})"[:300], "modelUsage": {}}
+    text = d.get("result") or ""
+    run.calls += 1
+    run.cost += d.get("total_cost_usd") or 0
+    if text.startswith("(error:") or "hit your" in text[:80]:
+        run.failed_calls += 1
+    for m, u in d.get("modelUsage", {}).items():
+        agg = run.usage.setdefault(m, {"outputTokens": 0, "webSearchRequests": 0})
+        agg["outputTokens"] += u.get("outputTokens", 0)
+        agg["webSearchRequests"] += u.get("webSearchRequests", 0)
+    return text
+
+
+# ---- OpenAI swarm, research configuration (patterns/swarm_handoff/pattern.py, web variant as in
+#      workflows/tau_bench_architectures.js swarmHandoff): Research, Planning and Report writing agents share one
+#      conversation; the active agent may transfer it; the agent that replies without transferring answers. ----
+SH_AGENTS = {
+    "Research agent": ("You are the research agent. Plan how to tackle the task and use your tools to take actions and "
+                       "acquire data: search and read the web, and run code to do data analysis.",
+                       "Uses tools to take actions and acquire data: web search and retrieval, and code execution to do data analysis."),
+    "Planning agent": ("You are the planning agent, a specialist that is great at planning. Excel at that one task rather "
+                       "than trying to be good at everything.", "A specialist that is great at planning."),
+    "Report writing agent": ("You are the report writing agent, a specialist that is great at report writing. Excel at "
+                             "that one task rather than trying to be good at everything.", "A specialist that is great at report writing."),
+}
+SH_TOOLS = {"Research agent": "WebSearch,WebFetch,Bash", "Planning agent": "", "Report writing agent": ""}
+SH_MAX_HANDOFFS = 8
+
+
+def sh_fn(name):
+    return "transfer_to_" + name.lower().replace(" ", "_")
+
+
+SH_SYSTEM = ("You are part of a multi-agent system. An agent has instructions and tools and can hand off the conversation "
+             "to another agent when appropriate. Handoffs are made by calling a handoff function named "
+             "transfer_to_<agent_name>; the receiving agent takes over the conversation and sees the entire conversation "
+             "so far. Transfers are handled in the background; do not mention or draw attention to them in your reply. "
+             "If you reply without calling a handoff function, your reply goes directly to the user and ends the work, so "
+             "it must give the final answer in exactly the format the task asks for.\n\n")
+SH_TURN = ("# Your handoff functions\n" + "\n".join(f"- {sh_fn(n)}: Handoff to the {n} agent to handle the request. {d}"
+                                                  for n, (_, d) in SH_AGENTS.items()) +
+           "\n\n# How to respond\nYou may use your own tools during this turn. End the turn by returning an object:\n"
+           "- action \"transfer\" with transfer_to set to one handoff function name: calls that handoff function. `message` is your message in the conversation before the call (may be empty).\n"
+           "- action \"reply\" with transfer_to \"\": `message` is your reply.\n"
+           "Your own tool calls and their results are not kept in the conversation, only your message, so include in your message what you found or did that the conversation needs.")
+SH_SCHEMA = json.dumps({"type": "object", "properties": {"action": {"type": "string", "enum": ["transfer", "reply"]},
+                        "transfer_to": {"type": "string", "enum": [""] + [sh_fn(n) for n in SH_AGENTS]},
+                        "message": {"type": "string"}}, "required": ["action", "transfer_to", "message"]})
+
+
+def swarm_research(task, run):
+    names = list(SH_AGENTS)
+    fn2name = {sh_fn(n): n for n in names}
+    msgs, active, hop, last, trace = [("user", task)], names[0], 0, "", []
+    for _ in range(2 * (SH_MAX_HANDOFFS + 1)):
+        convo = "\n\n".join(f"[{w}]\n{t}" for w, t in msgs)
+        out = run.call(f"# Conversation so far\n{convo}\n\n{SH_TURN}", SH_SYSTEM + SH_AGENTS[active][0],
+                       tools=SH_TOOLS[active], schema=SH_SCHEMA)
+        try:
+            r = json.loads(out)
+        except (json.JSONDecodeError, TypeError):
+            r = {"action": "reply", "transfer_to": "", "message": out}
+        msg = r.get("message") or ""
+        target = fn2name.get(r.get("transfer_to") or "")
+        if r.get("action") != "transfer" or not target:
+            trace.append(f"{active} replied")
+            return msg, trace
+        last = msg or last
+        if msg:
+            msgs.append((active, msg))
+        if target == active:
+            res = f"You are already the {target}."
+        elif hop >= SH_MAX_HANDOFFS:
+            res = "Handoffs are no longer available. Answer the request yourself."
+        else:
+            res = json.dumps({"assistant": target})
+        msgs.append((f"{active} called {sh_fn(target)}", res))
+        if target != active and hop < SH_MAX_HANDOFFS:
+            trace.append(f"{active} -> {target}")
+            active, hop = target, hop + 1
+    return last, trace
 
 
 def run_one(arch, q, out_dir, model):
@@ -194,12 +302,22 @@ def run_one(arch, q, out_dir, model):
     os.makedirs(cwd, exist_ok=True)
     run = Run(model, cwd)
     trace = []
+    browsecomp = "problem" in q
+    task = bc_run.QUERY_TEMPLATE.format(Question=q["problem"]) if browsecomp else q["task"]
+    fmt = "" if browsecomp else ANSWER_FORMAT  # BrowseComp's template already prescribes the answer format
+    full = task + ("\n\n" + fmt if fmt else "")
     if arch == "single_agent":
-        answer = single_agent(q["task"], run)
+        answer = run.call(full, tools="WebSearch,WebFetch,Bash") if browsecomp else single_agent(q["task"], run)
+    elif arch == "dual_ledger":
+        answer, trace = magentic_one(task, run, fmt)
+    elif arch == "orchestrator_workers":
+        answer = orchestrator_workers(full, run)
+    elif arch == "swarm_handoff":
+        answer, trace = swarm_research(full, run)
     else:
-        answer, trace = magentic_one(q["task"], run)
-    d = {"id": q["id"], "arch": arch, "model": model, "answer": answer, "trace": trace,
-         "calls": run.calls, "cost_usd": run.cost, "modelUsage": run.usage}
+        raise SystemExit(f"unknown arch {arch}")
+    d = {"id": q["id"], "arch": arch, "model": model, "answer": answer, "result": answer, "trace": trace,
+         "calls": run.calls, "failed_calls": run.failed_calls, "cost_usd": run.cost, "modelUsage": run.usage}
     json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
     return q["id"][:12], f"{run.calls} calls"
 
@@ -207,8 +325,11 @@ def run_one(arch, q, out_dir, model):
 def main():
     arch, dev, out_dir, model = sys.argv[1:5]
     par = int(sys.argv[5]) if len(sys.argv) > 5 else 4
-    qs = [json.loads(line) for line in open(dev, encoding="utf-8") if line.strip()]
-    qs = [{"id": q["id"], "task": q["task"]} for q in qs]  # drop answers before anything else
+    if dev.endswith(".json"):  # BrowseComp questions file from bc_prep.py: [{"id", "problem"}], no answers
+        qs = [{"id": q["id"], "problem": q["problem"]} for q in json.load(open(dev, encoding="utf-8"))]
+    else:
+        qs = [json.loads(line) for line in open(dev, encoding="utf-8") if line.strip()]
+        qs = [{"id": q["id"], "task": q["task"]} for q in qs]  # drop answers before anything else
     if len(sys.argv) > 6:
         qs = qs[: int(sys.argv[6])]
     os.makedirs(out_dir, exist_ok=True)
