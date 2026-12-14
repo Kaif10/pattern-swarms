@@ -90,6 +90,13 @@ def dialog(base, task, model, user_model):
             break
     res = {"arch": "dual_ledger", "task": task, "ended": ended, "turns": turn, "calls": run.calls,
            "failed_calls": run.failed_calls, "cost_usd": run.cost, "traces": traces, "modelUsage": run.usage}
+    if run.failed_calls:  # usage limit or harness error: set the session aside, stop the queue
+        import shutil
+        bad = os.path.join(base, "dual_ledger_failed")
+        os.makedirs(bad, exist_ok=True)
+        json.dump(res, open(os.path.join(bad, f"t{task}.result.json"), "w", encoding="utf-8"), indent=1)
+        shutil.move(session, os.path.join(bad, f"t{task}_{os.getpid()}"))
+        raise SystemExit(f"t{task}: {run.failed_calls} failed calls; stopping so nothing invalid is recorded")
     json.dump(res, open(out, "w", encoding="utf-8"), indent=1)
     return res
 

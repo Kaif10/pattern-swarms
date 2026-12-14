@@ -216,9 +216,6 @@ The mechanism (bare upstream, fresh clone and context per session, same prompt e
 <!-- publish:pattern -->
 - **τ-bench retail on Haiku 4.5, 2026-12-06** (Haiku 4.5 (agents), Sonnet 5.5 (simulated customer)): not run.
 - **τ-bench retail on Haiku 5.5, 2026-12-06** (Haiku 5.5 (agents), Sonnet 5.5 (simulated customer)): not run.
-- **Claude run on claim tests, 2026-12-03** (Opus 5.5 + Sonnet 5.5): dead_end 1.00; many_bugs 1.00; module_build 1.00, 13.0× the single agent's tokens.
-- **Claude run, 2026-12-01** (Opus 5.5 + Sonnet 5.5): code_impl 1.00; crafting 1.00, 15.7× the single agent's tokens.
-- **Pilot, 2026-11-29** (gpt-5-nano, low effort): code_impl 1.00; crafting 0.00; multi_doc 0.80; scheduling 0.96, 10.8× the single agent's tokens.
 
 One run per task in each, so differences between single runs are within the noise. Full tables and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
 <!-- /publish -->

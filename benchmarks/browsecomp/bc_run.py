@@ -84,6 +84,11 @@ def run_one(arch, q, out_dir, model, workdir):
     except Exception as e:  # noqa: BLE001
         d = {"error": repr(e)[:500], "stderr": (locals().get("p").stderr[-1000:] if locals().get("p") else "")}
     d["id"], d["arch"], d["model"] = q["id"], arch, model
+    text = d.get("result") or ""
+    if "error" in d or d.get("is_error") or not text or "hit your" in text[:200]:  # limit/harness error
+        os.makedirs(out_dir + "_failed", exist_ok=True)
+        json.dump(d, open(os.path.join(out_dir + "_failed", f"{q['id']}.json"), "w", encoding="utf-8"), indent=1)
+        raise SystemExit(f"{q['id']}: limit or harness error; stopping so nothing invalid is recorded")
     json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
     return q["id"], d.get("subtype") or d.get("error", "?")
 

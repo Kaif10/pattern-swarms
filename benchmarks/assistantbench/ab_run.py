@@ -318,6 +318,10 @@ def run_one(arch, q, out_dir, model):
         raise SystemExit(f"unknown arch {arch}")
     d = {"id": q["id"], "arch": arch, "model": model, "answer": answer, "result": answer, "trace": trace,
          "calls": run.calls, "failed_calls": run.failed_calls, "cost_usd": run.cost, "modelUsage": run.usage}
+    if run.failed_calls:  # usage limit or harness error: keep it out of the results, stop the queue
+        os.makedirs(out_dir + "_failed", exist_ok=True)
+        json.dump(d, open(os.path.join(out_dir + "_failed", os.path.basename(out)), "w", encoding="utf-8"), indent=1)
+        raise SystemExit(f"{q['id'][:12]}: {run.failed_calls} failed calls; stopping so nothing invalid is recorded")
     json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
     return q["id"][:12], f"{run.calls} calls"
 

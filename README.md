@@ -3,7 +3,7 @@
 A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source and run on one shared harness. Every agent in every architecture gets the same model, the same tools and the same token budget, and a single-agent baseline runs on the same footing. All of them are scored on seven generated task families by deterministic graders.
 
 > [!NOTE]
-> **Status:** built, tested offline, and run once on a real model. A 22-cent pilot with `gpt-5-nano` ran every architecture once on four tasks; it shows they all work end to end and what each costs, but it is far too small to rank them. See [docs/RESULTS.md](docs/RESULTS.md).
+> **Status:** benchmark runs in progress: single agent vs Anthropic's research system, OpenAI's swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, all agents on Claude Haiku 4.5. Results: [docs/RESULTS.md](docs/RESULTS.md).
 
 Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pattern.py` (the implementation) and `SOURCE.md`, which traces every mechanism to a quote from the source and records every deviation. There is also a `README.md` (a learning guide with diagrams and an animated walkthrough) and `storyboard.py`, which produces the animation.
 
@@ -62,72 +62,6 @@ All agents on Haiku 5.5:
 - **GAIA:** not run, because it is gated behind a Hugging Face login.
 
 Details, audits and problems found: [docs/RESULTS.md](docs/RESULTS.md#published-benchmarks-2026-12-06).
-
-## Results with Claude models
-
-### On tasks built to test each architecture's claim (2026-12-03)
-
-Three new tasks, each aimed at one architecture's published advantage: 20 independent bugs for Carlini's leaderless agents, a 9-module build for Cursor's planners, and a data task with three planted dead ends for Magentic-One's re-planning.
-
-<!-- publish:table claude-2026-12-03 compact -->
-| Architecture | Mean | dead_end | many_bugs | module_build | Tokens vs single agent |
-|---|---|---|---|---|---|
-| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 13.0× |
-| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | - | 25.1× |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 1.00 | 7.0× |
-| [single_agent](patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.00 | 1.0× |
-<!-- /publish -->
-
-**What it shows:** Opus solved every claim test alone, so no architecture could beat the single agent, and the multi-agent ones used about 7 to 25 times the tokens. The architectures did use their mechanisms: Cursor's planner split the build into 7 worker tasks, Carlini's agents divided the bugs through lock files, and Magentic-One re-planned. But at this size their claimed advantages did not turn into better scores. One result (`dual_ledger` on `module_build`) is excluded as invalid: the session's chat messages leaked into its Coder, which answered them instead of coding. Details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-on-claim-tests-2026-12-03).
-
-### On two earlier tasks (2026-12-01)
-
-The baseline and the three highest scorers from the pilot below, run as Claude Code subagents: Opus 5.5, plus Sonnet 5.5 in the roles where each source used a weaker model. One run each, on the same two tasks the pilot's small model found hardest.
-
-<!-- publish:table claude-2026-12-01 compact -->
-| Architecture | Mean | code_impl | crafting | Tokens vs single agent |
-|---|---|---|---|---|
-| [claim_board](patterns/claim_board/README.md) | 1.00 | 1.00 | 1.00 | 15.7× |
-| [dual_ledger](patterns/dual_ledger/README.md) | 1.00 | 1.00 | 1.00 | 8.3× |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 1.00 | 1.00 | 1.00 | 4.1× |
-| [single_agent](patterns/single_agent/README.md) (baseline) | 1.00 | 1.00 | 1.00 | 1.0× |
-<!-- /publish -->
-
-**What it shows:** with a frontier model, the single agent solves both tasks alone, so no architecture can beat it here. The multi-agent ones match it at 4 to 16 times the tokens. That's an honest result for small tasks, and it agrees with the sources: they say multi-agent systems pay off on work too large or too parallel for one agent, which these tasks are not. The small model's main failure, agents claiming work they had not done, did not occur.
-
-**Checks:** all 200 agent tool calls were audited, and none read the repo, graders or hidden tests. Every read-only or no-tools role kept to its rules. One harness bug (a file written to the wrong folder) was found, fixed and re-run; details in [docs/RESULTS.md](docs/RESULTS.md#claude-run-2026-12-01).
-
-## Pilot results
-
-> [!WARNING]
-> **Not a ranking, and not each architecture's real capability.** One run per architecture per task, with OpenAI's smallest model (`gpt-5-nano`) at low reasoning effort, on four small tasks, for $0.224 in total. The architectures were built and reported on with frontier models, often on tasks lasting hours or days, so a cheap model on minute-long tasks understates what they can do. It particularly hurts designs that pass work between many agents, because every hand-off is another chance for a weak model to fail. Read these numbers as "everything runs end to end, and here is what each costs", not as which architecture is best.
-
-<!-- publish:table pilot-2026-11-29 compact -->
-| Architecture | Mean | code_impl | crafting | multi_doc | scheduling | Tokens vs single agent |
-|---|---|---|---|---|---|---|
-| [claim_board](patterns/claim_board/README.md) | 0.69 | 1.00 | 0.00 | 0.80 | 0.96 | 10.8× |
-| [dual_ledger](patterns/dual_ledger/README.md) | 0.67 | 0.00 | 1.00 | 0.80 | 0.86 | 10.0× |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | 0.52 | 0.67 | 0.00 | 0.40 | 1.00 | 6.9× |
-| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.47 | 0.87 | 0.00 | 1.00 | 0.00 | 1.1× |
-| [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 0.40 | 1.00 | 0.00 | 0.60 | 0.00 | 6.9× |
-| [single_agent](patterns/single_agent/README.md) (baseline) | 0.38 | 0.93 | 0.00 | 0.60 | 0.00 | 1.0× |
-| [agent_teams](patterns/agent_teams/README.md) | 0.25 | 0.20 | 0.00 | 0.80 | 0.00 | 6.8× |
-| [tournament_evolution](patterns/tournament_evolution/README.md) | 0.25 | 0.00 | 0.00 | 1.00 | 0.00 | 8.9× |
-| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.23 | 0.00 | 0.00 | 0.00 | 0.93 | 5.9× |
-| [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 0.20 | 0.00 | 0.00 | 0.80 | 0.00 | 3.6× |
-<!-- /publish -->
-
-Scores run from 0 to 1. The tasks are the four of seven where the single agent did not already score 1.00 in a calibration sweep.
-
-**How noisy one run is.** The single agent scored 0.93 and then 0.00 on the identical scheduling task, an hour apart. Gaps of this size between single runs are within the noise.
-
-**What the traces show:**
-- **Agents claiming work they didn't do.** Most zeros on `code_impl` are agents stating they wrote `solution.py` when nothing was written. No architecture's review step caught it.
-- **A wrong tournament winner.** `tournament_evolution` had three candidates with working code but crowned one that had written nothing.
-- **Handoffs that rarely happened.** In `swarm_handoff`, the first agent usually answered on its own, so it behaved almost exactly like the single agent.
-- **Crafting.** Only `dual_ledger` solved the strictly sequential crafting task.
-
-Full write-up, costs, raw data and how to reproduce: [docs/RESULTS.md](docs/RESULTS.md). Getting representative results needs a strong model and the full protocol in [docs/PLAN.md](docs/PLAN.md) (5 instances per task, 3 repeats each).
 
 ## The architectures
 
