@@ -71,3 +71,7 @@ All quotes are from https://www.anthropic.com/engineering/multi-agent-research-s
 - Whether the GitHub cookbook prompts (C) are exactly the prompts the production system used. A calls them "example prompts from our system".
 - How Memory is implemented in production (tool interface, storage) and whether subagents can read it. A says only that the lead saves its plan there.
 - The exact production values for subagent caps and tool-call limits. The only numbers are the prompt numbers quoted above.
+
+## Published-benchmark runs (2026-12-16)
+
+The benchmark runs in [docs/RESULTS.md](../../docs/RESULTS.md) use the cookbook prompts (C) verbatim: `research_lead_agent.md` for the lead and `research_subagent.md` for the subagents. Every agent runs on the same model, and the lead and its subagents use web search and fetch. The tool names in the prompts are mapped to Claude Code's in one appended note. The CitationAgent pass isn't run, because it adds citations without changing the answer. See `benchmarks/browsecomp/bc_run.py`.

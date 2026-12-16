@@ -1,6 +1,9 @@
 # Pattern Swarms
 
-A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source and run on one shared harness. Every agent in every architecture gets the same model, the same tools and the same token budget, and a single-agent baseline runs on the same footing. All of them are scored on seven generated task families by deterministic graders.
+A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source, plus a single-agent baseline. The repo has two parts:
+
+- **Published-benchmark results:** three of the architectures (Anthropic's research system, OpenAI's Swarm and Microsoft's Magentic-One) compared with a single agent on τ-bench retail, BrowseComp and AssistantBench. Every agent runs on Claude Haiku 4.5, and each benchmark uses its official scorer. See [the results below](#results-on-published-benchmarks-2026-12-16).
+- **A learning harness:** all nine architectures implemented on one offline harness, with seven generated task families and deterministic graders, for studying how each design works.
 
 > [!NOTE]
 > **Latest results (2026-12-16):** single agent vs Anthropic's research system, OpenAI's Swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, every agent on Claude Haiku 4.5. See [below](#results-on-published-benchmarks-2026-12-16) and [docs/RESULTS.md](docs/RESULTS.md).
@@ -30,7 +33,7 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 ## Results on published benchmarks (2026-12-16)
 
-A single agent against three published multi-agent designs: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`).
+A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). The other six weren't run on these benchmarks.
 
 - **Model:** every agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools.
 - **Benchmarks:** τ-bench retail (20 tasks), BrowseComp (50 questions; Magentic-One ran the first 20) and AssistantBench (33 dev-set questions).
@@ -48,12 +51,11 @@ A single agent against three published multi-agent designs: Anthropic's research
 Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On those same 20, the single agent scored 0.35, Anthropic's research system 0.30 and the swarm 0.30.
 
 **What it shows:**
-- **Web research:** the multi-agent designs helped, though not by much.
-  - On AssistantBench, the swarm configuration (+0.16) and Magentic-One (+0.13) beat the single agent by more than the noise.
-  - On the 20 BrowseComp questions it ran, Magentic-One got 11 right against the single agent's 7, at about 10× the cost per correct answer.
-  - The other gains on BrowseComp are within noise.
-- **Customer service (τ-bench):** OpenAI's customer-service swarm scored 10/20 against the single agent's 17/20. Anthropic's design tied the single agent.
-- **Cost:** the single agent had the lowest or near-lowest cost per correct answer everywhere.
+- **One difference holds up after correcting for multiple comparisons.** On AssistantBench, the OpenAI swarm configuration beat the single agent (0.41 vs 0.25, Holm p = 0.035). But its Research agent answered every question without handing off. The gain therefore comes from that agent's prompt and setup (the Agents SDK's research-agent instructions), not from agents working together.
+- **Other differences are suggestive, not established at this sample size:**
+  - Magentic-One on BrowseComp (11 vs 7 of 20) and on AssistantBench.
+  - OpenAI's customer-service swarm, which did worse on τ-bench (10 vs 17 of 20).
+- **Cost:** multi-agent runs cost 1.5-10× more. The single agent had the lowest or near-lowest cost per correct answer on every benchmark.
 - **Behaviour:** the research swarm never handed off, while Anthropic's lead did delegate on BrowseComp.
 
 Confidence intervals, costs, agent behaviour, limitations and reproduction: [docs/RESULTS.md](docs/RESULTS.md).
@@ -129,7 +131,9 @@ A suggested path if you are new to multi-agent systems:
 9. [planner_worker_judge](patterns/planner_worker_judge/README.md): read right after claim_board. It is Cursor's account of why the flat shape failed for them and the hierarchy they adopted.
 10. [tournament_evolution](patterns/tournament_evolution/README.md): a different idea altogether. The agents produce competing whole solutions, and one is selected rather than merged.
 
-## How the benchmark works
+## How the learning harness works
+
+This section describes the offline harness used for the generated task families. The published-benchmark results above don't use it: they run each agent as a Claude Code session with each benchmark's own tools and scorer. Their setup is in [docs/RESULTS.md](docs/RESULTS.md#setup).
 
 Patterns are built only from the harness's pieces in [`src/swarmbench/core.py`](src/swarmbench/core.py): a `Context` that holds the budget, usage counters and trace, and `Agent`, a tool loop with a fresh context. As a result, differences in scores come from the architecture rather than from differing plumbing.
 
@@ -152,7 +156,7 @@ flowchart TD
     RES --> LB["Leaderboard<br/>swarmbench report"]
 ```
 
-**Fairness rules** (from [`docs/PLAN.md`](docs/PLAN.md), enforced in code):
+**Fairness rules for the learning harness** (from [`docs/PLAN.md`](docs/PLAN.md), enforced in code):
 
 1. One model and one effort level for every agent in every pattern. `Context.complete` is the only path to the model.
 2. The same four workspace tools (`list_files`, `read_file`, `write_file`, `run_python`), or a subset. Patterns may add coordination tools only (delegate, handoff, task list, mailbox, git sync).

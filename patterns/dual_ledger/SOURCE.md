@@ -84,3 +84,7 @@ From [B] (summary tool, fragments only): "far from human-level performance and c
 - Whether the stall counter in the experiments decremented on progress. [P] is silent, [C1] does not decrement, and [C2] does.
 - The paper's exact GAIA-specific final-answer prompt. It is mentioned but not published in [P].
 - The blog [B] was seen only through a summarising tool. Its quotes are fragments and were not checked against the raw page.
+
+## Published-benchmark runs (2026-12-16)
+
+The benchmark runs in [docs/RESULTS.md](../../docs/RESULTS.md) add the WebSurfer back, with Magentic-One's WebSurfer description. It browses with WebSearch and WebFetch, because this harness has no Chromium browser, so clicking, scrolling, form filling and screenshots aren't available. The Orchestrator prompts, ledgers, stall counter and re-planning are imported unchanged from `pattern.py`. See `benchmarks/assistantbench/ab_run.py`.

@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Dialogs', detail: 'architecture and simulated customer alternate until ###STOP###' }],
 }
 const OPUS = args.model, SONNET = args.model
-const TAUBR = 'C:/Users/kaifk/AppData/Local/Temp/bench/tau'
+const TAUBR = 'D:/bench/tau'  // folder holding tau_session.py, tau_user.py, tau_role.py and tau-bench-main/
 const TAUPY = 'PYDANTIC_DISABLE_PLUGINS=__all__ python'
 const render = (tr) => tr.map(([who, text]) => `${who}: ${text}`).join('\n\n')
 // ---------------- orchestrator_workers (patterns/orchestrator_workers/pattern.py + SOURCE.md) ----------------
@@ -271,6 +271,73 @@ async function swarmHandoff(t, ph, dir) {
   return answer
 }
 
+// ---------------- swarm_cs: OpenAI Swarm's customer-service configuration (examples/airline) mapped to retail ----------------
+// Source: openai/swarm examples/airline/configs/agents.py + swarm/repl/repl.py run_demo_loop.
+//   Triage Agent (transfer functions only) -> Flight Modification Agent (router: cancel vs change) -> Flight cancel /
+//   Flight change traversal; Lost baggage traversal. Specialists: STARTER_PROMPT + their own POLICY, functions =
+//   escalate_to_agent + their actions + transfer_to_triage + case_resolved. run_demo_loop keeps ONE message history
+//   and keeps the active agent across user turns (agent = response.agent).
+// Retail mapping: Triage -> Pending Order Agent (router: cancel vs modify) -> Cancel / Modify; Triage -> Delivered
+//   Order Agent (router: return vs exchange) -> Return / Exchange; Triage -> Account Agent (profile address and
+//   information; retail has this action, airline has no counterpart). STARTER_PROMPT = general part of tau-bench's
+//   retail policy, POLICY = that specialist's own section (tau_role.py). escalate_to_agent = transfer_to_human_agents.
+// Deviations: (1) specialists also get tau-bench's read-only lookup tools, standing in for the customer/flight
+//   context the airline example injects (tau-bench requires authenticating and looking the user up); (2) the
+//   triage prompt's "customer context is here: ..." line is dropped (there is no injected context); (3) no
+//   case_resolved (in tau-bench the customer ends the conversation); (4) as in swarm_handoff, a turn's own tool
+//   calls are not replayed as raw messages, but every agent can print the store tool calls made so far; (5) at most
+//   SH_MAX_HANDOFFS transfers per customer turn (Swarm's run() max_turns).
+const CS_TRIAGE_DOC = 'Call this function when a user needs to be transferred to a different agent and a different policy.\n    For instance, if a user is asking about a topic that is not handled by the current agent, call this function.'
+const CS_ROUTER = (name, topic, a, b) => `You are a ${name} for a customer service retail store company.
+      You are an expert customer service agent deciding which sub intent the user should be referred to.
+You already know the intent is for ${topic} related question. First, look at message history and see if you can determine if the user wants to ${a} or ${b}.
+Ask user clarifying questions until you know whether or not it is a ${a} request or ${b} request. Once you know, call the appropriate transfer function. Either ask clarifying questions, or call one of your functions, every time.`
+const CS_AGENTS = {
+  'Triage Agent': { role: 'triage', transfers: ['Pending Order Agent', 'Delivered Order Agent', 'Account Agent'],
+    instructions: `You are to triage a users request, and call a tool to transfer to the right intent.
+    Once you are ready to transfer to the right intent, call the tool to transfer to the right intent.
+    You dont need to know specifics, just the topic of the request.
+    When you need more information to triage the request to an agent, ask a direct question without explaining why you're asking it.
+    Do not share your thought process with the user! Do not make unreasonable assumptions on behalf of user.` },
+  'Pending Order Agent': { role: 'pending_order', transfers: ['Cancel Order Agent', 'Modify Order Agent'],
+    instructions: CS_ROUTER('Pending Order Agent', 'pending order modification', 'cancel their pending order', 'modify their pending order') },
+  'Delivered Order Agent': { role: 'delivered_order', transfers: ['Return Agent', 'Exchange Agent'],
+    instructions: CS_ROUTER('Delivered Order Agent', 'delivered order', 'return items of their delivered order', 'exchange items of their delivered order') },
+  'Cancel Order Agent': { role: 'cancel', transfers: ['Triage Agent'] },
+  'Modify Order Agent': { role: 'modify', transfers: ['Triage Agent'] },
+  'Return Agent': { role: 'return', transfers: ['Triage Agent'] },
+  'Exchange Agent': { role: 'exchange', transfers: ['Triage Agent'] },
+  'Account Agent': { role: 'account', transfers: ['Triage Agent'] },
+}
+const csFn = (n) => n === 'Triage Agent' ? 'transfer_to_triage' : 'transfer_to_' + n.replace(/ Agent$/, '').toLowerCase().replace(/ /g, '_')
+const CS_SCHEMA = { type: 'object', properties: { action: { type: 'string', enum: ['transfer', 'reply'] }, transfer_to: { type: 'string' }, message: { type: 'string' } }, required: ['action', 'transfer_to', 'message'] }
+
+async function swarmCS(state, t, ph, dir) {
+  // state persists across customer turns: { active, messages: [[who, text]], seen }
+  if (!state.active) { state.active = 'Triage Agent'; state.messages = [['Agent', 'Hi! How can I help you today?']]; state.seen = 1 }
+  for (const [who, text] of t.tr.slice(state.seen)) if (who === 'User') state.messages.push(['User', text])
+  state.seen = t.tr.length
+  const role = (n) => CS_AGENTS[n].role
+  for (let hop = 0, call = 0; call < 2 * (SH_MAX_HANDOFFS + 1); call++) {
+    const a = CS_AGENTS[state.active], leaf = !a.instructions
+    const fns = a.transfers.map(n => `- ${csFn(n)}()${n === 'Triage Agent' ? ': ' + CS_TRIAGE_DOC : ''}`).join('\n')
+    const instr = leaf ? `Your instructions are the policy printed by: ${TAUPY} "${TAUBR}/tau_role.py" ${a.role} policy\nRead it first and follow it exactly.` : a.instructions
+    const store = leaf
+      ? `Your store functions are listed by: ${TAUPY} "${TAUBR}/tau_role.py" ${a.role} tools\nCall one with: ${TAUPY} "${TAUBR}/tau_role.py" ${a.role} call "${dir}" <tool_name> '<json arguments>'\nYou have no other store functions.`
+      : 'You have no store functions; your only functions are your transfer functions.'
+    const prompt = `You are the ${state.active} of an online retail store's customer service, in a conversation with a customer.\n\n# Instructions\n${instr}\n\n# Your functions\n${store}\nTransfer functions (calling one hands the conversation to that agent, who sees the whole conversation):\n${fns}\n\nUse only these shell commands (Bash); do not read, list or search any files on this computer, and do not browse. Store tool calls made so far in this conversation (by any agent): ${TAUPY} "${TAUBR}/tau_session.py" log "${dir}"\n\n# Conversation so far\n${shRender(state.messages)}\n\n# How to respond\nEnd your turn by returning an object:\n- action "transfer", transfer_to = one of your transfer function names, message = "" : calls that transfer function. Do not message the customer.\n- action "reply", transfer_to = "", message = your next single message to the customer. Before returning, send exactly that message once with: ${TAUPY} "${TAUBR}/tau_session.py" respond "${dir}" '<message>'\nIf you called transfer_to_human_agents this turn, end message with a line containing only TRANSFERRED.\nOnly your message is kept in the conversation, not your own tool calls.`
+    const r = await agent(prompt, { model: args.model, schema: CS_SCHEMA, label: `cs ${role(state.active)}-${hop} ${t.id}`, phase: ph })
+    if (!r) { log(`cs ${t.id}: ${state.active} returned nothing`); continue }
+    const target = a.transfers.find(n => csFn(n) === r.transfer_to)
+    if (r.action !== 'transfer') { state.messages.push([state.active, r.message || '']); return r.message || '' }
+    if (!target) { state.messages.push([`${state.active} called ${r.transfer_to}`, `Error: no function ${r.transfer_to}`]); continue }
+    if (hop >= SH_MAX_HANDOFFS) { state.messages.push([`${state.active} called ${r.transfer_to}`, 'Handoffs are no longer available. Answer the request yourself.']); continue }
+    state.messages.push([`${state.active} called ${r.transfer_to}`, JSON.stringify({ assistant: target })])
+    log(`cs ${t.id}: ${state.active} -> ${target}`)
+    state.active = target; hop++
+  }
+  return ''
+}
 
 const TURN = (dir, tr) => `You are the customer-service side of an online retail store, in a conversation with a customer. Get the store policy and your tools with the commands below, and follow the policy exactly.
 
@@ -304,11 +371,15 @@ Reply with only your next single message as the user (or ###STOP### alone if you
 async function dialog(arch, task) {
   const dir = `${args.base}/${arch}/t${task}`
   const tr = [['Agent', 'Hi! How can I help you today?']]
+  const state = {}
   for (let turn = 1; turn <= args.maxTurns; turn++) {
     const u = (await userTurn(task, tr, `user ${arch} t${task} turn ${turn}`)) || ''
     tr.push(['User', u.trim()])
     if (u.includes('###STOP###')) return { ended: 'stop', turns: turn }
-    const reply = (await ARCH[arch]({ id: `${arch}-t${task}-turn${turn}`, prompt: TURN(dir, tr) }, 'Dialogs', dir)) || ''
+    const id = `${arch}-t${task}-turn${turn}`
+    const reply = (arch === 'swarm_cs'
+      ? await swarmCS(state, { id, tr }, 'Dialogs', dir)
+      : await ARCH[arch]({ id, prompt: TURN(dir, tr) }, 'Dialogs', dir)) || ''
     const transferred = /^\s*TRANSFERRED\s*$/m.test(reply)
     tr.push(['Agent', reply.replace(/^\s*TRANSFERRED\s*$/m, '').trim()])
     if (transferred) return { ended: 'transfer', turns: turn }

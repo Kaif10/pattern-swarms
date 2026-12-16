@@ -2,7 +2,7 @@
 
 Adapters for running the architectures on benchmarks the labs themselves used, with each benchmark's official data, prompt format and scoring. Results are in [docs/RESULTS.md](../docs/RESULTS.md). `build_grid.py` recomputes and audits every published score from the raw outputs; `grid_stats.py` adds confidence intervals and paired differences.
 
-The architectures are run as Claude Code workflows ([`workflows/`](../workflows)): each agent is a Claude Code subagent, and the control flow and prompts come from each architecture's `pattern.py`.
+Every agent step runs on Claude Code. τ-bench conversations for the single agent and Anthropic's design ran as Claude Code workflows ([`workflows/`](../workflows)). The τ-bench customer-service swarm, BrowseComp and AssistantBench runs use headless `claude -p` sessions driven by the Python runners here. Control flow and prompts come from each architecture's `pattern.py` or its published prompts.
 
 ## τ-bench (retail)
 

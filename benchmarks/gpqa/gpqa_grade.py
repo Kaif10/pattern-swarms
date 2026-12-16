@@ -1,7 +1,8 @@
-"""Score GPQA answers with simple-evals' ANSWER_PATTERN_MULTICHOICE. usage: gpqa_grade.py <responses.json: {group: {qid: text}}>"""
+"""Score GPQA answers with simple-evals' ANSWER_PATTERN_MULTICHOICE.
+usage: gpqa_grade.py <responses.json: {group: {qid: text}}> [gpqa_key.json]"""
 import json, re, sys, collections
 PAT = r"(?i)Answer[ \t]*:[ \t]*\$?([A-D])\$?"
-key = json.load(open(r"C:\Users\kaifk\AppData\Local\Temp\bench\gpqa_key.json", encoding="utf-8"))
+key = json.load(open(sys.argv[2] if len(sys.argv) > 2 else "gpqa_key.json", encoding="utf-8"))
 res = json.load(open(sys.argv[1], encoding="utf-8"))
 out = {}
 for group, by in res.items():
