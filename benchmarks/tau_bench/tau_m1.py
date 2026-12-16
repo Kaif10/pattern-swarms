@@ -23,8 +23,9 @@ M = ab_run.M
 # Magentic-One's team without the WebSurfer (pattern.py's team): there is no web in tau-bench.
 ab_run.NAMES, ab_run.TEAM = M.NAMES, M.TEAM
 
-TAUBR = os.environ.get("TAUBR", r"C:\Users\kaifk\AppData\Local\Temp\bench\tau")
+TAUBR = os.environ.get("TAUBR", r"D:\bench\tau")
 PY = sys.executable
+TAU_PYTHON = os.environ.get("TAU_PYTHON", os.path.join(ROOT, ".venv", "Scripts", "python.exe"))
 os.environ["PYDANTIC_DISABLE_PLUGINS"] = "__all__"
 MAX_TURNS = 15
 
@@ -41,13 +42,16 @@ def render(tr):
 
 def turn_task(session, tr):
     ts = os.path.join(TAUBR, "tau_session.py").replace("\\", "/")
+    # the exact interpreter that has tau-bench's dependencies; a bare "python" launched from the terminal's code can
+    # resolve to a base interpreter without them on Windows
+    py = TAU_PYTHON.replace("\\", "/")
     s = session.replace("\\", "/")
     return (f"You are the customer-service side of an online retail store, in a conversation with a customer. "
             f"The store policy and tools are available only through this command-line program, run from Python "
             f"(subprocess) or a shell:\n"
-            f"  policy: python \"{ts}\" wiki\n  tool list: python \"{ts}\" tools\n"
-            f"  call a tool: python \"{ts}\" call \"{s}\" <tool_name> '<json arguments>'\n"
-            f"  tool calls made so far: python \"{ts}\" log \"{s}\"\n"
+            f"  policy: \"{py}\" \"{ts}\" wiki\n  tool list: \"{py}\" \"{ts}\" tools\n"
+            f"  call a tool: \"{py}\" \"{ts}\" call \"{s}\" <tool_name> '<json arguments>'\n"
+            f"  tool calls made so far: \"{py}\" \"{ts}\" log \"{s}\"\n"
             f"Follow the policy exactly. Do not read or search any other files.\n\n"
             f"The conversation so far (User = the customer, Agent = the store):\n\n{render(tr)}\n\n"
             f"Your job now: take whatever actions this turn needs, then give the store's next single message to the "

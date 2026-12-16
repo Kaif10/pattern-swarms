@@ -1,78 +1,128 @@
 # Results
 
-Results on published benchmarks, each with its official data, prompt format and scorer.
+Does a published multi-agent architecture beat one agent with the same model and tools? This page runs three published designs and a single-agent baseline on benchmarks the designs' authors used, or close equivalents. Each benchmark uses its official data and scorer.
 
-## Published benchmarks, 2026-12-06
+## Published benchmarks on Haiku 4.5, 2026-12-16
 
-The earlier runs used tasks written for this repo, which the single agent solved on its own. This round uses benchmarks the labs themselves used, each with its official data, prompt format and scoring, and calibrates the single agent first so that a benchmark is only used where it leaves room to improve.
+### Setup
 
-### Calibration: which benchmark and model leave headroom
+- **Model:** every agent in every architecture is Claude Haiku 4.5 (`claude-haiku-4-5-20251001`). Each agent step is a headless Claude Code session (`claude -p`) with the same harness. No architecture gets a stronger model for any role.
+- **Other models:**
+  - Claude Sonnet 5.5 plays τ-bench's simulated customer, with τ-bench's exact user prompt. It is the same for every architecture.
+  - Claude Sonnet 4.6 grades BrowseComp, using simple-evals' grader template word for word.
+- **Architectures:** each is built from its authors' published prompts and structure. Per-agent tools and roles are part of each design, so they are kept as published.
 
-| Benchmark | Source of the architecture claim | Single-agent score | Used for a comparison? |
-|---|---|---|---|
-| τ-bench retail, test tasks 0-9 | LangChain's benchmark of OpenAI-style swarm vs supervisor | Opus 5.5 10/10, Sonnet 5.5 10/10 | No: no headroom |
-| τ-bench retail, test tasks 0-19 | as above | **Haiku 5.5 16/20 (80%)**, **Haiku 4.5 17/20 (85%)** | **Yes, with both Haikus** |
-| GPQA Diamond, 40 questions (OpenAI simple-evals copy and format) | Google AI co-scientist | Haiku 5.5 38/40, Opus 5.5 37/40, Sonnet 5.5 35/40 | No: at the ceiling for every model |
-| BrowseComp, first 20 of the official sample | Anthropic's research system | Opus 5.5 16/18 graded | No: see below |
-| GAIA | Magentic-One | not run | No: gated behind a Hugging Face login that was not available |
-
-**Which models could be used.** Claude Code workflows accept full model IDs. Probing them showed `claude-haiku-4-5`, `claude-sonnet-4-6` and `claude-opus-4-5` are served as requested; `claude-opus-4-1` and `claude-opus-4-0` are silently served by Opus 5.5 (so not used); Claude 3.x and Sonnet 4.0/4.5 are unavailable. Haiku 4.5 is the oldest and weakest model available. It should have been probed before any of the runs above; the earlier comparisons used models that were too strong.
-
-Raw numbers: [calibrations-2026-12-06.json](results/calibrations-2026-12-06.json).
-
-**BrowseComp could not be run at scale.** Claude Code allows 200 web searches per session, shared by every agent. The Opus calibration used most of them; Sonnet and Haiku runs started afterwards hit the limit ("this session's web search budget is used up"), so their scores are invalid and not reported. Six architectures on 20 questions would need thousands of searches. Working around the limit was not attempted.
-
-### τ-bench retail on Haiku 4.5: single agent vs supervisor vs swarm
-
-The same comparison, setup, tasks, prompts and scoring as the Haiku 5.5 run below, with every store-side agent on Claude Haiku 4.5 (`claude-haiku-4-5-20251001`, confirmed from the model that served each call). The simulated customer is Sonnet 5.5, as before. One run per task; the three architectures ran in parallel.
-
-<!-- publish:table tau-bench-haiku45-2026-12-06 -->
-| Architecture | Mean | tau_retail | Tokens vs single agent | Tokens per run |
-|---|---|---|---|---|
-| [swarm_handoff](../patterns/swarm_handoff/README.md) | 0.90 | 0.90 | - | - |
-| [orchestrator_workers](../patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - | - |
-| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.85 | 0.85 | - | - |
-<!-- /publish -->
-
-| Architecture | Failed tasks | Store-side agent calls | Tokens, store side (incl. cached input) |
-|---|---|---|---|
-| single_agent | 0, 6, 7 | 113 | 23.7M |
-| orchestrator_workers | 4, 5, 11 | 120 (lead), 2 subagents in total | 26.1M |
-| swarm_handoff | 2, 19 | 112 (+7 in the task 9 re-run) | 24.9M + 1.6M |
-
-**What it shows:**
-- **The weaker model did not open a gap.** 17, 17 and 18 out of 20; the single agent and the supervisor tie, and the swarm's one extra task is within noise. Haiku 4.5 alone scores almost the same as Haiku 5.5 alone (17 vs 16-18), so τ-bench retail leaves little room on any available Claude model.
-- **No architecture failed the same tasks.** Every task was solved by at least one architecture, which points to run-to-run variation rather than one design being better at certain tasks.
-- **The architectures again collapsed into a single agent.** The swarm's first agent (the Research agent) answered every turn and never handed off. The supervisor's lead spawned only 2 subagents across 20 conversations. With identical tools for every agent, neither model saw a reason to split the work.
-
-**Audit:** every tool call by every agent in the three runs (2,681 in total) was checked. Store-side agents only ran τ-bench's tools through the bridge, apart from writing the text of a reply into a scratch file before sending it. None read τ-bench's task files, the customer script or the database directly, and none used the web. Simulated customers only read their own role prompt.
-
-**Problems found:** in the swarm run, task 9 crashed partway through when an agent ended without returning its structured output. Its database already matched the goal at that point, but a cut-off conversation was not counted: task 9 was re-run from a fresh session and that run (reward 1) is the one scored. Two supervisor conversations (tasks 7 and 8) reached the 15-turn cap; they were scored as they stood, as in every run, and both earned reward 1.
-
-### τ-bench retail on Haiku 5.5: single agent vs supervisor vs swarm
-
-LangChain's comparison, on τ-bench's own retail environment: a single agent, a supervisor (`orchestrator_workers`, Anthropic's lead-and-subagents design) and a swarm (`swarm_handoff`, OpenAI's handoff design). Test tasks 0-19, one run each. Every store-side agent is Claude Haiku 5.5; the simulated customer is Claude Sonnet 5.5 with τ-bench's exact user prompt, the same for every architecture. Agents act on the store only through τ-bench's own tools (a command-line bridge to its Python code), and every conversation is scored with τ-bench's own reward (final database state plus required outputs). Each turn's agents start fresh and see the same history: the conversation and a log of the tool calls made so far.
-
-<!-- publish:table tau-bench-2026-12-06 -->
-| Architecture | Mean | tau_retail | Tokens vs single agent | Tokens per run |
-|---|---|---|---|---|
-| [swarm_handoff](../patterns/swarm_handoff/README.md) | 0.95 | 0.95 | - | - |
-| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.90 | 0.90 | - | - |
-| [orchestrator_workers](../patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - | - |
-<!-- /publish -->
-
-| Architecture | Store-side agent calls | Tokens (store side) |
+| Setup | Source | Configuration used |
 |---|---|---|
-| single_agent | 138 | 7.2M |
-| swarm_handoff | 134 | 7.2M |
-| orchestrator_workers | 206 (252 lead turns, 65 subagents) | 10.3M |
+| `single_agent` | baseline | Claude Code's default agent. Web: WebSearch, WebFetch, Bash for code. τ-bench: τ-bench's own tools. |
+| `orchestrator_workers` | Anthropic's multi-agent research system | The lead and subagent prompts from Anthropic's cookbook, verbatim. The lead plans, spawns research subagents and writes the answer; it has search and fetch tools itself. The citation pass is not run; it adds citations but doesn't change the answer. |
+| `swarm_handoff` | OpenAI Swarm | **τ-bench:** OpenAI's customer-service example: triage and router agents with transfer functions only, and specialists (cancel, modify, return, exchange, account) that each have only their own store tools and their own policy section. **Web benchmarks:** Research, Planning and Report-writing agents share one conversation. The research agent has the web and code tools. The active agent may transfer the conversation; the agent that replies without transferring gives the answer. |
+| `dual_ledger` | Microsoft's Magentic-One | The Orchestrator prompts, Task Ledger and Progress Ledger loop, stall counter and re-planning from Microsoft's open-source code, unchanged. The team is WebSurfer, Coder, FileSurfer and ComputerTerminal. |
 
-**What it shows:**
-- **No architecture beat the single agent by more than noise.** 19, 18 and 17 out of 20 differ by one task each; with 20 tasks and one run, that is within run-to-run variation.
-- **The swarm never handed off.** In all 171 of its turns the first agent (the Research agent) answered the customer itself, so `swarm_handoff` behaved as a single agent here; its score says nothing about handoffs. LangChain's version gave each specialist different tools and domains; ours, under this repo's one-harness rule, differ only in instructions, which removes the reason to hand off.
-- **The supervisor rarely delegated** (65 subagents over 252 lead turns), cost about 40% more tokens, and scored one task lower.
-- Task 18 defeated all three; task 5 defeated the single agent and the supervisor.
+- **Benchmarks:**
+  - **τ-bench retail:** test tasks 0-19, scored by τ-bench's own reward. This is LangChain's benchmark of the swarm vs supervisor designs.
+  - **BrowseComp:** 50 questions from the official sample (`random.Random(0)`), with simple-evals' prompt and grader. Anthropic's research system targets this kind of hard web research.
+  - **AssistantBench:** all 33 dev-set questions, scored by the official `question_scorer`, which gives partial credit for close answers. This was Magentic-One's web benchmark.
+- One run per question.
 
-**Audit:** every tool call by a store-side agent was checked. None ran the customer-instruction script, read τ-bench's task files or the session database directly, or browsed. Simulated customers only read their own role prompt.
+### Results
 
-**Problems found:** the first attempt hit Claude Code's limit of 1,000 agents per workflow after 25 of the 60 conversations. Those 25 were kept; the other 35 were reset and re-run from scratch in separate workflows, so every scored conversation ran to its own end.
+Each cell is the mean score: τ-bench reward, BrowseComp correct, AssistantBench accuracy.
+
+<!-- publish:table grid-haiku45-2026-12-16 -->
+| Architecture | assistantbench | browsecomp | tau_retail |
+|---|---|---|---|
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.25 | 0.30 | 0.85 |
+| [orchestrator_workers](../patterns/orchestrator_workers/README.md) | 0.36 | 0.34 | 0.85 |
+| [swarm_handoff](../patterns/swarm_handoff/README.md) | 0.41 | 0.38 | 0.50 |
+| [dual_ledger](../patterns/dual_ledger/README.md) | 0.38 | 0.55 | not run |
+<!-- /publish -->
+
+**Magentic-One on BrowseComp ran only the first 20 of the 50 questions.** Its team makes many model calls per question: a median of 12, with a maximum of 49, and up to 50 minutes per question. All four setups on those same 20 questions:
+
+| Setup | Correct | Mean | 95% CI | Cost | Cost per correct |
+|---|---|---|---|---|---|
+| single_agent | 7/20 | 0.350 | [0.150, 0.550] | $11.35 | $1.62 |
+| orchestrator_workers | 6/20 | 0.300 | [0.100, 0.500] | $41.43 | $6.90 |
+| swarm_handoff | 6/20 | 0.300 | [0.100, 0.500] | $18.77 | $3.13 |
+| dual_ledger | 11/20 | 0.550 | [0.350, 0.750] | $109.83 | $9.98 |
+
+### Confidence intervals, paired differences and cost
+
+The 95% intervals are percentile bootstrap, 10,000 resamples, seed 0. "Diff vs single" is the paired difference from the single agent on the same questions. A difference is clear of noise only when its interval excludes zero. Cost is the solver's API cost as reported by Claude Code. Costs aren't reported for τ-bench, where the sessions didn't record them. The table is generated by `python benchmarks/grid_stats.py docs/results/grid-haiku45-2026-12-16.json`.
+
+| Benchmark | Setup | n | Mean | 95% CI | Diff vs single (paired) | 95% CI of diff | Cost | Cost per correct |
+|---|---|---|---|---|---|---|---|---|
+| tau_retail | single_agent | 20 | 0.850 | [0.700, 1.000] | — | — | — | — |
+| tau_retail | orchestrator_workers | 20 | 0.850 | [0.700, 1.000] | +0.000 (n=20) | [-0.250, +0.250] | — | — |
+| tau_retail | swarm_handoff | 20 | 0.500 | [0.300, 0.700] | -0.350 (n=20) | [-0.650, -0.050] | — | — |
+| browsecomp | single_agent | 50 | 0.300 | [0.180, 0.440] | — | — | $34.89 | $2.33 |
+| browsecomp | orchestrator_workers | 50 | 0.340 | [0.200, 0.480] | +0.040 (n=50) | [-0.140, +0.220] | $113.69 | $6.69 |
+| browsecomp | swarm_handoff | 50 | 0.380 | [0.240, 0.520] | +0.080 (n=50) | [-0.060, +0.220] | $50.28 | $2.65 |
+| browsecomp | dual_ledger | 20 | 0.550 | [0.350, 0.750] | +0.200 (n=20) | [+0.050, +0.400] | $109.83 | $9.98 |
+| assistantbench | single_agent | 33 | 0.250 | [0.135, 0.373] | — | — | $9.64 | $1.17 |
+| assistantbench | orchestrator_workers | 33 | 0.355 | [0.219, 0.500] | +0.105 (n=33) | [-0.038, +0.251] | $20.32 | $1.73 |
+| assistantbench | swarm_handoff | 33 | 0.410 | [0.279, 0.541] | +0.160 (n=33) | [+0.061, +0.267] | $17.25 | $1.27 |
+| assistantbench | dual_ledger | 33 | 0.383 | [0.261, 0.510] | +0.133 (n=33) | [+0.013, +0.251] | $43.47 | $3.44 |
+
+On AssistantBench, "cost per correct" divides the cost by the summed accuracy score, which includes partial credit.
+
+### What it shows
+
+- **Web research is where multi-agent designs helped.** On AssistantBench, all three designs scored above the single agent (0.25). The OpenAI swarm configuration scored +0.16 and Magentic-One +0.13, both with intervals clear of zero. Anthropic's research system scored +0.11, but its interval includes zero.
+- **Magentic-One gave the largest gain on BrowseComp, at the highest cost.** On the 20 questions it ran, it got 11 right against the single agent's 7: a paired difference of +0.20, clear of zero. It cost about 10× as much ($9.98 per correct answer against $1.62). On the full 50 questions, Anthropic's research system (+0.04) and the swarm (+0.08) were within noise of the single agent.
+- **Customer service went the other way.** On τ-bench retail, OpenAI's customer-service swarm (triage, then specialists with only their own tools) scored 10/20 against the single agent's 17/20. That is −0.35, clear of zero. Anthropic's lead-and-subagents design tied the single agent at 17/20.
+- **More agents cost more, and the gain wasn't proportional.** On every benchmark the single agent had the lowest cost per correct answer, or close to the lowest.
+
+### What the agents actually did
+
+- **The research swarm never handed off on the web benchmarks.** The Research agent answered every BrowseComp (50/50) and AssistantBench (33/33) question itself, without transferring to the Planning or Report-writing agent. Its gains over the single agent therefore come from its prompt and setup, not from handoffs.
+- **Anthropic's research system did delegate on BrowseComp:**
+  - 25 of 50 questions used 1 subagent.
+  - The other 25 used between 2 and 16.
+  - On τ-bench the lead spawned only 2 subagents in 20 conversations.
+  - Subagent counts weren't recorded for AssistantBench.
+- **Magentic-One used its whole team:**
+  - **BrowseComp (20 questions):** the Orchestrator chose WebSurfer 96 times, Coder 15 and ComputerTerminal 6. It re-planned after a stall 12 times, and ended satisfied on 18 questions.
+  - **AssistantBench (33 questions):** WebSurfer was chosen 77 times, Coder 32 and ComputerTerminal 26.
+- **Magentic-One on τ-bench was dropped.** Its first conversation ran for 3 hours and 25 store actions without finishing. Its agents invented user IDs (`user_id_123456`) instead of looking them up, and repeated lookups. They also sent the Orchestrator's internal text ("[Orchestrator] …") to the customer. Magentic-One was designed for web and file tasks, not for a live conversation with a customer, so it has no τ-bench score.
+
+### Limitations
+
+- **Small samples:** 20 τ-bench tasks, 50 BrowseComp questions (20 for Magentic-One) and 33 AssistantBench questions, one run each. Most differences are within the intervals above.
+- **One weak model for every role.** The original systems used stronger models, and often mixed them:
+  - Anthropic reported an Opus 4 lead with Sonnet 4 subagents.
+  - Magentic-One used GPT-4o, and o1-preview in one variant.
+
+  These results answer "what does the design add when every agent is the same small model?" They don't replicate the published numbers.
+- **No real browser.** Magentic-One's WebSurfer browses with WebSearch and WebFetch, not a Chromium browser with screenshots and clicking.
+- **AssistantBench** uses the public dev set, because test-set answers are hidden.
+- **Magentic-One on BrowseComp** covers the first 20 of the 50 sampled questions, to keep its cost and run time manageable. The table above compares every setup on those same 20.
+- **Re-runs:** some runs were interrupted by usage limits, the laptop sleeping or memory pressure. Every interrupted or errored result was set aside and re-run from scratch. `benchmarks/build_grid.py` refuses to publish a cell containing any failed call, error result or usage-limit message, and it recomputes every score from the raw outputs.
+
+### Reproducing
+
+- **Runners:**
+  - `benchmarks/tau_bench/` (τ-bench bridge and roles)
+  - `benchmarks/browsecomp/bc_run.py` and `bc_grade.py`
+  - `benchmarks/assistantbench/ab_run.py`
+- **Scores:** `python benchmarks/build_grid.py <config.json> <out.json>` recomputes every score from the raw output folders and audits each cell. `benchmarks/grid_stats.py` produces the table above.
+- **Published data:** [grid-haiku45-2026-12-16.json](results/grid-haiku45-2026-12-16.json) holds per-question scores and costs. Answers aren't published, so the benchmarks' answer keys aren't leaked.
+
+## Calibration: choosing benchmarks with headroom
+
+Before the comparison, the single agent was run alone to find benchmarks it doesn't already solve.
+
+| Benchmark | Single-agent score | Used? |
+|---|---|---|
+| τ-bench retail, tasks 0-9 | Opus 5.5 10/10, Sonnet 5.5 10/10 | No: no headroom |
+| τ-bench retail, tasks 0-19 | Haiku 5.5 16/20, Haiku 4.5 17/20 | Yes, on Haiku 4.5 |
+| GPQA Diamond, 40 questions | Haiku 5.5 38/40, Opus 5.5 37/40, Sonnet 5.5 35/40; Haiku 4.5 25/40 | No: the architecture it suits (Google's AI co-scientist) is not in this comparison |
+| BrowseComp | Opus 5.5 16/18 graded; Haiku 4.5 15/50 | Yes, on Haiku 4.5 |
+| GAIA | not run | No: gated behind a Hugging Face login |
+
+**Which model was used.** Probing full model IDs showed that `claude-haiku-4-5` is served as requested. It is the oldest and weakest Claude model available, which leaves the most room for an architecture to help. Raw calibration numbers: [calibrations-2026-12-06.json](results/calibrations-2026-12-06.json).
+
+## Earlier τ-bench runs with a generic swarm
+
+Before the faithful customer-service swarm was built, τ-bench ran with a generic three-agent swarm in which every agent had the same tools. Its first agent answered every turn and never handed off, so it behaved as a single agent: 18/20 on Haiku 4.5 and 19/20 on Haiku 5.5. These runs aren't part of the comparison above, because they don't follow OpenAI's design. The data is kept in [tau-bench-haiku45-2026-12-06.json](results/tau-bench-haiku45-2026-12-06.json) and [tau-bench-2026-12-06.json](results/tau-bench-2026-12-06.json).

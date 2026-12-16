@@ -3,7 +3,7 @@
 A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source and run on one shared harness. Every agent in every architecture gets the same model, the same tools and the same token budget, and a single-agent baseline runs on the same footing. All of them are scored on seven generated task families by deterministic graders.
 
 > [!NOTE]
-> **Status:** benchmark runs in progress: single agent vs Anthropic's research system, OpenAI's swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, all agents on Claude Haiku 4.5. Results: [docs/RESULTS.md](docs/RESULTS.md).
+> **Latest results (2026-12-16):** single agent vs Anthropic's research system, OpenAI's Swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, every agent on Claude Haiku 4.5. See [below](#results-on-published-benchmarks-2026-12-16) and [docs/RESULTS.md](docs/RESULTS.md).
 
 Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pattern.py` (the implementation) and `SOURCE.md`, which traces every mechanism to a quote from the source and records every deviation. There is also a `README.md` (a learning guide with diagrams and an animated walkthrough) and `storyboard.py`, which produces the animation.
 
@@ -28,40 +28,35 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 > [!TIP]
 > **Interactive explorer.** [`docs/explorer/index.html`](docs/explorer/index.html) plays every walkthrough step by step, with play and pause controls, clickable agents and a side-by-side compare view. GitHub can't run it inside a README, so download the file and open it in a browser, or run `uv run python -m http.server -d docs/explorer`. It is built from the same storyboards as the animations; see [docs/explorer/README.md](docs/explorer/README.md).
 
-## Results on published benchmarks (2026-12-06)
+## Results on published benchmarks (2026-12-16)
 
-Each benchmark's official data, prompt format and scoring, with a single-agent calibration first so that only benchmarks with headroom are used.
+A single agent against three published multi-agent designs: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`).
 
-**τ-bench retail** (LangChain's single agent vs supervisor vs swarm comparison), test tasks 0-19, scored by τ-bench's own reward. Run twice: with Claude Haiku 4.5, the oldest and weakest Claude model available, and with Haiku 5.5.
+- **Model:** every agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools.
+- **Benchmarks:** τ-bench retail (20 tasks), BrowseComp (50 questions; Magentic-One ran the first 20) and AssistantBench (33 dev-set questions).
+- **Scoring:** each benchmark's official data and scorer.
 
-All agents on Haiku 4.5:
-
-<!-- publish:table tau-bench-haiku45-2026-12-06 compact -->
-| Architecture | Mean | tau_retail | Tokens vs single agent |
+<!-- publish:table grid-haiku45-2026-12-16 -->
+| Architecture | assistantbench | browsecomp | tau_retail |
 |---|---|---|---|
-| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.90 | 0.90 | - |
-| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - |
-| [single_agent](patterns/single_agent/README.md) (baseline) | 0.85 | 0.85 | - |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.25 | 0.30 | 0.85 |
+| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.36 | 0.34 | 0.85 |
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.41 | 0.38 | 0.50 |
+| [dual_ledger](patterns/dual_ledger/README.md) | 0.38 | 0.55 | not run |
 <!-- /publish -->
 
-All agents on Haiku 5.5:
+Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On those same 20, the single agent scored 0.35, Anthropic's research system 0.30 and the swarm 0.30.
 
-<!-- publish:table tau-bench-2026-12-06 compact -->
-| Architecture | Mean | tau_retail | Tokens vs single agent |
-|---|---|---|---|
-| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.95 | 0.95 | - |
-| [single_agent](patterns/single_agent/README.md) (baseline) | 0.90 | 0.90 | - |
-| [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.85 | 0.85 | - |
-<!-- /publish -->
+**What it shows:**
+- **Web research:** the multi-agent designs helped, though not by much.
+  - On AssistantBench, the swarm configuration (+0.16) and Magentic-One (+0.13) beat the single agent by more than the noise.
+  - On the 20 BrowseComp questions it ran, Magentic-One got 11 right against the single agent's 7, at about 10× the cost per correct answer.
+  - The other gains on BrowseComp are within noise.
+- **Customer service (τ-bench):** OpenAI's customer-service swarm scored 10/20 against the single agent's 17/20. Anthropic's design tied the single agent.
+- **Cost:** the single agent had the lowest or near-lowest cost per correct answer everywhere.
+- **Behaviour:** the research swarm never handed off, while Anthropic's lead did delegate on BrowseComp.
 
-**What it shows:** on both models, no architecture beat the single agent by more than one task out of 20, which is within noise. The weaker model didn't open a gap: Haiku 4.5 alone scored 17/20. In both runs the architectures collapsed into a single agent. The swarm's first agent answered every turn and never handed off. The supervisor rarely delegated: 2 subagents in 20 conversations on Haiku 4.5. With every agent given the same tools, neither model saw a reason to split the work.
-
-**Other benchmarks:**
-- **GPQA Diamond:** every model scored 88-95% alone, so there was no room for an architecture to help.
-- **BrowseComp:** Opus scored 16/18 alone; a full run was blocked by Claude Code's limit of 200 web searches per session.
-- **GAIA:** not run, because it is gated behind a Hugging Face login.
-
-Details, audits and problems found: [docs/RESULTS.md](docs/RESULTS.md#published-benchmarks-2026-12-06).
+Confidence intervals, costs, agent behaviour, limitations and reproduction: [docs/RESULTS.md](docs/RESULTS.md).
 
 ## The architectures
 

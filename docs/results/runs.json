@@ -1,18 +1,12 @@
 [
  {
-  "id": "tau-bench-haiku45-2026-12-06",
-  "title": "τ-bench retail on Haiku 4.5, 2026-12-06",
-  "models": "Haiku 4.5 (agents), Sonnet 5.5 (simulated customer)",
+  "id": "grid-haiku45-2026-12-16",
+  "title": "Published benchmarks on Haiku 4.5, 2026-12-16",
+  "models": "Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge",
+  "per_benchmark": true,
+  "order": ["single_agent", "orchestrator_workers", "swarm_handoff", "dual_ledger"],
   "files": [
-   "tau-bench-haiku45-2026-12-06.json"
-  ]
- },
- {
-  "id": "tau-bench-2026-12-06",
-  "title": "τ-bench retail on Haiku 5.5, 2026-12-06",
-  "models": "Haiku 5.5 (agents), Sonnet 5.5 (simulated customer)",
-  "files": [
-   "tau-bench-2026-12-06.json"
+   "grid-haiku45-2026-12-16.json"
   ]
  }
 ]

@@ -92,8 +92,9 @@ def main():
         bm, problems = cell["benchmark"], []
         rows = {"tau_retail": tau_cell, "browsecomp": bc_cell, "assistantbench": ab_cell}[bm](cfg, cell, problems)
         n = len(rows)
-        if n != EXPECTED[bm]:
-            problems.append(f"{n} instances, expected {EXPECTED[bm]}")
+        want = cell.get("expected", EXPECTED[bm])  # a cell may run a stated subset, e.g. the first 20 questions
+        if n != want:
+            problems.append(f"{n} instances, expected {want}")
         total = sum(r["score"] for r in rows)
         cost = sum(r.get("cost_usd") or 0 for r in rows)
         summary.append({"benchmark": bm, "pattern": cell["pattern"], "config": cell.get("config", ""), "n": n,

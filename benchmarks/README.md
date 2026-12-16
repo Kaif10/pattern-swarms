@@ -1,6 +1,6 @@
 # Published benchmarks
 
-Adapters for running the architectures on benchmarks the labs themselves used, with each benchmark's official data, prompt format and scoring. Results are in [docs/RESULTS.md](../docs/RESULTS.md#published-benchmarks-2026-12-06).
+Adapters for running the architectures on benchmarks the labs themselves used, with each benchmark's official data, prompt format and scoring. Results are in [docs/RESULTS.md](../docs/RESULTS.md). `build_grid.py` recomputes and audits every published score from the raw outputs; `grid_stats.py` adds confidence intervals and paired differences.
 
 The architectures are run as Claude Code workflows ([`workflows/`](../workflows)): each agent is a Claude Code subagent, and the control flow and prompts come from each architecture's `pattern.py`.
 
@@ -17,7 +17,13 @@ The architectures are run as Claude Code workflows ([`workflows/`](../workflows)
 - **Source:** OpenAI [simple-evals](https://github.com/openai/simple-evals) `browse_comp_test_set.csv`. Questions and answers are encrypted; decrypt them only in memory, never into files agents can read.
 - **`bc_prep.py`:** decrypts the questions of the official sample (`random.Random(0)`).
 - **`bc_judge_prep.py`:** pairs responses with the decrypted answers for grading, after solving has finished. Grading uses simple-evals' grader template word for word.
-- **Limit:** Claude Code allows 200 web searches per session, shared by every agent, which is far too few for a full multi-architecture run.
+- **`bc_run.py`:** runs one headless Claude Code session per question (single agent, Anthropic's research system, the swarm research configuration or Magentic-One), so each question gets its own web-search allowance (Claude Code allows 200 per session).
+- **`bc_grade.py`:** grades with simple-evals' grader template, word for word.
+
+## AssistantBench
+
+- **Source:** the public dev set (33 questions) and the official scorer from the AssistantBench leaderboard Space (`evaluation/`).
+- **`ab_run.py`:** the single agent, Anthropic's research system, the swarm research configuration or Magentic-One (with WebSurfer browsing through WebSearch and WebFetch). Gold answers are read only by the scorer, after solving.
 
 ## GPQA Diamond
 
@@ -26,5 +32,5 @@ The architectures are run as Claude Code workflows ([`workflows/`](../workflows)
 
 ## Not run
 
-- **GAIA** (Magentic-One's benchmark): gated behind a Hugging Face login.
+- **GAIA** (Magentic-One's benchmark): gated behind a Hugging Face login; AssistantBench, Magentic-One's other web benchmark, is used instead.
 - **Carlini's compiler and Cursor's browser builds:** weeks of work and tens of thousands of dollars; out of reach here.

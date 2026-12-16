@@ -80,6 +80,14 @@ def _num(v, fmt):
 
 def table(run: dict, link_prefix: str, compact: bool) -> str:
     families, rows = summarise(run["rows"])
+    if run.get("per_benchmark"):  # setups ran different benchmark sets, so a cross-benchmark mean would mislead
+        order = run.get("order", [])
+        rows.sort(key=lambda t: order.index(t["pattern"]) if t["pattern"] in order else len(order))
+        head = "| Architecture | " + " | ".join(families) + " |\n|" + "---|" * (len(families) + 1) + "\n"
+        return head + "".join(
+            f"| [{t['pattern']}]({link_prefix}{t['pattern']}/README.md){' (baseline)' if t['pattern'] == BASELINE else ''} | "
+            + " | ".join(f"{t['families'][f]:.2f}" if f in t["families"] else "not run" for f in families) + " |\n"
+            for t in rows)
     cols = ["Architecture", "Mean", *families, "Tokens vs single agent"]
     if not compact:
         cols += ["Tokens per run", "Agents", "Model calls", "$ per run"]
@@ -111,7 +119,7 @@ def pattern_block(pattern: str, runs: list[dict]) -> str:
         scores = "; ".join(f"{f} {mine['families'][f]:.2f}" for f in families if f in mine["families"])
         cost = "" if mine["ratio"] is None or pattern == BASELINE else f", {mine['ratio']:.1f}× the single agent's tokens"
         out.append(f"- **{run['title']}** ({run['models']}): {scores}{cost}.\n")
-    return "".join(out) + "\nOne run per task in each, so differences between single runs are within the noise. Full tables and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).\n"
+    return "".join(out) + "\nOne run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).\n"
 
 
 def render(path: Path, runs: list[dict], root: Path) -> str:
