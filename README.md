@@ -35,7 +35,7 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). The other six weren't run on these benchmarks.
 
-- **Model:** every agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools.
+- **Model:** every solving agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools. τ-bench's simulated customer (Sonnet 5.5) and BrowseComp's grader (Sonnet 4.6) are the same for every setup.
 - **Benchmarks:** τ-bench retail (20 tasks), BrowseComp (50 questions; Magentic-One ran the first 20) and AssistantBench (33 dev-set questions).
 - **Scoring:** each benchmark's official data and scorer.
 
@@ -55,7 +55,8 @@ Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On th
 - **Other differences are suggestive, not established at this sample size:**
   - Magentic-One on BrowseComp (11 vs 7 of 20) and on AssistantBench.
   - OpenAI's customer-service swarm, which did worse on τ-bench (10 vs 17 of 20).
-- **Cost:** multi-agent runs cost 1.5-10× more. The single agent had the lowest or near-lowest cost per correct answer on every benchmark.
+- **Cost:** on BrowseComp and AssistantBench, multi-agent runs cost 1.4-10× more, and the single agent had the lowest or near-lowest cost per correct answer. τ-bench costs weren't recorded.
+- **Tool caveat:** on BrowseComp, the single agent and Anthropic's design had web search and fetch but no code execution, while the swarm's research agent and Magentic-One could also run code. On AssistantBench, every setup could run code.
 - **Behaviour:** the research swarm never handed off, while Anthropic's lead did delegate on BrowseComp.
 
 Confidence intervals, costs, agent behaviour, limitations and reproduction: [docs/RESULTS.md](docs/RESULTS.md).

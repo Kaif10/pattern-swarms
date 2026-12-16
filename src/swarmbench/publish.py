@@ -118,7 +118,8 @@ def pattern_block(pattern: str, runs: list[dict]) -> str:
             continue
         scores = "; ".join(f"{f} {mine['families'][f]:.2f}" for f in families if f in mine["families"])
         cost = "" if mine["ratio"] is None or pattern == BASELINE else f", {mine['ratio']:.1f}× the single agent's tokens"
-        out.append(f"- **{run['title']}** ({run['models']}): {scores}{cost}.\n")
+        note = run.get("pattern_notes", {}).get(pattern, "")
+        out.append(f"- **{run['title']}** ({run['models']}): {scores}{cost}.{' ' + note if note else ''}\n")
     return "".join(out) + "\nOne run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).\n"
 
 

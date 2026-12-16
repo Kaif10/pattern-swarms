@@ -1,10 +1,14 @@
-"""AssistantBench (dev set) with the single agent or Magentic-One, every agent step a headless Claude
-Code session (`claude -p`), all on one model.
+"""AssistantBench (dev set), and BrowseComp questions for the swarm and Magentic-One, with every agent step a
+headless Claude Code session (`claude -p`), all on one model.
 
-  uv run python benchmarks/assistantbench/ab_run.py <arch> <dev.jsonl> <out_dir> <model> [parallel]
-  arch: single_agent | dual_ledger
+  uv run python benchmarks/assistantbench/ab_run.py <arch> <questions> <out_dir> <model> [parallel] [limit]
+  arch: single_agent | orchestrator_workers | swarm_handoff | dual_ledger
+  questions: AssistantBench dev.jsonl, or bc_questions.json from benchmarks/browsecomp/bc_prep.py
 
 single_agent: Claude Code's default agent with WebSearch, WebFetch and Bash (to run Python).
+              (The published BrowseComp single-agent cell was run with bc_run.py: WebSearch and WebFetch only.)
+orchestrator_workers: Anthropic's research system, same configuration as bc_run.py.
+swarm_handoff: OpenAI Agents SDK research-agent example (see swarm_research below).
 dual_ledger:  Magentic-One. Orchestrator prompts, Task Ledger / Progress Ledger loop, stall counter,
               re-planning, limits, Coder / FileSurfer / ComputerTerminal behaviour: all imported unchanged
               from patterns/dual_ledger/pattern.py (Microsoft's open-source prompts). Added back: the

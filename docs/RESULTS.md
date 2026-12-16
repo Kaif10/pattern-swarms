@@ -6,7 +6,10 @@ Does a published multi-agent architecture beat one agent with the same model and
 
 ### Setup
 
-- **Model:** every agent in every architecture is Claude Haiku 4.5 (`claude-haiku-4-5-20251001`). Each agent step is a headless Claude Code session (`claude -p`) with the same harness. No architecture gets a stronger model for any role.
+- **Model:** every solving agent in every architecture is Claude Haiku 4.5 (`claude-haiku-4-5-20251001`). No architecture gets a stronger model for any role.
+- **Runtime:** every agent runs in Claude Code.
+  - **BrowseComp and AssistantBench:** headless `claude -p` sessions, driven by `bc_run.py` and `ab_run.py`.
+  - **τ-bench:** Claude Code workflow agents (`workflows/tau_bench_architectures.js`) for the single agent, Anthropic's design and the customer-service swarm.
 - **Other models:**
   - Claude Sonnet 5.5 plays τ-bench's simulated customer, with τ-bench's exact user prompt. It is the same for every architecture.
   - Claude Sonnet 4.6 grades BrowseComp, using simple-evals' grader template word for word.
@@ -15,8 +18,8 @@ Does a published multi-agent architecture beat one agent with the same model and
 
 | Setup | Source | Configuration used |
 |---|---|---|
-| `single_agent` | baseline | Claude Code's default agent. Web: WebSearch, WebFetch, Bash for code. τ-bench: τ-bench's own tools. |
-| `orchestrator_workers` | Anthropic's multi-agent research system | The lead and subagent prompts from Anthropic's cookbook, verbatim. The lead plans, spawns research subagents and writes the answer; it has search and fetch tools itself. The citation pass is not run; it adds citations but doesn't change the answer. |
+| `single_agent` | baseline | One Claude Code agent. **BrowseComp:** WebSearch and WebFetch, with no code execution. **AssistantBench:** WebSearch, WebFetch and Bash for running code. **τ-bench:** τ-bench's own tools. |
+| `orchestrator_workers` | Anthropic's multi-agent research system | The lead and subagent prompts from Anthropic's cookbook, verbatim. The lead plans, spawns research subagents and writes the answer. The lead and its subagents have WebSearch and WebFetch; no code execution. The citation pass is not run; it adds citations but doesn't change the answer. |
 | `swarm_handoff` | OpenAI Swarm | **τ-bench (adapted):** OpenAI Swarm's airline customer-service example, mapped onto τ-bench's retail domain. Triage and router agents with transfer functions only, and specialists (cancel, modify, return, exchange, account) that each have only their own store tools and their own policy section. **Web benchmarks (adapted):** OpenAI has published no web-research swarm. This uses the research-agent example from the OpenAI Agents SDK's multi-agent documentation: Research, Planning and Report-writing agents sharing one conversation. The research agent has the web and code tools. The active agent may transfer the conversation; the agent that replies without transferring gives the answer. |
 | `dual_ledger` | Microsoft's Magentic-One | The Orchestrator prompts, Task Ledger and Progress Ledger loop, stall counter and re-planning from Microsoft's open-source code, unchanged. The team is WebSurfer, Coder, FileSurfer and ComputerTerminal. **Adapted:** WebSurfer browses with WebSearch and WebFetch, not a real Chromium browser. |
 
@@ -87,7 +90,7 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
   - On the web-research benchmarks, every multi-agent design scored at or above the single agent, except two on BrowseComp's 20-question subset.
   - On customer service, the swarm scored lower.
   - More runs would be needed to confirm either pattern.
-- **Cost:** multi-agent runs cost 1.5-10× as much, and the single agent had the lowest or near-lowest cost per correct answer on every benchmark. Magentic-One's BrowseComp answers cost $9.98 each, against $1.62 for the single agent on the same questions.
+- **Cost:** on BrowseComp and AssistantBench, multi-agent runs cost 1.4-10× as much, and the single agent had the lowest or near-lowest cost per correct answer. τ-bench costs weren't recorded. Magentic-One's BrowseComp answers cost $9.98 each, against $1.62 for the single agent on the same questions.
 
 ### What the agents actually did
 
@@ -111,6 +114,7 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
   - Magentic-One used GPT-4o, and o1-preview in one variant.
 
   These results answer "what does the design add when every agent is the same small model?" They don't replicate the published numbers.
+- **Code execution differs on BrowseComp.** There, the single agent and Anthropic's design had web search and fetch only. The swarm's research agent (Bash) and Magentic-One (Coder and ComputerTerminal) could also run code. Part of Magentic-One's and the swarm's BrowseComp scores may come from that, not from their structure. On AssistantBench, every setup could run code, including the single agent, so this doesn't affect the one significant result.
 - **No real browser.** Magentic-One's WebSurfer browses with WebSearch and WebFetch, not a Chromium browser with screenshots and clicking.
 - **AssistantBench** uses the public dev set, because test-set answers are hidden.
 - **Magentic-One on BrowseComp** covers the first 20 of the 50 sampled questions, to keep its cost and run time manageable. The table above compares every setup on those same 20.
@@ -133,8 +137,8 @@ Before the comparison, the single agent was run alone to find benchmarks it does
 |---|---|---|
 | τ-bench retail, tasks 0-9 | Opus 5.5 10/10, Sonnet 5.5 10/10 | No: no headroom |
 | τ-bench retail, tasks 0-19 | Haiku 5.5 16/20, Haiku 4.5 17/20 | Yes, on Haiku 4.5 |
-| GPQA Diamond, 40 questions | Haiku 5.5 38/40, Opus 5.5 37/40, Sonnet 5.5 35/40; Haiku 4.5 25/40 | No: the architecture it suits (Google's AI co-scientist) is not in this comparison |
-| BrowseComp | Opus 5.5 16/18 graded; Haiku 4.5 15/50 | Yes, on Haiku 4.5 |
+| GPQA Diamond, 40 questions | Haiku 5.5 38/40, Opus 5.5 37/40, Sonnet 5.5 35/40 | No: the architecture it suits (Google's AI co-scientist) is not in this comparison |
+| BrowseComp | Opus 5.5 16/18 graded, on the first 20 of the sample (see the notes in the calibration file); Haiku 4.5 15/50 | Yes, on Haiku 4.5 |
 | GAIA | not run | No: gated behind a Hugging Face login |
 
 **Which model was used.** Probing full model IDs showed that `claude-haiku-4-5` is served as requested. It is the oldest and weakest Claude model available, which leaves the most room for an architecture to help. Raw calibration numbers: [calibrations-2026-12-06.json](results/calibrations-2026-12-06.json).
