@@ -4,7 +4,7 @@ export const meta = {
   phases: [{ title: 'Dialogs', detail: 'architecture and simulated customer alternate until ###STOP###' }],
 }
 const OPUS = args.model, SONNET = args.model
-const TAUBR = 'D:/bench/tau'  // folder holding tau_session.py, tau_user.py, tau_role.py and tau-bench-main/
+const TAUBR = args.tau_dir || 'D:/bench/tau'  // pass args.tau_dir: folder holding tau_session.py, tau_user.py, tau_role.py and tau-bench-main/
 const TAUPY = 'PYDANTIC_DISABLE_PLUGINS=__all__ python'
 const render = (tr) => tr.map(([who, text]) => `${who}: ${text}`).join('\n\n')
 // ---------------- orchestrator_workers (patterns/orchestrator_workers/pattern.py + SOURCE.md) ----------------

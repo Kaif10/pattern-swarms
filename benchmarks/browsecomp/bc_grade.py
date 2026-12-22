@@ -52,6 +52,7 @@ def judge(prompt, model):
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--strict-mcp-config",
            "--setting-sources", "", "--tools", ""]
     env = dict(os.environ, ANTHROPIC_DEFAULT_HAIKU_MODEL=model, ANTHROPIC_SMALL_FAST_MODEL=model)
+    text = ""
     for _ in range(3):
         try:
             p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", env=env, timeout=600)
@@ -61,7 +62,7 @@ def judge(prompt, model):
         m = re.search(r"correct:\s*\**\s*(yes|no)", text, re.IGNORECASE)  # simple-evals: r"correct: (yes|no)"
         if m:
             return m.group(1).lower(), text
-    return "no", "(judge gave no parsable verdict)"
+    return None, text  # no parsable verdict after 3 tries: left ungraded, never counted as wrong
 
 
 def main():
@@ -81,6 +82,9 @@ def main():
     def work(job):
         f, d, prompt = job
         verdict, text = judge(prompt, model)
+        if verdict is None:  # build_grid.py reports the question as "not graded" and refuses to publish the cell
+            print("NO PARSABLE VERDICT:", f, flush=True)
+            return f, None
         d["grade"], d["grader_output"] = verdict, text
         json.dump(d, open(f, "w", encoding="utf-8"), indent=1)
         return f, verdict

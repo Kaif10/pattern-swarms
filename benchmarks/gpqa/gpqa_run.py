@@ -91,6 +91,12 @@ def main():
         if f.exists():
             print(pattern, qid, "cached", flush=True)
             continue
+        lock = out / f"{qid}.lock"  # several runner processes can share one out_dir; each question runs once
+        try:
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL))
+        except FileExistsError:
+            print(pattern, qid, "taken by another runner", flush=True)
+            continue
         inst = TaskInstance(qid, "gpqa_diamond", prompt, {}, grader(correct), lambda _d: "")
         row = run_one(pattern, fn, inst, llm, config, out / "runs")
         if row["status"] != "ok":  # failed model call, crash or budget: never recorded as a result
@@ -101,6 +107,7 @@ def main():
         row = {k: row[k] for k in ("pattern", "family", "instance", "score", "detail", "cost_usd", "llm_calls",
                                    "agents", "seconds", "model", "tokens")}
         f.write_text(json.dumps(row, indent=1), encoding="utf-8")
+        lock.unlink()
         print(pattern, qid, row["detail"], f"score {row['score']}", f"{row['llm_calls']} calls", f"${row['cost_usd']}",
               f"{row['seconds']}s", flush=True)
 

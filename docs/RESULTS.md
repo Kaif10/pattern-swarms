@@ -11,7 +11,7 @@ Does a published multi-agent architecture beat one agent with the same model and
   - **BrowseComp and AssistantBench:** headless `claude -p` sessions, driven by `bc_run.py` and `ab_run.py`.
   - **τ-bench:** Claude Code workflow agents (`workflows/tau_bench_architectures.js`) for the single agent, Anthropic's design and the customer-service swarm.
 - **Other models:**
-  - Claude Sonnet 5.5 plays τ-bench's simulated customer, with τ-bench's exact user prompt. It is the same for every architecture.
+  - Claude Sonnet 5.5 plays τ-bench's simulated customer, with τ-bench's exact user prompt. It is the same for every architecture. Each conversation is capped at 15 customer turns.
   - Claude Sonnet 4.6 grades BrowseComp, using simple-evals' grader template word for word.
 - **Architectures:** each is built from its authors' published prompts and structure. Per-agent tools and roles are part of each design, so they are kept as published. Where a design had to be adapted to a benchmark, the table below says so.
 - **Harness:** these runs don't use the repo's offline harness and generated tasks (`src/swarmbench`, `tasks/`). That harness's rules (four shared workspace tools, a token cap, deterministic graders only) don't apply here. Instead, every agent step runs through the same Claude Code harness with the benchmark's own tools, and scoring is the benchmark's own. For two benchmarks, that scoring involves a model: τ-bench's simulated customer and BrowseComp's LLM grader.
@@ -115,6 +115,8 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
 
   These results answer "what does the design add when every agent is the same small model?" They don't replicate the published numbers.
 - **Code execution differs on BrowseComp.** There, the single agent and Anthropic's design had web search and fetch only. The swarm's research agent (Bash) and Magentic-One (Coder and ComputerTerminal) could also run code. Part of Magentic-One's and the swarm's BrowseComp scores may come from that, not from their structure. On AssistantBench, every setup could run code, including the single agent, so this doesn't affect the one significant result.
+- **System prompts differ by design, and the single agent's is Claude Code's default.** The single agent runs with Claude Code's own system prompt, a general-purpose agentic prompt. Each multi-agent setup runs with its authors' published prompts instead. So a difference between a design and the single agent is the design *plus* its prompts, not the structure alone. The AssistantBench swarm result shows this matters: that swarm never handed off, so its gain comes from its research-agent prompt. A single agent given the same prompt would isolate the structure; that control was not run.
+- **BrowseComp grading.** simple-evals counts a judge reply with no parsable `correct: yes|no` as wrong. Here such a question is left ungraded, and `build_grid.py` refuses to publish the cell. None occurred: all 170 published answers had a parsable verdict.
 - **No real browser.** Magentic-One's WebSurfer browses with WebSearch and WebFetch, not a Chromium browser with screenshots and clicking.
 - **AssistantBench** uses the public dev set, because test-set answers are hidden.
 - **Magentic-One on BrowseComp** covers the first 20 of the 50 sampled questions, to keep its cost and run time manageable. The table above compares every setup on those same 20.

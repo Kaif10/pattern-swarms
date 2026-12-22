@@ -69,7 +69,7 @@ Every run also writes a full trace (each model call and tool call, per agent) fo
 - [ ] **3. Failure tagging**: an LLM labels each failed trace with a MAST failure mode, validated against a hand-labelled sample. Diagnostic only; never part of the score.
 - [ ] **3. Coordination diagnostics**: redundancy (duplicated tool calls and edits between agents), error amplification (wrong intermediate claims that survive to the final answer).
 - [ ] **3. Prompt-sensitivity check**: rerun the top patterns with a second prompt wording.
-- [ ] **4. The three extra task families.**
+- [x] **4. The three extra task families** (ten families in total).
 - [ ] **4. Second model**: repeat on another model to see whether rankings transfer.
 
 ## Status

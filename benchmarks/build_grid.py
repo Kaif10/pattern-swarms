@@ -4,6 +4,8 @@ cell fails the audit. Every number in the output is recomputed here from raw fil
   tau-bench retail  tau_session.py reward (tau-bench's Env.calculate_reward) on each session folder
   BrowseComp        the "grade" bc_grade.py stored (simple-evals GRADER_TEMPLATE judge)
   AssistantBench    the official question_scorer (via ab_score.clean + evaluation.evaluator)
+  GPQA Diamond      the extracted letter compared with the correct letter, recomputed from the CSV with
+                    gpqa_run.load (simple-evals sampling and option shuffling)
 
 Audit, per cell: the expected number of instances is present; no instance shows a usage-limit or harness error
 (failed_calls > 0, is_error, "hit your ... limit", "(error:"); every BrowseComp answer is graded.
@@ -15,7 +17,7 @@ config.json: {"run": "...", "tau_py": ".../tau_session.py", "ab_official": "..."
               "cells": [{"benchmark": "tau_retail"|"browsecomp"|"assistantbench", "pattern": "...",
                          "config": "...", "dirs": {...}}]}
   tau_retail dirs: {"t<N>": "<session folder>"} or {"base": "<folder holding t0..t19>"}; n tasks = 20
-  browsecomp / assistantbench dirs: {"base": "<out_dir>"}
+  browsecomp / assistantbench / gpqa dirs: {"base": "<out_dir>"}; gpqa also needs "gpqa_csv" in config
 """
 import glob
 import json
@@ -24,7 +26,7 @@ import re
 import subprocess
 import sys
 
-EXPECTED = {"tau_retail": 20, "browsecomp": 50, "assistantbench": 33}
+EXPECTED = {"tau_retail": 20, "browsecomp": 50, "assistantbench": 33, "gpqa_diamond": 40}
 LIMIT_RE = re.compile(r"hit your .{0,40}limit|^\(error:", re.IGNORECASE)
 
 
@@ -84,13 +86,33 @@ def ab_cell(cfg, cell, problems):
     return rows
 
 
+def gpqa_cell(cfg, cell, problems):
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "gpqa"))
+    from gpqa_run import load  # noqa: E402
+    key = {qid: correct for qid, _p, correct in load(cfg["gpqa_csv"], 40)}
+    rows = []
+    for f in sorted(glob.glob(os.path.join(cell["dirs"]["base"], "gpqa*.json"))):
+        d = json.load(open(f, encoding="utf-8"))
+        qid = d["instance"]
+        got = (d.get("detail") or "").replace("extracted ", "").strip()
+        score = float(got == key[qid])
+        if score != d.get("score"):
+            problems.append(f"{qid}: stored score {d.get('score')} != recomputed {score}")
+        if any(m != cell.get("model", "claude-haiku-4-5") for m in str(d.get("model", "")).split(",") if m):
+            problems.append(f"{qid}: served by {d.get('model')}")
+        rows.append({"instance": f"gpqa_diamond-{qid}", "score": score, "cost_usd": round(d.get("cost_usd") or 0, 4),
+                     "detail": f"{d.get('llm_calls')} model calls"})
+    return rows
+
+
 def main():
     cfg = json.load(open(sys.argv[1], encoding="utf-8"))
     out, allow = sys.argv[2], "--allow-incomplete" in sys.argv
     results, summary, bad = [], [], 0
     for cell in cfg["cells"]:
         bm, problems = cell["benchmark"], []
-        rows = {"tau_retail": tau_cell, "browsecomp": bc_cell, "assistantbench": ab_cell}[bm](cfg, cell, problems)
+        rows = {"tau_retail": tau_cell, "browsecomp": bc_cell, "assistantbench": ab_cell,
+                "gpqa_diamond": gpqa_cell}[bm](cfg, cell, problems)
         n = len(rows)
         want = cell.get("expected", EXPECTED[bm])  # a cell may run a stated subset, e.g. the first 20 questions
         if n != want:

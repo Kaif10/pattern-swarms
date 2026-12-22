@@ -3,7 +3,7 @@
 A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source, plus a single-agent baseline. The repo has two parts:
 
 - **Published-benchmark results:** three of the architectures (Anthropic's research system, OpenAI's Swarm and Microsoft's Magentic-One) compared with a single agent on τ-bench retail, BrowseComp and AssistantBench. Every agent runs on Claude Haiku 4.5, and each benchmark uses its official scorer. See [the results below](#results-on-published-benchmarks-2026-12-16).
-- **A learning harness:** all nine architectures implemented on one offline harness, with seven generated task families and deterministic graders, for studying how each design works.
+- **A learning harness:** all nine architectures implemented on one offline harness, with ten generated task families and deterministic graders, for studying how each design works.
 
 > [!NOTE]
 > **Latest results (2026-12-16):** single agent vs Anthropic's research system, OpenAI's Swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, every agent on Claude Haiku 4.5. See [below](#results-on-published-benchmarks-2026-12-16) and [docs/RESULTS.md](docs/RESULTS.md).
@@ -224,6 +224,8 @@ uv run swarmbench run --llm openai --service-tier flex --effort low --max-cost 0
 
 **Anthropic.** Use `--llm anthropic` (the default). Credentials come from `ANTHROPIC_API_KEY` or an `ant auth login` profile. The default model is `claude-opus-5-5` at `medium` effort. `--max-cost` is not supported with this backend.
 
+**Claude Code.** Use `--llm claude-code` to run on a Claude Code login instead of an API key. Each model call becomes one headless `claude -p` session with no built-in tools; the harness's own tools are offered through structured output, so every pattern runs unchanged ([`claude_code_llm.py`](src/swarmbench/claude_code_llm.py)). The default model is `claude-haiku-4-5`. Hung calls are killed after 15 minutes and retried, as are dropped connections; a usage-limit error stops the run. This backend runs the GPQA comparison ([`benchmarks/gpqa/gpqa_run.py`](benchmarks/gpqa/gpqa_run.py)).
+
 **Other flags:** `--model`, `--effort`, `--seeds 0,1,2`, `--difficulty 1,2,3`, `--repeats`, `--jobs` (concurrent runs, default 4) and `--budget` (token cap per run, default 2,000,000). `--patterns` also accepts the categories `baseline` and `swarm`.
 
 **Results.** Each run writes `runs/<timestamp>/`, which holds `results.jsonl` and `leaderboard.md`. For each run it also keeps the final workspace, `answer.txt` and a `trace.jsonl` of every model and tool call. To print the leaderboard again:
@@ -257,7 +259,12 @@ patterns/
     assets/               run-light.gif, run-dark.gif
 tasks/<family>/task.py    generators and deterministic graders
 src/swarmbench/           harness: core.py, cli.py, runner.py, report.py, viz.py, ...
-tests/                    offline tests for patterns, tasks and the OpenAI backend
+tests/                    offline tests for patterns, tasks and the OpenAI and Claude Code backends
+benchmarks/               published-benchmark runners (tau-bench, BrowseComp, AssistantBench, GPQA),
+                          build_grid.py (recomputes and audits every published score), grid_stats.py
+workflows/                Claude Code workflow scripts that drove the tau-bench runs (see workflows/README.md)
+docs/RESULTS.md           published-benchmark setup, results, statistics and limitations
+docs/results/             raw per-question data behind every published table
 docs/PLAN.md              question, fairness rules, metrics, protocol, status
 docs/ARCHITECTURES.md     selection rule, sources, cross-cutting limits
 ```

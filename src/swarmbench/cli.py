@@ -34,7 +34,7 @@ def _load_dotenv(path: Path = Path(".env")) -> None:
             os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-DEFAULT_MODEL = {"anthropic": Config.model, "openai": "gpt-5-nano", "fake": Config.model}
+DEFAULT_MODEL = {"anthropic": Config.model, "openai": "gpt-5-nano", "claude-code": "claude-haiku-4-5", "fake": Config.model}
 
 
 def main(argv=None) -> None:
@@ -48,7 +48,8 @@ def main(argv=None) -> None:
     r.add_argument("--seeds", default="0", help="comma-separated seeds; each seed is a different instance")
     r.add_argument("--difficulty", default="1", help="comma-separated difficulty levels (1-3)")
     r.add_argument("--repeats", type=int, default=1, help="repeat each run to measure variance")
-    r.add_argument("--llm", choices=["anthropic", "openai", "fake"], default="anthropic")
+    r.add_argument("--llm", choices=["anthropic", "openai", "claude-code", "fake"], default="anthropic",
+                   help="claude-code: each model call is one headless `claude -p` session on your Claude Code login")
     r.add_argument("--model", default=None, help="default: claude-opus-5-5 for anthropic, gpt-5-nano for openai")
     r.add_argument("--effort", default=Config.effort, choices=["low", "medium", "high", "xhigh", "max"])
     r.add_argument("--budget", type=int, default=Config.budget_tokens, help="token cap per run")
@@ -110,9 +111,12 @@ def main(argv=None) -> None:
     else:
         cap = f", session hard cap ${args.max_cost:.4f}" if args.max_cost is not None else ", NO session spending cap"
         print(f"About to start {total} runs on {args.model} (effort {args.effort}), each capped at {args.budget:,} tokens{cap}.")
-        if not args.yes and input("This spends API credits. Proceed? [y/N] ").strip().lower() != "y":
+        if not args.yes and input("This spends API credits (or Claude Code usage). Proceed? [y/N] ").strip().lower() != "y":
             return
-        if args.llm == "openai":
+        if args.llm == "claude-code":
+            from .claude_code_llm import ClaudeCodeLLM
+            llm = ClaudeCodeLLM()
+        elif args.llm == "openai":
             from .openai_llm import OpenAILLM
             llm = OpenAILLM(service_tier=args.service_tier)
         else:
