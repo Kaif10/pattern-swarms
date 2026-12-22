@@ -183,7 +183,7 @@ The full list, with quotes, is in [SOURCE.md](SOURCE.md) section 4.
 ## Results in this benchmark
 
 <!-- publish:pattern -->
-- **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): assistantbench 0.41; browsecomp 0.38; tau_retail 0.50.
+- **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): assistantbench 0.37; browsecomp 0.38; tau_retail 0.50.
 
 One run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
 <!-- /publish -->

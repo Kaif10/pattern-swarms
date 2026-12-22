@@ -42,19 +42,21 @@ A single agent against three of the nine architectures: Anthropic's research sys
 <!-- publish:table grid-haiku45-2026-12-16 -->
 | Architecture | assistantbench | browsecomp | tau_retail |
 |---|---|---|---|
-| [single_agent](patterns/single_agent/README.md) (baseline) | 0.25 | 0.30 | 0.85 |
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.22 | 0.30 | 0.85 |
 | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.36 | 0.34 | 0.85 |
-| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.41 | 0.38 | 0.50 |
+| [swarm_handoff](patterns/swarm_handoff/README.md) | 0.37 | 0.38 | 0.50 |
 | [dual_ledger](patterns/dual_ledger/README.md) | 0.38 | 0.55 | not run |
 <!-- /publish -->
 
 Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On those same 20, the single agent scored 0.35, Anthropic's research system 0.30 and the swarm 0.30.
 
 **What it shows:**
-- **One difference holds up after correcting for multiple comparisons.** On AssistantBench, the OpenAI swarm configuration beat the single agent (0.41 vs 0.25, Holm p = 0.035). But its Research agent answered every question without handing off. The gain therefore comes from that agent's prompt and setup (the Agents SDK's research-agent instructions), not from agents working together.
+- **One difference holds up after correcting for multiple comparisons.** On AssistantBench, Magentic-One beat the single agent: 0.38 against 0.22, Holm p = 0.011. Its Orchestrator used the whole team (WebSurfer, Coder and ComputerTerminal). The design and its published prompts change together, though, so this can't be credited to structure alone.
 - **Other differences are suggestive, not established at this sample size:**
-  - Magentic-One on BrowseComp (11 vs 7 of 20) and on AssistantBench.
-  - OpenAI's customer-service swarm, which did worse on τ-bench (10 vs 17 of 20).
+  - The OpenAI research swarm on AssistantBench (0.37 against 0.22, Holm p = 0.057). Its Research agent never handed off, so any gain would come from its prompt, not from teamwork.
+  - Magentic-One on BrowseComp (11 against 7 of 20).
+  - OpenAI's customer-service swarm, which did worse on τ-bench (10 against 17 of 20).
+- **Contamination:** three AssistantBench answers (one from the single agent, two from the swarm) came from AssistantBench's own dataset page on Hugging Face, which agents reached through web search. They are scored as wrong. No agent in a published run opened an answer-key file.
 - **Cost:** on BrowseComp and AssistantBench, multi-agent runs cost 1.4-10× more, and the single agent had the lowest or near-lowest cost per correct answer. τ-bench costs weren't recorded.
 - **Tool caveat:** on BrowseComp, the single agent and Anthropic's design had web search and fetch but no code execution, while the swarm's research agent and Magentic-One could also run code. On AssistantBench, every setup could run code.
 - **Behaviour:** the research swarm never handed off, while Anthropic's lead did delegate on BrowseComp.

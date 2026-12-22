@@ -76,8 +76,8 @@
    "pattern": "single_agent",
    "config": "",
    "n": 33,
-   "score_sum": 8.253,
-   "mean": 0.25,
+   "score_sum": 7.253,
+   "mean": 0.22,
    "solver_cost_usd": 9.64,
    "audit": "clean"
   },
@@ -96,8 +96,8 @@
    "pattern": "swarm_handoff",
    "config": "",
    "n": 33,
-   "score_sum": 13.537,
-   "mean": 0.41,
+   "score_sum": 12.162,
+   "mean": 0.369,
    "solver_cost_usd": 17.25,
    "audit": "clean"
   },
@@ -1734,8 +1734,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
-   "score": 1.0,
-   "cost_usd": 0.1218
+   "score": 0.0,
+   "cost_usd": 0.1218,
+   "original_score": 1.0,
+   "contaminated": "answer taken from the AssistantBench dataset page on Hugging Face (fetched and cited)"
   },
   {
    "pattern": "single_agent",
@@ -2196,8 +2198,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
-   "score": 1.0,
-   "cost_usd": 0.534
+   "score": 0.0,
+   "cost_usd": 0.534,
+   "original_score": 1.0,
+   "contaminated": "search result summary drew on the AssistantBench dataset page on Hugging Face and stated the gold answer"
   },
   {
    "pattern": "swarm_handoff",
@@ -2357,8 +2361,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
-   "score": 0.375,
-   "cost_usd": 0.562
+   "score": 0.0,
+   "cost_usd": 0.562,
+   "original_score": 0.375,
+   "contaminated": "search result summary drew on the AssistantBench dataset page on Hugging Face and stated the gold answer"
   },
   {
    "pattern": "swarm_handoff",

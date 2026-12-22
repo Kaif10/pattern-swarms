@@ -16,6 +16,8 @@ Answers themselves are not published (BrowseComp asks that its answers not appea
 config.json: {"run": "...", "tau_py": ".../tau_session.py", "ab_official": "...", "ab_dev": ".../dev.jsonl",
               "cells": [{"benchmark": "tau_retail"|"browsecomp"|"assistantbench", "pattern": "...",
                          "config": "...", "dirs": {...}}]}
+  Optional per cell: "contaminated": {"<instance id or prefix>": "<reason>"}. Such an answer was found on
+  the benchmark's own published data (e.g. its Hugging Face page), so it is scored 0 and the reason recorded.
   tau_retail dirs: {"t<N>": "<session folder>"} or {"base": "<folder holding t0..t19>"}; n tasks = 20
   browsecomp / assistantbench / gpqa dirs: {"base": "<out_dir>"}; gpqa also needs "gpqa_csv" in config
 """
@@ -113,6 +115,10 @@ def main():
         bm, problems = cell["benchmark"], []
         rows = {"tau_retail": tau_cell, "browsecomp": bc_cell, "assistantbench": ab_cell,
                 "gpqa_diamond": gpqa_cell}[bm](cfg, cell, problems)
+        for r in rows:
+            for key, why in cell.get("contaminated", {}).items():
+                if key in r["instance"]:
+                    r["original_score"], r["score"], r["contaminated"] = r["score"], 0.0, why
         n = len(rows)
         want = cell.get("expected", EXPECTED[bm])  # a cell may run a stated subset, e.g. the first 20 questions
         if n != want:

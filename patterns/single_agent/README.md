@@ -74,7 +74,7 @@ The baseline uses the shared `SOLVER` prompt from [`helpers.py`](../../src/swarm
 ## Results in this benchmark
 
 <!-- publish:pattern -->
-- **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): assistantbench 0.25; browsecomp 0.30; tau_retail 0.85.
+- **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): assistantbench 0.22; browsecomp 0.30; tau_retail 0.85.
 
 One run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
 <!-- /publish -->
