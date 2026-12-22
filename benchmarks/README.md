@@ -34,3 +34,8 @@ Every agent step runs on Claude Code. τ-bench conversations for the single agen
 
 - **GAIA** (Magentic-One's benchmark): gated behind a Hugging Face login; AssistantBench, Magentic-One's other web benchmark, is used instead.
 - **Carlini's compiler and Cursor's browser builds:** weeks of work and tens of thousands of dollars; out of reach here.
+
+## Contamination scan
+
+`contamination_scan.py` checks a run before it is published. For headless `claude -p` runs it reads Claude Code's session transcripts (selected by the run's working folders). For harness runs it reads `trace.jsonl`. It reports, per question: answer-file access, fetches of the benchmark's own pages (dataset, repo, mirrors), such pages appearing in a result the agent received, and networked code in runs whose agents have no web tools. Each finding is then checked by hand. An answer that relied on the benchmark's own page is listed under `"contaminated"` in the grid config, and `build_grid.py` scores it 0. All published cells were scanned; see [RESULTS.md](../docs/RESULTS.md#limitations).
+

@@ -108,7 +108,16 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
 
 ### Limitations
 
-- **Small samples, one run each:** 20 τ-bench tasks, 50 BrowseComp questions (20 for Magentic-One) and 33 AssistantBench questions. Only differences of roughly 0.15-0.30 or more can be detected at this size. Smaller real effects would be missed.
+- **Small samples, one run each:** 20 τ-bench tasks, 50 BrowseComp questions (20 for Magentic-One) and 33 AssistantBench questions. The table gives the smallest difference from the single agent that each sample could reliably detect: 80% power, two-sided α = 0.05, at the single agent's score, using the unpaired normal approximation. Pairing on the same questions lowers these numbers somewhat, and the Holm correction raises them. Real effects smaller than this would usually be missed, so "no significant difference" here means "no large difference", not "no difference".
+
+  | Benchmark | Questions | Single-agent score | Detectable difference |
+  |---|---|---|---|
+  | τ-bench retail | 20 | 0.85 | about 0.32 |
+  | BrowseComp | 50 | 0.30 | about 0.26 |
+  | BrowseComp, first 20 | 20 | 0.35 | about 0.42 |
+  | AssistantBench | 33 | 0.22 | about 0.29 |
+  | GPQA Diamond, first 20 | 20 | 0.62 | about 0.43 |
+
 - **Three of nine architectures.** The other six in this repo were not run on these benchmarks.
 - **One weak model for every role.** The original systems used stronger models, and often mixed them:
   - Anthropic reported an Opus 4 lead with Sonnet 4 subagents.
@@ -134,7 +143,8 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
   - `benchmarks/tau_bench/` (τ-bench bridge and roles)
   - `benchmarks/browsecomp/bc_run.py` and `bc_grade.py`
   - `benchmarks/assistantbench/ab_run.py`
-- **Scores:** `python benchmarks/build_grid.py <config.json> <out.json>` recomputes every score from the raw output folders and audits each cell. `benchmarks/grid_stats.py` produces the table above.
+- **Contamination:** `python benchmarks/contamination_scan.py sessions <run folder>` (or `traces <run dir>` for harness runs) lists every question where an agent touched an answer file, fetched the benchmark's own pages, saw them in a result, or ran networked code. Confirmed cases go into the grid config as `"contaminated"`.
+- **Scores:** `python benchmarks/build_grid.py <config.json> <out.json>` recomputes every score from the raw output folders, applies the contamination list and audits each cell. `benchmarks/grid_stats.py` produces the table above.
 - **Published data:** [grid-haiku45-2026-12-16.json](results/grid-haiku45-2026-12-16.json) holds per-question scores and costs. Answers aren't published, so the benchmarks' answer keys aren't leaked.
 
 ## Calibration: choosing benchmarks with headroom

@@ -2,7 +2,7 @@
 headless Claude Code session (`claude -p`), all on one model.
 
   uv run python benchmarks/assistantbench/ab_run.py <arch> <questions> <out_dir> <model> [parallel] [limit]
-  arch: single_agent | orchestrator_workers | swarm_handoff | dual_ledger
+  arch: single_agent | single_agent_research_prompt | orchestrator_workers | swarm_handoff | dual_ledger
   questions: AssistantBench dev.jsonl, or bc_questions.json from benchmarks/browsecomp/bc_prep.py
 
 single_agent: Claude Code's default agent with WebSearch, WebFetch and Bash (to run Python).
@@ -312,6 +312,10 @@ def run_one(arch, q, out_dir, model):
     full = task + ("\n\n" + fmt if fmt else "")
     if arch == "single_agent":
         answer = run.call(full, tools="WebSearch,WebFetch,Bash") if browsecomp else single_agent(q["task"], run)
+    elif arch == "single_agent_research_prompt":
+        # Control for the swarm result: one agent with the swarm's Research-agent instructions and tools, and no
+        # handoffs or multi-agent framing. The swarm never handed off, so this isolates its prompt from its structure.
+        answer = run.call(full, SH_AGENTS["Research agent"][0], tools=SH_TOOLS["Research agent"])
     elif arch == "dual_ledger":
         answer, trace = magentic_one(task, run, fmt)
     elif arch == "orchestrator_workers":

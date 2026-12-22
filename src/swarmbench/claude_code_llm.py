@@ -108,7 +108,7 @@ class ClaudeCodeLLM:
                        CLAUDE_CODE_SUBAGENT_MODEL=model)
             # Hung calls and transient API/network errors (connection drops, overload, 5xx) produce no
             # answer, so they are retried. Usage limits and other errors still stop the run.
-            for attempt in range(4):
+            for attempt in range(8):
                 try:
                     try:
                         d = json.loads(self._run(cmd, prompt, cwd, env))
@@ -126,9 +126,9 @@ class ClaudeCodeLLM:
                         raise ClaudeCodeError("claude -p returned no structured output")
                     return d
                 except (_Transient, _TimedOut) as e:
-                    if attempt == 3:
+                    if attempt == 7:
                         raise ClaudeCodeError(str(e)) from e
-                    time.sleep(30 * (attempt + 1))
+                    time.sleep(min(60 * (attempt + 1), 300))  # about 25 minutes in all before giving up
         raise AssertionError("unreachable")
 
     def complete(self, *, model, system, messages, tools=None, schema=None, effort="medium", max_tokens=16000):
