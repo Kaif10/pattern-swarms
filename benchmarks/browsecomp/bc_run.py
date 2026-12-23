@@ -83,7 +83,7 @@ def run_one(arch, q, out_dir, model, workdir):
     prompt = QUERY_TEMPLATE.format(Question=q["problem"])
     try:
         p = subprocess.run(build_cmd(arch, model, workdir, sub_model), input=prompt, capture_output=True, text=True,
-                           encoding="utf-8", cwd=cwd, env=env, timeout=3600)
+                           encoding="utf-8", cwd=cwd, env=env, timeout=int(os.environ.get("BC_TIMEOUT", 3600)))
         d = json.loads(p.stdout)
     except Exception as e:  # noqa: BLE001
         d = {"error": repr(e)[:500], "stderr": (locals().get("p").stderr[-1000:] if locals().get("p") else "")}

@@ -108,6 +108,7 @@ class ClaudeCodeLLM:
                        CLAUDE_CODE_SUBAGENT_MODEL=model)
             # Hung calls and transient API/network errors (connection drops, overload, 5xx) produce no
             # answer, so they are retried. Usage limits and other errors still stop the run.
+            no_output = 0
             for attempt in range(8):
                 try:
                     try:
@@ -123,7 +124,11 @@ class ClaudeCodeLLM:
                         raise _Transient(f"claude -p error: {result[:200]}") if _is_transient(result) \
                             else ClaudeCodeError(f"claude -p error: {result[:200]}")
                     if schema is not None and d.get("structured_output") is None:
-                        raise ClaudeCodeError("claude -p returned no structured output")
+                        # an occasional sampling failure: the same call is retried twice, then the run stops
+                        no_output += 1
+                        if no_output >= 3:
+                            raise ClaudeCodeError("claude -p returned no structured output (3 tries)")
+                        continue
                     return d
                 except (_Transient, _TimedOut) as e:
                     if attempt == 7:

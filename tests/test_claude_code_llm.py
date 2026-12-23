@@ -102,3 +102,23 @@ def test_hung_process_is_killed(tmp_path):
     llm = ClaudeCodeLLM(timeout=1)
     with pytest.raises(_TimedOut):
         llm._run([sys.executable, "-c", "import time; time.sleep(60)"], "", str(tmp_path), None)
+
+
+SCHEMA = {"type": "object", "properties": {"a": {"type": "string"}}, "required": ["a"]}
+NO_OUTPUT = '{"result": "", "is_error": false, "modelUsage": {}, "total_cost_usd": 0}'
+WITH_OUTPUT = '{"result": "", "structured_output": {"a": "x"}, "is_error": false, "modelUsage": {}, "total_cost_usd": 0}'
+
+
+def test_missing_structured_output_retried(monkeypatch):
+    llm = ClaudeCodeLLM()
+    calls = _scripted(monkeypatch, llm, [NO_OUTPUT, NO_OUTPUT, WITH_OUTPUT])
+    llm.complete(model="m", system="s", messages=[{"role": "user", "content": "x"}], schema=SCHEMA)
+    assert len(calls) == 3
+
+
+def test_missing_structured_output_gives_up_after_three(monkeypatch):
+    llm = ClaudeCodeLLM()
+    calls = _scripted(monkeypatch, llm, [NO_OUTPUT])
+    with pytest.raises(ClaudeCodeError, match="no structured output"):
+        llm.complete(model="m", system="s", messages=[{"role": "user", "content": "x"}], schema=SCHEMA)
+    assert len(calls) == 3
