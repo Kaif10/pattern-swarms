@@ -122,3 +122,10 @@ def test_missing_structured_output_gives_up_after_three(monkeypatch):
     with pytest.raises(ClaudeCodeError, match="no structured output"):
         llm.complete(model="m", system="s", messages=[{"role": "user", "content": "x"}], schema=SCHEMA)
     assert len(calls) == 3
+
+
+def test_empty_error_is_retried(monkeypatch):
+    llm = ClaudeCodeLLM()
+    calls = _scripted(monkeypatch, llm, ['{"result": "", "is_error": true}', OK])
+    llm.complete(model="m", system="s", messages=[{"role": "user", "content": "x"}])
+    assert len(calls) == 2

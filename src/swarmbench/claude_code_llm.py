@@ -69,6 +69,8 @@ _TRANSIENT = ("connection", "econnreset", "etimedout", "socket hang up", "overlo
 
 def _is_transient(result: str) -> bool:
     r = result[:300].lower()
+    if not r.strip():  # an error with no message: the connection died (e.g. across a laptop sleep)
+        return True
     return "api error" in r and any(k in r for k in _TRANSIENT)
 
 

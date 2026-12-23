@@ -63,6 +63,13 @@ Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On th
 
 Confidence intervals, costs, agent behaviour, limitations and reproduction: [docs/RESULTS.md](docs/RESULTS.md).
 
+### Anthropic's published model mix on BrowseComp (2026-12-23)
+
+Anthropic reported its research system with a stronger lead than its subagents (Opus 4 lead, Sonnet 4 subagents) against a single agent on the lead's model. The same shape was run here on the first 20 BrowseComp questions: a Sonnet 4.6 lead with Haiku 4.5 subagents, against a single Sonnet 4.6 agent.
+
+- **Single Sonnet agent 17/20, Anthropic's design 12/20** (paired p = 0.062). The lead delegated on every question, so the mix didn't help here and trended worse.
+- **The model mattered more than the architecture:** the single agent went from 7/20 on Haiku to 17/20 on Sonnet. Details: [docs/RESULTS.md](docs/RESULTS.md#browsecomp-with-anthropics-published-model-mix-2026-12-23).
+
 ### Google's AI co-scientist on GPQA Diamond (2026-12-23)
 
 Google reported its co-scientist design on GPQA Diamond, so it was run there: the repo's own `tournament_evolution` code, unchanged on the harness, against the single agent on the same harness. Every agent is Haiku 4.5.

@@ -2,6 +2,32 @@
 
 Does a published multi-agent architecture beat one agent with the same model and tools? This page runs three of the repo's nine architectures, the three most widely cited, against a single-agent baseline, on benchmarks their authors used, or close equivalents. Each benchmark uses its official data and scorer. The other six architectures (Cursor's planner/worker/judge, Carlini's claim board, Claude Code agent teams, Anthropic's planner/generator/evaluator, Cognition's single writer with reviewer and Google's co-scientist tournament) are implemented and documented in `patterns/` but were not run on these benchmarks. Most were built for multi-week coding or science projects that are out of reach here.
 
+## BrowseComp with Anthropic's published model mix, 2026-12-23
+
+### Setup
+
+- **Question:** Anthropic's research system used a stronger lead than its subagents: "a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval" ([SOURCE.md](../patterns/orchestrator_workers/SOURCE.md)). The main grid gives every agent Haiku 4.5. This run copies the published shape, a stronger lead with weaker subagents, and compares it, as Anthropic did, with a single agent on the lead's model.
+- **Models:** Sonnet 4.6 lead with Haiku 4.5 subagents, against a single Sonnet 4.6 agent. Opus 4 and Sonnet 4 are no longer served, and Sonnet 4.6 over Haiku 4.5 keeps the same stronger-over-weaker relationship. The served models were checked in every session.
+- **Questions:** the first 20 of the 50-question BrowseComp sample, the same 20 as Magentic-One's run. Same prompts, tools (web search and fetch) and Sonnet 4.6 judge as the main grid ([`bc_run.py`](../benchmarks/browsecomp/bc_run.py); `<lead>+<subagent>` model argument).
+- **Limits:** the Sonnet lead researches longer than Haiku did, and four runs hit the runner's 1-hour limit or Claude Code's 32,000-token output cap (three for Anthropic's design, one for the single agent). Those questions were rerun from scratch, and from then on both setups ran with a 2-hour limit and a 64,000-token cap. No answer was scored from a run that hit a limit.
+
+### Results
+
+| Setup | Correct | Mean | 95% CI | Paired diff vs single | p | Cost | Cost per correct |
+|---|---|---|---|---|---|---|---|
+| single agent, Sonnet 4.6 | 17/20 | 0.85 | [0.70, 1.00] | — | — | $80.40 | $4.73 |
+| orchestrator_workers, Sonnet 4.6 lead + Haiku 4.5 subagents | 12/20 | 0.60 | [0.40, 0.80] | -0.25, 95% CI [-0.45, -0.10] | 0.062 | $74.28 | $6.19 |
+
+For reference, on the same 20 questions with Haiku 4.5 for every agent: single agent 7/20, Anthropic's design 6/20.
+
+### What it shows
+
+- **The published model mix did not help here; it trended worse.** The single Sonnet agent got 5 more questions right (p = 0.062, one comparison, so no correction applies). The lead delegated on all 20 questions, so this tests the design as intended.
+- **A stronger model mattered far more than the architecture:** moving from Haiku to Sonnet took the single agent from 7/20 to 17/20.
+- **Not a reproduction of Anthropic's 90.2%.** Their figure is on an internal eval with Opus 4 and Sonnet 4; this is 20 BrowseComp questions with Sonnet 4.6 and Haiku 4.5. A likely factor: the subagents here are a weaker model doing the actual searching, and on BrowseComp the searching is most of the work.
+- Contamination scan: no answer-key access or dataset-page lookups in any of the 267 sessions.
+- Raw data: [grid-bc-modelmix-2026-12-23.json](results/grid-bc-modelmix-2026-12-23.json).
+
 ## GPQA Diamond: Google's AI co-scientist, 2026-12-23
 
 ### Setup
