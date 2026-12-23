@@ -284,13 +284,16 @@ patterns/
 tasks/<family>/task.py    generators and deterministic graders
 src/swarmbench/           harness: core.py, cli.py, runner.py, report.py, viz.py, ...
 tests/                    offline tests for patterns, tasks and the OpenAI and Claude Code backends
-benchmarks/               published-benchmark runners (tau-bench, BrowseComp, AssistantBench, GPQA),
+benchmarks/               published-benchmark runners (tau-bench, BrowseComp, AssistantBench, GPQA, SWE-bench),
                           build_grid.py (recomputes and audits every published score), grid_stats.py
 workflows/                Claude Code workflow scripts that drove the tau-bench runs (see workflows/README.md)
 docs/RESULTS.md           published-benchmark setup, results, statistics and limitations
 docs/results/             raw per-question data behind every published table
 docs/PLAN.md              question, fairness rules, metrics, protocol, status
 docs/ARCHITECTURES.md     selection rule, sources, cross-cutting limits
+docs/DESIGN.md            benchmarking rules: faithfulness, fair comparison, honest reporting
+docs/SECURITY.md          threat model: answer keys, contamination, agent shells, secrets
+CLAUDE.md, .claude/skills/verify   guidance and the pre-publish check for Claude Code sessions
 ```
 
 ## Adding an architecture or a task
