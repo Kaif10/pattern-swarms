@@ -33,7 +33,7 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 ## Results on published benchmarks (2026-12-16)
 
-A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). The other six weren't run on these benchmarks.
+A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). Google's co-scientist is benchmarked on GPQA Diamond below; the five coding designs are being run on SWE-bench Verified.
 
 - **Model:** every solving agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools. τ-bench's simulated customer (Sonnet 5.5) and BrowseComp's grader (Sonnet 4.6) are the same for every setup.
 - **Benchmarks:** τ-bench retail (20 tasks), BrowseComp (50 questions; Magentic-One ran the first 20) and AssistantBench (33 dev-set questions).
@@ -62,6 +62,21 @@ Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On th
 - **Behaviour:** the research swarm never handed off, while Anthropic's lead did delegate on BrowseComp.
 
 Confidence intervals, costs, agent behaviour, limitations and reproduction: [docs/RESULTS.md](docs/RESULTS.md).
+
+### Google's AI co-scientist on GPQA Diamond (2026-12-23)
+
+Google reported its co-scientist design on GPQA Diamond, so it was run there: the repo's own `tournament_evolution` code, unchanged on the harness, against the single agent on the same harness. Every agent is Haiku 4.5.
+
+<!-- publish:table grid-gpqa-haiku45-2026-12-23 compact -->
+| Architecture | gpqa_diamond |
+|---|---|
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.62 |
+| [tournament_evolution](patterns/tournament_evolution/README.md) | 0.90 |
+<!-- /publish -->
+
+- **Same 20 questions:** the table compares the single agent on all 40 with the co-scientist on the first 20. On those same 20: co-scientist 18/20, single agent 14/20 (paired p = 0.22). That's directionally positive but not significant at this size.
+- **Cost:** about 60× more ($7.80 against $0.13 a question; a median of 118 model calls and 68 minutes per question).
+- **No contamination found** in any run. Details: [docs/RESULTS.md](docs/RESULTS.md#gpqa-diamond-googles-ai-co-scientist-2026-12-23).
 
 ## The architectures
 

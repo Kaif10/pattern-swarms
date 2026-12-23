@@ -219,6 +219,7 @@ SOURCE.md, section 6, lists what could not be verified: mid-turn delivery "betwe
 ## Results in this benchmark
 
 <!-- publish:pattern -->
+- **GPQA Diamond on Haiku 4.5, 2026-12-23** (Haiku 4.5 for every agent): not run.
 - **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): not run.
 
 One run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).

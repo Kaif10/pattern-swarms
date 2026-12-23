@@ -1,5 +1,21 @@
 [
  {
+  "id": "grid-gpqa-haiku45-2026-12-23",
+  "title": "GPQA Diamond on Haiku 4.5, 2026-12-23",
+  "models": "Haiku 4.5 for every agent",
+  "per_benchmark": true,
+  "order": [
+   "single_agent",
+   "tournament_evolution"
+  ],
+  "files": [
+   "grid-gpqa-haiku45-2026-12-23.json"
+  ],
+  "pattern_notes": {
+   "tournament_evolution": "Covers the first 20 of the 40 questions; on those 20 the single agent scored 0.70 (14/20)."
+  }
+ },
+ {
   "id": "grid-haiku45-2026-12-16",
   "title": "Published benchmarks on Haiku 4.5, 2026-12-16",
   "models": "Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge",

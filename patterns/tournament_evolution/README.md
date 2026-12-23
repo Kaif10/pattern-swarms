@@ -254,6 +254,7 @@ The main deviations, all listed with reasons in [SOURCE.md section 4](SOURCE.md#
 ## Results in this benchmark
 
 <!-- publish:pattern -->
+- **GPQA Diamond on Haiku 4.5, 2026-12-23** (Haiku 4.5 for every agent): gpqa_diamond 0.90. Covers the first 20 of the 40 questions; on those 20 the single agent scored 0.70 (14/20).
 - **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): not run.
 
 One run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).

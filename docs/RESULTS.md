@@ -2,6 +2,47 @@
 
 Does a published multi-agent architecture beat one agent with the same model and tools? This page runs three of the repo's nine architectures, the three most widely cited, against a single-agent baseline, on benchmarks their authors used, or close equivalents. Each benchmark uses its official data and scorer. The other six architectures (Cursor's planner/worker/judge, Carlini's claim board, Claude Code agent teams, Anthropic's planner/generator/evaluator, Cognition's single writer with reviewer and Google's co-scientist tournament) are implemented and documented in `patterns/` but were not run on these benchmarks. Most were built for multi-week coding or science projects that are out of reach here.
 
+## GPQA Diamond: Google's AI co-scientist, 2026-12-23
+
+### Setup
+
+- **Question:** does Google's co-scientist design (`tournament_evolution`) beat a single agent on the benchmark Google reported for it? Google's paper gives "a top-1 accuracy of 78.4%" on GPQA Diamond with Gemini 2.0, and an ablation where Evolution raised accuracy "from 70.9% to 75.4%" ([SOURCE.md](../patterns/tournament_evolution/SOURCE.md)).
+- **Model:** every agent is Claude Haiku 4.5 (`claude-haiku-4-5`), checked against the served model on every row.
+- **Code:** the repo's own `patterns/*/pattern.py`, unchanged, on the learning harness. Each model call is one headless `claude -p` session ([`claude_code_llm.py`](../src/swarmbench/claude_code_llm.py)); harness tools are offered through structured output. Agents get the harness's workspace tools, including `run_python`.
+- **Questions:** OpenAI simple-evals sampling (`random.Random(0)`, 40 questions, answer order shuffled per question). The single agent ran all 40; the co-scientist ran the first 20 of the same sample, with the same orderings.
+- **Scoring:** simple-evals' answer regex; an answer with no final letter scores 0. The audit ([build_grid.py](../benchmarks/build_grid.py)) recomputes every score from the question file instead of trusting the stored one.
+- **Runner:** [`benchmarks/gpqa/gpqa_run.py`](../benchmarks/gpqa/gpqa_run.py).
+
+### Results
+
+<!-- publish:table grid-gpqa-haiku45-2026-12-23 -->
+| Architecture | gpqa_diamond |
+|---|---|
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.62 |
+| [tournament_evolution](../patterns/tournament_evolution/README.md) | 0.90 |
+<!-- /publish -->
+
+On the same 20 questions:
+
+| Setup | Correct | Mean | 95% CI | Paired diff vs single | p (Holm) | Cost | Cost per correct | Median time per question |
+|---|---|---|---|---|---|---|---|---|
+| single_agent | 14/20 | 0.70 | [0.50, 0.90] | — | — | $2.52 | $0.18 | 2 min |
+| tournament_evolution | 18/20 | 0.90 | [0.75, 1.00] | +0.20, 95% CI [0.00, +0.40] | 0.218 | $156.03 | $8.67 | 68 min |
+
+The co-scientist got 5 questions right that the single agent missed, and missed 1 that the single agent got right.
+
+### What it shows
+
+- **Directionally positive, not significant.** 18/20 against 14/20, p = 0.22 (paired sign-flip test). At n = 20 the smallest detectable difference is about 0.43 (see the power table below), so a 0.20 gain can't be separated from chance.
+- **About 60× the cost.** A median of 118 model calls per question (42-181), $7.80 a question against $0.13, and about 35× the wall-clock time.
+- **Consistent with Google's direction.** Google reported 78.4% top-1 with Gemini 2.0; here the design scored 90% on 20 questions with Haiku 4.5, against a 70% single-agent baseline on the same questions. Different model, sample and harness, so the numbers aren't directly comparable.
+
+### Contamination and limitations
+
+- [contamination_scan.py](../benchmarks/contamination_scan.py) found no answer-file access or network code in any run (the 40 single-agent runs and the 20 co-scientist traces). GPQA's questions are written to resist web lookup, and no agent here had web tools.
+- One run per question. Interrupted questions (usage limits, memory stops, standby) were set aside and rerun from scratch; no partial run was scored.
+- Unlike the other benchmarks, both setups run on the same harness with the same workspace tools, so the single agent doesn't get Claude Code's default system prompt here. The co-scientist's role prompts are its own, so prompt and structure still change together.
+
 ## Published benchmarks on Haiku 4.5, 2026-12-16
 
 ### Setup

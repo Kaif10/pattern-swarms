@@ -1,0 +1,507 @@
+{
+ "run": "GPQA Diamond (simple-evals sampling, 40 questions, seed 0): every agent Haiku 4.5 (claude-haiku-4-5) via claude -p; co-scientist on the first 20 of the same sample",
+ "summary": [
+  {
+   "benchmark": "gpqa_diamond",
+   "pattern": "single_agent",
+   "config": "",
+   "n": 40,
+   "score_sum": 25.0,
+   "mean": 0.625,
+   "solver_cost_usd": 5.08,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "gpqa_diamond",
+   "pattern": "tournament_evolution",
+   "config": "Google AI co-scientist (generation, reflection, Elo tournament, evolution, meta-review)",
+   "n": 20,
+   "score_sum": 18.0,
+   "mean": 0.9,
+   "solver_cost_usd": 156.03,
+   "audit": "clean"
+  }
+ ],
+ "results": [
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa00",
+   "score": 0.0,
+   "cost_usd": 0.1656,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa01",
+   "score": 1.0,
+   "cost_usd": 0.7041,
+   "detail": "7 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa02",
+   "score": 0.0,
+   "cost_usd": 0.1275,
+   "detail": "4 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa03",
+   "score": 1.0,
+   "cost_usd": 0.0215,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa04",
+   "score": 1.0,
+   "cost_usd": 0.1778,
+   "detail": "3 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa05",
+   "score": 0.0,
+   "cost_usd": 0.1028,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa06",
+   "score": 1.0,
+   "cost_usd": 0.0348,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa07",
+   "score": 1.0,
+   "cost_usd": 0.1603,
+   "detail": "3 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa08",
+   "score": 1.0,
+   "cost_usd": 0.0366,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa09",
+   "score": 1.0,
+   "cost_usd": 0.0446,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa10",
+   "score": 1.0,
+   "cost_usd": 0.1435,
+   "detail": "2 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa11",
+   "score": 1.0,
+   "cost_usd": 0.13,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa12",
+   "score": 1.0,
+   "cost_usd": 0.0914,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa13",
+   "score": 0.0,
+   "cost_usd": 0.0872,
+   "detail": "2 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa14",
+   "score": 1.0,
+   "cost_usd": 0.0268,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa15",
+   "score": 1.0,
+   "cost_usd": 0.0387,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa16",
+   "score": 0.0,
+   "cost_usd": 0.119,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa17",
+   "score": 0.0,
+   "cost_usd": 0.1244,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa18",
+   "score": 1.0,
+   "cost_usd": 0.1005,
+   "detail": "5 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa19",
+   "score": 1.0,
+   "cost_usd": 0.0818,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa20",
+   "score": 1.0,
+   "cost_usd": 0.0868,
+   "detail": "3 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa21",
+   "score": 1.0,
+   "cost_usd": 0.039,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa22",
+   "score": 0.0,
+   "cost_usd": 0.1273,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa23",
+   "score": 0.0,
+   "cost_usd": 0.1919,
+   "detail": "2 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa24",
+   "score": 1.0,
+   "cost_usd": 0.06,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa25",
+   "score": 0.0,
+   "cost_usd": 0.1241,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa26",
+   "score": 1.0,
+   "cost_usd": 0.0837,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa27",
+   "score": 0.0,
+   "cost_usd": 0.0719,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa28",
+   "score": 1.0,
+   "cost_usd": 0.1698,
+   "detail": "5 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa29",
+   "score": 0.0,
+   "cost_usd": 0.1427,
+   "detail": "3 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa30",
+   "score": 0.0,
+   "cost_usd": 0.2292,
+   "detail": "2 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa31",
+   "score": 0.0,
+   "cost_usd": 0.2756,
+   "detail": "9 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa32",
+   "score": 0.0,
+   "cost_usd": 0.1203,
+   "detail": "3 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa33",
+   "score": 1.0,
+   "cost_usd": 0.0138,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa34",
+   "score": 1.0,
+   "cost_usd": 0.6053,
+   "detail": "8 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa35",
+   "score": 1.0,
+   "cost_usd": 0.0871,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa36",
+   "score": 1.0,
+   "cost_usd": 0.0229,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa37",
+   "score": 1.0,
+   "cost_usd": 0.0224,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa38",
+   "score": 0.0,
+   "cost_usd": 0.0398,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa39",
+   "score": 1.0,
+   "cost_usd": 0.0457,
+   "detail": "1 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa00",
+   "score": 1.0,
+   "cost_usd": 8.4591,
+   "detail": "112 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa01",
+   "score": 1.0,
+   "cost_usd": 8.68,
+   "detail": "131 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa02",
+   "score": 1.0,
+   "cost_usd": 11.1967,
+   "detail": "159 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa03",
+   "score": 1.0,
+   "cost_usd": 4.291,
+   "detail": "94 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa04",
+   "score": 1.0,
+   "cost_usd": 8.7983,
+   "detail": "136 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa05",
+   "score": 0.0,
+   "cost_usd": 4.7487,
+   "detail": "68 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa06",
+   "score": 1.0,
+   "cost_usd": 6.915,
+   "detail": "119 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa07",
+   "score": 1.0,
+   "cost_usd": 11.2878,
+   "detail": "181 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa08",
+   "score": 1.0,
+   "cost_usd": 7.0812,
+   "detail": "104 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa09",
+   "score": 1.0,
+   "cost_usd": 7.6799,
+   "detail": "134 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa10",
+   "score": 1.0,
+   "cost_usd": 9.0473,
+   "detail": "143 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa11",
+   "score": 1.0,
+   "cost_usd": 9.8451,
+   "detail": "117 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa12",
+   "score": 1.0,
+   "cost_usd": 9.5704,
+   "detail": "118 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa13",
+   "score": 1.0,
+   "cost_usd": 6.8536,
+   "detail": "113 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa14",
+   "score": 1.0,
+   "cost_usd": 8.4268,
+   "detail": "126 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa15",
+   "score": 1.0,
+   "cost_usd": 8.0717,
+   "detail": "118 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa16",
+   "score": 1.0,
+   "cost_usd": 5.6752,
+   "detail": "77 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa17",
+   "score": 1.0,
+   "cost_usd": 4.5661,
+   "detail": "100 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa18",
+   "score": 1.0,
+   "cost_usd": 1.8359,
+   "detail": "42 model calls"
+  },
+  {
+   "pattern": "tournament_evolution",
+   "family": "gpqa_diamond",
+   "instance": "gpqa_diamond-gpqa19",
+   "score": 0.0,
+   "cost_usd": 12.9977,
+   "detail": "177 model calls"
+  }
+ ]
+}
