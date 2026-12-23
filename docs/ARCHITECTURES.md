@@ -41,6 +41,15 @@ Each pattern folder has a `SOURCE.md` with the full provenance: every mechanism 
 - **Scaled down.** Systems that ran for hours or days with tens to thousands of agents run here for minutes with a handful. Every cap is recorded in each `SOURCE.md` as our choice.
 - **A final-answer step** is added where the source has none, labelled "benchmark adapter".
 
+## What this selection is, and is not
+
+These are nine prominent published designs, not a ranking of the nine best. No public benchmark compares all of them, so "best" could not be shown either way. Reviewed on 2026-12-23:
+
+- **One design has been superseded by its authors.** `planner_worker_judge` follows Cursor's January 2026 post. In February Cursor wrote that "the judge was removed to keep the system simple" ([Towards self-driving codebases](https://cursor.com/blog/self-driving-codebases)). Its July redesign beat the earlier swarm "in every model configuration" on a build-SQLite task ([Agent swarms and the new model economics](https://cursor.com/blog/agent-swarm-model-economics)). Results here are for the January design only.
+- **Four of the nine come from Anthropic** or an Anthropic engineer, so the set leans towards one lab.
+- **Kimi K2.5 Agent Swarm** (Moonshot AI, [arXiv 2602.02276](https://arxiv.org/abs/2602.02276)) is the most notable omission. It reports 78.4% on BrowseComp with the swarm against 60.6% for the same model alone. Its orchestrator is trained with reinforcement learning to parallelise, so prompting another model would not reproduce it.
+- **AlphaEvolve** (Google DeepMind, [arXiv 2506.13131](https://arxiv.org/abs/2506.13131)) is left out because it is an evolutionary search over code that needs an evaluator for each problem, not a team of agents that can be given a benchmark question.
+
 ## Considered and left out
 
 - **Advisor / executor** ([Anthropic](https://claude.com/blog/the-advisor-strategy)) and Cognition's **smart friend**: both depend on a weaker model consulting a stronger one, which the one-model rule excludes.
