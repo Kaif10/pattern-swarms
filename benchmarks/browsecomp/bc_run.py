@@ -1,7 +1,7 @@
 """Run BrowseComp questions with the single agent or Anthropic's research system, one headless
 Claude Code session per question (so each question has its own web-search allowance).
 
-  python bc_run.py <arch> <questions.json> <out_dir> <model> [parallel]
+  python bc_run.py <arch> <questions.json> <out_dir> <model or lead+subagent models> [parallel]
   arch: single_agent | orchestrator_workers
 
 single_agent:         Claude Code's default agent with WebSearch and WebFetch only.
@@ -48,7 +48,7 @@ def date_str():
     return datetime.date.today().strftime("%B %d, %Y")
 
 
-def build_cmd(arch, model, workdir):
+def build_cmd(arch, model, workdir, sub_model=None):
     base = ["claude", "-p", "--model", model, "--output-format", "json", "--strict-mcp-config",
             "--setting-sources", "", "--dangerously-skip-permissions"]
     if arch == "single_agent":
@@ -62,28 +62,32 @@ def build_cmd(arch, model, workdir):
     open(lead_f, "w", encoding="utf-8").write(lead)
     agents = {"research_subagent": {
         "description": "A research subagent that carries out one research task given by the lead researcher and returns a dense report.",
-        "prompt": sub, "tools": ["WebSearch", "WebFetch"], "model": model}}
+        "prompt": sub, "tools": ["WebSearch", "WebFetch"], "model": sub_model or model}}
     json.dump(agents, open(agents_f, "w", encoding="utf-8"))
     return base + ["--tools", "Agent,WebSearch,WebFetch", "--system-prompt-file", lead_f, "--agents", agents_f]
 
 
 def run_one(arch, q, out_dir, model, workdir):
+    # model may be "<lead>+<subagents>" (e.g. claude-sonnet-4-6+claude-haiku-4-5): Anthropic's published setup
+    # used a stronger lead than its subagents (Opus 4 lead, Sonnet 4 subagents)
+    model, _, sub_model = model.partition("+")
+    sub_model = sub_model or model
     out = os.path.join(out_dir, f"{q['id']}.json")
     if os.path.exists(out):
         return q["id"], "cached"
     cwd = os.path.join(out_dir, "cwd", q["id"])  # empty folder: nothing to read locally
     os.makedirs(cwd, exist_ok=True)
     # pin every model call in the session (subagents, and the helper model that runs WebSearch) to `model`
-    env = dict(os.environ, CLAUDE_CODE_SUBAGENT_MODEL=model, ANTHROPIC_DEFAULT_HAIKU_MODEL=model,
-               ANTHROPIC_SMALL_FAST_MODEL=model)
+    env = dict(os.environ, CLAUDE_CODE_SUBAGENT_MODEL=sub_model, ANTHROPIC_DEFAULT_HAIKU_MODEL=sub_model,
+               ANTHROPIC_SMALL_FAST_MODEL=sub_model)
     prompt = QUERY_TEMPLATE.format(Question=q["problem"])
     try:
-        p = subprocess.run(build_cmd(arch, model, workdir), input=prompt, capture_output=True, text=True,
+        p = subprocess.run(build_cmd(arch, model, workdir, sub_model), input=prompt, capture_output=True, text=True,
                            encoding="utf-8", cwd=cwd, env=env, timeout=3600)
         d = json.loads(p.stdout)
     except Exception as e:  # noqa: BLE001
         d = {"error": repr(e)[:500], "stderr": (locals().get("p").stderr[-1000:] if locals().get("p") else "")}
-    d["id"], d["arch"], d["model"] = q["id"], arch, model
+    d["id"], d["arch"], d["model"] = q["id"], arch, model + (f"+{sub_model}" if sub_model != model else "")
     text = d.get("result") or ""
     if "error" in d or d.get("is_error") or not text or "hit your" in text[:200]:  # limit/harness error
         os.makedirs(out_dir + "_failed", exist_ok=True)

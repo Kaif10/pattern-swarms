@@ -35,6 +35,29 @@ def obj(**props: dict) -> dict:
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
+def _read_range(ws: Workspace, a: dict) -> str:
+    text = ws.read(a["path"])
+    if a.get("start_line") is None and a.get("end_line") is None:
+        return text
+    lines = text.splitlines()
+    lo = max(1, int(a.get("start_line") or 1))
+    hi = min(len(lines), int(a.get("end_line") or len(lines)))
+    body = "\n".join(f"{n}: {lines[n - 1]}" for n in range(lo, hi + 1))
+    return f"[{a['path']}: lines {lo}-{hi} of {len(lines)}]\n{body}"
+
+
+def _write_or_edit(ws: Workspace, a: dict) -> str:
+    if a.get("old") is None:
+        ws.write(a["path"], a["content"])
+        return f"wrote {a['path']}"
+    text = ws.read(a["path"])
+    n = text.count(a["old"])
+    if n != 1:
+        return f"not changed: `old` must occur exactly once in {a['path']}, found {n} times"
+    ws.write(a["path"], text.replace(a["old"], a["content"], 1))
+    return f"edited {a['path']}"
+
+
 class BudgetExceeded(Exception):
     pass
 
@@ -58,6 +81,10 @@ class Config:
     max_turns: int = 40  # per agent conversation
     max_parallel: int = 6
     tool_output_limit: int = 20_000
+    # Large-repository mode (SWE-bench): read_file takes an optional line range, and write_file an optional exact
+    # `old` text to replace, so agents can work on files longer than the tool output limit. Same tool names, so
+    # every pattern's tool permissions are unchanged.
+    large_files: bool = False
 
 
 class Context:
@@ -84,11 +111,23 @@ class Context:
 
     def tools(self, workspace: Workspace | None = None) -> list[Tool]:
         ws = workspace or self.workspace
+        read = Tool("read_file", "Read a text file from the working directory.", obj(path=STR), lambda a: ws.read(a["path"]))
+        write = Tool("write_file", "Create or overwrite a text file in the working directory.",
+                     obj(path=STR, content=STR), lambda a: (ws.write(a["path"], a["content"]), f"wrote {a['path']}")[1])
+        if self.config.large_files:
+            read = Tool("read_file", "Read a text file from the working directory. For a long file, pass start_line and "
+                        "end_line (1-based, inclusive) to read that range with line numbers.",
+                        {"type": "object", "properties": {"path": STR, "start_line": INT, "end_line": INT},
+                         "required": ["path"], "additionalProperties": False}, lambda a: _read_range(ws, a))
+            write = Tool("write_file", "Create or overwrite a text file in the working directory. To change part of an "
+                         "existing file, pass `old`: its single exact occurrence in the file is replaced by `content`, "
+                         "and the rest of the file is kept.",
+                         {"type": "object", "properties": {"path": STR, "content": STR, "old": STR},
+                          "required": ["path", "content"], "additionalProperties": False}, lambda a: _write_or_edit(ws, a))
         return [
             Tool("list_files", "List all files in the working directory.", obj(), lambda a: "\n".join(ws.list()) or "(empty)"),
-            Tool("read_file", "Read a text file from the working directory.", obj(path=STR), lambda a: ws.read(a["path"])),
-            Tool("write_file", "Create or overwrite a text file in the working directory.",
-                 obj(path=STR, content=STR), lambda a: (ws.write(a["path"], a["content"]), f"wrote {a['path']}")[1]),
+            read,
+            write,
             Tool("run_python", "Run a Python script (cwd = working directory, 60s timeout). Returns exit code, stdout, stderr.",
                  obj(code=STR), lambda a: ws.run_python(a["code"])),
         ]
