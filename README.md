@@ -51,10 +51,10 @@ A single agent against three of the nine architectures: Anthropic's research sys
 Magentic-One's BrowseComp score (0.55) covers the first 20 questions only. On those same 20, the single agent scored 0.35, Anthropic's research system 0.30 and the swarm 0.30.
 
 **What it shows:**
-- **One difference holds up after correcting for multiple comparisons.** On AssistantBench, Magentic-One beat the single agent: 0.38 against 0.22, Holm p = 0.011. Its Orchestrator used the whole team (WebSurfer, Coder and ComputerTerminal). The design and its published prompts change together, though, so this can't be credited to structure alone.
+- **No difference holds up once answer formatting is equalised.** On the raw answers, Magentic-One beat the single agent on AssistantBench (0.38 against 0.22, Holm p = 0.011). But AssistantBench's scorer compares answer text, and the single agent wrapped its answers in prose on 28 of 33 questions while the multi-agent setups mostly answered bare. When every setup's answer goes through the same extraction step before scoring, the single agent rises to 0.34, and no setup differs from it significantly (Magentic-One 0.41, Holm p = 0.57). See [the sensitivity check](docs/RESULTS.md#assistantbench-answer-format-sensitivity-check-and-prompt-control).
+- **The swarm's AssistantBench gain was its prompt and answer format, not teamwork.** Its Research agent never handed off. One agent with the same prompt and tools and no swarm scored 0.38 after extraction, the same as the swarm's 0.37.
 - **Other differences are suggestive, not established at this sample size:**
-  - The OpenAI research swarm on AssistantBench (0.37 against 0.22, Holm p = 0.057). Its Research agent never handed off, so any gain would come from its prompt, not from teamwork.
-  - Magentic-One on BrowseComp (11 against 7 of 20).
+  - Magentic-One on BrowseComp (11 against 7 of 20). BrowseComp is graded by an LLM judge that extracts the answer, so formatting matters much less there.
   - OpenAI's customer-service swarm, which did worse on τ-bench (10 against 17 of 20).
 - **Contamination:** three AssistantBench answers (one from the single agent, two from the swarm) came from AssistantBench's own dataset page on Hugging Face, which agents reached through web search. They are scored as wrong. No agent in a published run opened an answer-key file.
 - **Cost:** on BrowseComp and AssistantBench, multi-agent runs cost 1.4-10× more, and the single agent had the lowest or near-lowest cost per correct answer. τ-bench costs weren't recorded.

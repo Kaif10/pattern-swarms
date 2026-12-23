@@ -120,7 +120,7 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
 
 ### What it shows
 
-- **Only one difference survives the correction for multiple comparisons.** On AssistantBench, Magentic-One beat the single agent: 0.383 against 0.220, a paired difference of +0.163 with Holm p = 0.011. Its Orchestrator used the whole team (WebSurfer 77 times, Coder 32, ComputerTerminal 26). The design comes with its own published prompts, so the gain is the design plus its prompts, not structure alone.
+- **On the raw answers, one difference survives the correction for multiple comparisons, but it does not survive equalising the answer format** (see the [sensitivity check](#assistantbench-answer-format-sensitivity-check-and-prompt-control) below). On AssistantBench, Magentic-One beat the single agent: 0.383 against 0.220, a paired difference of +0.163 with Holm p = 0.011. Its Orchestrator used the whole team (WebSurfer 77 times, Coder 32, ComputerTerminal 26). The design comes with its own published prompts, so the gain is the design plus its prompts, not structure alone.
 - **The other differences are suggestive, not established.**
   - **The OpenAI research swarm on AssistantBench:** +0.149 (p = 0.008 before correction, 0.057 after). Its Research agent answered every question without handing off, so any gain comes from its prompt and setup, not from agents working together.
   - **Anthropic's research system on AssistantBench:** +0.135 (p = 0.059, 0.35 after).
@@ -133,6 +133,38 @@ On AssistantBench, "cost per correct" divides the cost by the summed accuracy sc
   - On customer service, the swarm scored lower.
   - More runs would be needed to confirm either pattern.
 - **Cost:** on BrowseComp and AssistantBench, multi-agent runs cost 1.4-10× as much, and the single agent had the lowest or near-lowest cost per correct answer. τ-bench costs weren't recorded. Magentic-One's BrowseComp answers cost $9.98 each, against $1.62 for the single agent on the same questions.
+
+### AssistantBench: answer-format sensitivity check and prompt control
+
+**Prompt control.** The reviewer-requested control is one agent given the OpenAI swarm's Research-agent instructions and tools (web search, fetch, shell), with no handoffs and no multi-agent framing ([`ab_run.py`](../benchmarks/assistantbench/ab_run.py), `single_agent_research_prompt`). The swarm's Research agent never handed off, so this separates its prompt from its structure. On the raw answers it scored 0.14, below both the single agent (0.22) and the swarm (0.37).
+
+**Why: answer format.** AssistantBench's official scorer compares the answer text with the gold answer, so a correct answer inside prose scores lower than the same answer given bare. Every setup was told to answer "with only the final answer, with no explanation", but they complied very differently:
+
+| Setup | Median answer length | Answers over 100 characters |
+|---|---|---|
+| single_agent | 483 characters | 28 of 33 |
+| prompt control | 524 | 28 |
+| orchestrator_workers | 18 | 8 |
+| swarm_handoff | 8 | 2 |
+| dual_ledger | 20 | 2 |
+
+The swarm's handoff framing tells the replying agent its reply "goes directly to the user ... in exactly the format the task asks for", and Magentic-One and Anthropic's design end with a final-answer step. The two plain single agents run on Claude Code's default system prompt and answered in prose.
+
+**Sensitivity check.** Every setup's saved answer was passed through the same extraction call before official scoring: Haiku 4.5, no tools, shown only the question and the response, and told not to add, correct or complete anything ([`ab_extract.py`](../benchmarks/assistantbench/ab_extract.py)). Every changed single-agent score was checked by hand: each extracted answer appears in the original response. Contaminated answers stay scored as wrong.
+
+| Setup | Raw answers | After extraction | Diff vs single after extraction (paired) | 95% CI | p | Holm p | Cost per correct |
+|---|---|---|---|---|---|---|---|
+| single_agent | 0.220 | 0.335 | — | — | — | — | $0.87 |
+| prompt control | 0.141 | 0.382 | +0.048 | [-0.079, +0.175] | 0.469 | 0.938 | $1.21 |
+| orchestrator_workers | 0.355 | 0.457 | +0.122 | [+0.006, +0.241] | 0.057 | 0.228 | $1.35 |
+| swarm_handoff | 0.369 | 0.369 | +0.034 | [-0.070, +0.129] | 0.531 | 0.938 | $1.42 |
+| dual_ledger | 0.383 | 0.410 | +0.075 | [-0.032, +0.182] | 0.191 | 0.573 | $3.21 |
+
+**What it means:**
+- Most of the raw multi-agent advantage on AssistantBench was answer formatting. After extraction, no setup differs significantly from the single agent; Anthropic's research system comes closest (+0.12, Holm p = 0.23).
+- The swarm's gain was its prompt and answer framing, not teamwork: the prompt control matches it after extraction (0.38 against 0.37).
+- The raw results stay as the primary, pre-specified scoring; this check is reported because it changes the conclusion. Raw data: [grid-ab-control-haiku45-2026-12-23.json](results/grid-ab-control-haiku45-2026-12-23.json), [grid-ab-extracted-haiku45-2026-12-23.json](results/grid-ab-extracted-haiku45-2026-12-23.json).
+- BrowseComp is graded by an LLM judge that extracts the answer, τ-bench checks the final database state, and GPQA reads the "Answer: X" line, so this formatting effect is specific to AssistantBench.
 
 ### What the agents actually did
 

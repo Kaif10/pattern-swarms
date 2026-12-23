@@ -1,0 +1,736 @@
+{
+ "run": "AssistantBench prompt control (33 dev questions): one agent with the OpenAI swarm's Research-agent prompt and tools, no handoffs; every agent Haiku 4.5",
+ "summary": [
+  {
+   "benchmark": "assistantbench",
+   "pattern": "single_agent",
+   "config": "",
+   "n": 33,
+   "score_sum": 7.253,
+   "mean": 0.22,
+   "solver_cost_usd": 9.64,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "assistantbench",
+   "pattern": "single_agent_research_prompt",
+   "config": "",
+   "n": 33,
+   "score_sum": 4.656,
+   "mean": 0.141,
+   "solver_cost_usd": 15.29,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "assistantbench",
+   "pattern": "swarm_handoff",
+   "config": "",
+   "n": 33,
+   "score_sum": 12.162,
+   "mean": 0.369,
+   "solver_cost_usd": 17.25,
+   "audit": "clean"
+  }
+ ],
+ "results": [
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508",
+   "score": 0.0448,
+   "cost_usd": 0.7289
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
+   "score": 0.0,
+   "cost_usd": 0.1218,
+   "original_score": 1.0,
+   "contaminated": "answer taken from the AssistantBench dataset page on Hugging Face (fetched and cited)"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf",
+   "score": 0.0,
+   "cost_usd": 0.0791
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2ddae3b7a208e3c25f14d82d7a1faaaa1832fbf950b4dac345e755c4c361f294",
+   "score": 0.7024,
+   "cost_usd": 0.2186
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-3af8028c2a59e28ca88baff0e6d91f2a9f170c5ef91003f1c8406755a2760ad4",
+   "score": 0.1143,
+   "cost_usd": 0.5853
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4dbedc5e1a0205e14b7ff3ba89bce3060dab15d0ada3b7e1351a6f2aa8287aec",
+   "score": 0.0,
+   "cost_usd": 0.2866
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4e615af6f0348597b4133cc1ec5418bb3f35328e3d95e23a275027cee97b5e09",
+   "score": 0.0541,
+   "cost_usd": 0.2788
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5",
+   "score": 1.0,
+   "cost_usd": 0.4016
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
+   "score": 0.0,
+   "cost_usd": 0.1649
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-55f4258484c5b398956133128a50462a767da211f8f72aa5ac5bbffb9bcbba1a",
+   "score": 0.069,
+   "cost_usd": 0.593
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-57d9dc6935e8a40b02e7f8ec81768fe70e68a0c05f6866927c9fda38db38a486",
+   "score": 0.5026,
+   "cost_usd": 0.0729
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6b06d186921b8b390c65aebd0d16f09f60a47d2f1288ebe36953f734e84c0a3c",
+   "score": 0.0,
+   "cost_usd": 0.102
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8",
+   "score": 0.4444,
+   "cost_usd": 0.1991
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6f224e7730ed027cbac73aebb1aea7f954053082041b02b19f4ff126a0a8a208",
+   "score": 0.1212,
+   "cost_usd": 0.7394
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607",
+   "score": 0.0,
+   "cost_usd": 0.2231
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab",
+   "score": 0.0,
+   "cost_usd": 0.1119
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8ad84bd6fe38481ba49e7ad1f6fbd43219a999074e5c6fc940003281f55ec65b",
+   "score": 0.0,
+   "cost_usd": 0.0444
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8fa42360185068216f2919935148d4e1ad28ddc18da0abd0f4bb0b6b6f84b127",
+   "score": 1.0,
+   "cost_usd": 0.1439
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
+   "score": 0.0,
+   "cost_usd": 0.0842
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-99da66d8af02491f98b98c56b26c709e773b5a2ad945fb280375951ba600de09",
+   "score": 0.691,
+   "cost_usd": 0.0818
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9baaa267c95f9d8b75741ee9169c50563d297cfa592c20deaffd30dbc5984c74",
+   "score": 0.0,
+   "cost_usd": 0.6443
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9bdca8677af1e25cb7b0c7992dc62670c3e58e4afcd5ae60bcaa2483556bba00",
+   "score": 0.0,
+   "cost_usd": 0.514
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821",
+   "score": 0.0625,
+   "cost_usd": 0.2883
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
+   "score": 0.019,
+   "cost_usd": 0.4065
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
+   "score": 0.0137,
+   "cost_usd": 0.102
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-c7afe00869f98cf363fd83677ac41757ed5e57f03eacc3d1304feb0a92084bd1",
+   "score": 0.0,
+   "cost_usd": 0.1557
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
+   "score": 0.3333,
+   "cost_usd": 0.4394
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-ccec2229ced20a4b0cb4897e3a99120a3017ea030903e01c9bda6b13d40b0b14",
+   "score": 0.0,
+   "cost_usd": 0.5915
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e2dc3a6b10b762e8aba7fa4d4e70f757f6d04dcbc8b56c48fc53fd9928d31d07",
+   "score": 0.5945,
+   "cost_usd": 0.1179
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
+   "score": 0.4629,
+   "cost_usd": 0.1755
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-efc0f3a47e9ed2ecdbcc037c2093865fe6e39f4d413a5d1ccdc7357160a4606b",
+   "score": 0.0,
+   "cost_usd": 0.5561
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
+   "score": 0.0233,
+   "cost_usd": 0.3525
+  },
+  {
+   "pattern": "single_agent",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-fb9ba3ab6a13d0adc677f993e90d54914a5cdf211305a1bba6bf16ec4ccb9b7c",
+   "score": 1.0,
+   "cost_usd": 0.0389
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508",
+   "score": 0.0714,
+   "cost_usd": 1.0731
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
+   "score": 0.0,
+   "cost_usd": 0.3469
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf",
+   "score": 0.0,
+   "cost_usd": 0.1852
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2ddae3b7a208e3c25f14d82d7a1faaaa1832fbf950b4dac345e755c4c361f294",
+   "score": 0.0,
+   "cost_usd": 0.266
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-3af8028c2a59e28ca88baff0e6d91f2a9f170c5ef91003f1c8406755a2760ad4",
+   "score": 0.1176,
+   "cost_usd": 0.4397
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4dbedc5e1a0205e14b7ff3ba89bce3060dab15d0ada3b7e1351a6f2aa8287aec",
+   "score": 0.0,
+   "cost_usd": 0.4242
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4e615af6f0348597b4133cc1ec5418bb3f35328e3d95e23a275027cee97b5e09",
+   "score": 0.0889,
+   "cost_usd": 0.5188
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5",
+   "score": 1.0,
+   "cost_usd": 0.7902
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
+   "score": 0.0,
+   "cost_usd": 0.4043
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-55f4258484c5b398956133128a50462a767da211f8f72aa5ac5bbffb9bcbba1a",
+   "score": 0.0333,
+   "cost_usd": 0.6713
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-57d9dc6935e8a40b02e7f8ec81768fe70e68a0c05f6866927c9fda38db38a486",
+   "score": 0.0,
+   "cost_usd": 0.0807
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6b06d186921b8b390c65aebd0d16f09f60a47d2f1288ebe36953f734e84c0a3c",
+   "score": 0.0,
+   "cost_usd": 0.3574
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8",
+   "score": 0.0,
+   "cost_usd": 0.6784
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6f224e7730ed027cbac73aebb1aea7f954053082041b02b19f4ff126a0a8a208",
+   "score": 0.0755,
+   "cost_usd": 0.5501
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607",
+   "score": 0.0,
+   "cost_usd": 0.4177
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab",
+   "score": 0.0,
+   "cost_usd": 1.0174
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8ad84bd6fe38481ba49e7ad1f6fbd43219a999074e5c6fc940003281f55ec65b",
+   "score": 0.0,
+   "cost_usd": 0.0372
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8fa42360185068216f2919935148d4e1ad28ddc18da0abd0f4bb0b6b6f84b127",
+   "score": 0.0606,
+   "cost_usd": 0.2455
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
+   "score": 0.0,
+   "cost_usd": 0.4963
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-99da66d8af02491f98b98c56b26c709e773b5a2ad945fb280375951ba600de09",
+   "score": 0.921,
+   "cost_usd": 0.0812
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9baaa267c95f9d8b75741ee9169c50563d297cfa592c20deaffd30dbc5984c74",
+   "score": 0.0,
+   "cost_usd": 0.5471
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9bdca8677af1e25cb7b0c7992dc62670c3e58e4afcd5ae60bcaa2483556bba00",
+   "score": 0.0,
+   "cost_usd": 0.5129
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821",
+   "score": 0.1111,
+   "cost_usd": 0.5977
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
+   "score": 0.1091,
+   "cost_usd": 0.5719
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
+   "score": 0.0,
+   "cost_usd": 0.1795
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-c7afe00869f98cf363fd83677ac41757ed5e57f03eacc3d1304feb0a92084bd1",
+   "score": 0.137,
+   "cost_usd": 0.3608
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
+   "score": 0.0,
+   "cost_usd": 0.3804
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-ccec2229ced20a4b0cb4897e3a99120a3017ea030903e01c9bda6b13d40b0b14",
+   "score": 0.0,
+   "cost_usd": 0.7227
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e2dc3a6b10b762e8aba7fa4d4e70f757f6d04dcbc8b56c48fc53fd9928d31d07",
+   "score": 0.0,
+   "cost_usd": 0.1324
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
+   "score": 0.7691,
+   "cost_usd": 0.5962
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-efc0f3a47e9ed2ecdbcc037c2093865fe6e39f4d413a5d1ccdc7357160a4606b",
+   "score": 0.1364,
+   "cost_usd": 0.9704
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
+   "score": 0.0253,
+   "cost_usd": 0.6099
+  },
+  {
+   "pattern": "single_agent_research_prompt",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-fb9ba3ab6a13d0adc677f993e90d54914a5cdf211305a1bba6bf16ec4ccb9b7c",
+   "score": 1.0,
+   "cost_usd": 0.0292
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508",
+   "score": 0.5,
+   "cost_usd": 0.9421
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
+   "score": 0.0,
+   "cost_usd": 0.534,
+   "original_score": 1.0,
+   "contaminated": "search result summary drew on the AssistantBench dataset page on Hugging Face and stated the gold answer"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf",
+   "score": 0.4344,
+   "cost_usd": 0.7329
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-2ddae3b7a208e3c25f14d82d7a1faaaa1832fbf950b4dac345e755c4c361f294",
+   "score": 0.9175,
+   "cost_usd": 0.1735
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-3af8028c2a59e28ca88baff0e6d91f2a9f170c5ef91003f1c8406755a2760ad4",
+   "score": 1.0,
+   "cost_usd": 0.4149
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4dbedc5e1a0205e14b7ff3ba89bce3060dab15d0ada3b7e1351a6f2aa8287aec",
+   "score": 0.0,
+   "cost_usd": 0.6937
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-4e615af6f0348597b4133cc1ec5418bb3f35328e3d95e23a275027cee97b5e09",
+   "score": 0.0,
+   "cost_usd": 0.5748
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5",
+   "score": 1.0,
+   "cost_usd": 0.5722
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
+   "score": 0.0,
+   "cost_usd": 0.6781
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-55f4258484c5b398956133128a50462a767da211f8f72aa5ac5bbffb9bcbba1a",
+   "score": 0.0,
+   "cost_usd": 0.7012
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-57d9dc6935e8a40b02e7f8ec81768fe70e68a0c05f6866927c9fda38db38a486",
+   "score": 0.4514,
+   "cost_usd": 0.0988
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6b06d186921b8b390c65aebd0d16f09f60a47d2f1288ebe36953f734e84c0a3c",
+   "score": 0.6388,
+   "cost_usd": 0.8484
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8",
+   "score": 0.0,
+   "cost_usd": 0.4085
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-6f224e7730ed027cbac73aebb1aea7f954053082041b02b19f4ff126a0a8a208",
+   "score": 0.0,
+   "cost_usd": 0.5434
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607",
+   "score": 0.5,
+   "cost_usd": 0.8332
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab",
+   "score": 0.0,
+   "cost_usd": 0.8341
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8ad84bd6fe38481ba49e7ad1f6fbd43219a999074e5c6fc940003281f55ec65b",
+   "score": 0.0,
+   "cost_usd": 0.1915
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-8fa42360185068216f2919935148d4e1ad28ddc18da0abd0f4bb0b6b6f84b127",
+   "score": 1.0,
+   "cost_usd": 0.2236
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
+   "score": 0.0,
+   "cost_usd": 0.1349
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-99da66d8af02491f98b98c56b26c709e773b5a2ad945fb280375951ba600de09",
+   "score": 0.8647,
+   "cost_usd": 0.1598
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9baaa267c95f9d8b75741ee9169c50563d297cfa592c20deaffd30dbc5984c74",
+   "score": 0.7665,
+   "cost_usd": 0.8684
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9bdca8677af1e25cb7b0c7992dc62670c3e58e4afcd5ae60bcaa2483556bba00",
+   "score": 0.0,
+   "cost_usd": 0.856
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821",
+   "score": 0.5,
+   "cost_usd": 0.6434
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
+   "score": 0.0923,
+   "cost_usd": 0.7973
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
+   "score": 0.0,
+   "cost_usd": 0.562,
+   "original_score": 0.375,
+   "contaminated": "search result summary drew on the AssistantBench dataset page on Hugging Face and stated the gold answer"
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-c7afe00869f98cf363fd83677ac41757ed5e57f03eacc3d1304feb0a92084bd1",
+   "score": 0.5714,
+   "cost_usd": 0.1932
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
+   "score": 0.0,
+   "cost_usd": 0.2481
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-ccec2229ced20a4b0cb4897e3a99120a3017ea030903e01c9bda6b13d40b0b14",
+   "score": 0.0,
+   "cost_usd": 0.8388
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e2dc3a6b10b762e8aba7fa4d4e70f757f6d04dcbc8b56c48fc53fd9928d31d07",
+   "score": 0.5945,
+   "cost_usd": 0.2079
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
+   "score": 0.8306,
+   "cost_usd": 0.3359
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-efc0f3a47e9ed2ecdbcc037c2093865fe6e39f4d413a5d1ccdc7357160a4606b",
+   "score": 0.0,
+   "cost_usd": 0.9047
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
+   "score": 0.5,
+   "cost_usd": 0.4431
+  },
+  {
+   "pattern": "swarm_handoff",
+   "family": "assistantbench",
+   "instance": "assistantbench-dev-fb9ba3ab6a13d0adc677f993e90d54914a5cdf211305a1bba6bf16ec4ccb9b7c",
+   "score": 1.0,
+   "cost_usd": 0.0607
+  }
+ ]
+}
