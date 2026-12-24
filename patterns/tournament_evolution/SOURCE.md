@@ -3,6 +3,7 @@
 Sources used (all loaded as raw text, not model summaries):
 - Paper v1 (26 Feb 2025): https://arxiv.org/html/2502.18864v1 (raw HTML, converted to text locally; the HTML omits the appendix, so the appendix prompts were taken from the v1 PDF, https://arxiv.org/pdf/2502.18864v1).
 - Paper v2 (revised 29 Jun 2026, 157 pages): https://arxiv.org/pdf/2502.18864v2 (PDF, converted to text locally; arXiv has no HTML for v2). v2 adds Supplementary Note 8 (pseudocode of every agent) and an ablation study. The agent descriptions and the published prompts (v1 Appendix A.2 = v2 Supplementary Note 9) are word-for-word the same in both versions. Where they differ, this file says which one it uses.
+- Peer-reviewed version (not used for this build): "Accelerating scientific discovery with Co-Scientist", Nature, 2026, https://www.nature.com/articles/s41586-026-10644-y
 - Blog: https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/ (raw HTML, converted to text locally).
 
 ## 1. Summary

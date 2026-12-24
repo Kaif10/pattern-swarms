@@ -1,4 +1,6 @@
-# planner_worker_judge: sources and fidelity notes
+# planner_worker_judge: sources and fidelity notes (superseded)
+
+**Superseded.** Cursor's Feb 5, 2026 post, "Towards self-driving codebases" (https://cursor.com/blog/self-driving-codebases), says "the judge was removed to keep the system simple" and describes a later final design, built in `patterns/recursive_planners`. These notes were written without that post.
 
 Sources (all loaded as raw HTML with curl and converted to plain text, so every quote below is exact):
 - [A] Wilson Lin (Cursor), "Scaling long-running autonomous coding", Jan 14, 2026. https://cursor.com/blog/scaling-agents

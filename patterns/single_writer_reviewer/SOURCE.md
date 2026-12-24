@@ -71,6 +71,10 @@ describes a manager/child delegation setup as a look ahead.
     opens the PR".
   - The "communication bridge" infrastructure is omitted. Its stated purpose, filtering by the coder, is
     implemented.
+- **The current product's reviewer has memory; ours does not (checked 2026-12-23).** Devin's docs now say that on a new
+  push the reviewer "carries earlier findings forward and checks whether the new commits fixed them"
+  (https://docs.devin.ai/work-with-devin/devin-review). Ours is a fresh reviewer every round, following the
+  clean-context design in B.
 - **Smart Friend: omitted (one-model rule).** B: "The two patterns above share a structure: one writer, augmented by
   other agents contributing intelligence around it." So it belongs to the same family, but it is a separate
   experiment from the review loop. Its mechanism depends on different models. It was built as "offering the

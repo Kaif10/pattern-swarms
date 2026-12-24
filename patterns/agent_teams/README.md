@@ -74,19 +74,19 @@ flowchart TD
     L --> F["Final answer<br/>extra lead turn, benchmark adapter"]
 ```
 
-Mail waiting in an inbox is appended to the recipient's next tool result if it is running, or becomes the prompt of a new turn if it is idle. Teammates are not woken by task-list changes, only by messages.
+Mail waits in an inbox until the recipient's turn ends, then becomes the prompt of its next turn. An idle recipient is woken at once. Teammates are not woken by task-list changes, only by messages.
 
 ## How a run works
 
-1. **Lead created.** [`run`](pattern.py#L236) builds the lead, named [`LEAD`](pattern.py#L24) (`team-lead`), with [`LEAD_PROMPT`](pattern.py#L29) and the harness file tools (`list_files`, `read_file`, `write_file`, `run_python`) plus `task_create`, `task_get`, `task_list`, `task_update`, `send_message` and, for the lead only, `spawn_teammate` ([`Team.tools`](pattern.py#L99)). Its first message is the task plus "Create an agent team for this task: spawn teammates and coordinate them through the shared task list."
-2. **Spawning.** [`Team.spawn`](pattern.py#L191) refuses an empty, duplicate or `team-lead` name; otherwise it creates a new agent with [`TEAMMATE_PROMPT`](pattern.py#L47), marks it `running`, rewrites the team config at [`CONFIG`](pattern.py#L25) (`.swarm/team/config.json`, a `members` array with the lead's entry carrying `agentType: team-lead`), and starts [`teammate_loop`](pattern.py#L205) on a new daemon thread. The teammate's first prompt is the lead's spawn prompt only; it does not see the task text unless the lead includes it.
-3. **Atomic coordination.** [`Team.wrap`](pattern.py#L171) wraps every tool. Task, message and spawn tools run while holding one `threading.Condition` (`self.cv`), so claims cannot race. File tools run outside the lock. After every tool call, waiting mail for the caller is popped ([`pop_mail`](pattern.py#L85)) and appended to the tool result under `[New messages]`, with each message marked "Message from X (another agent on the team)" or "[Notification]".
+1. **Lead created.** [`run`](pattern.py#L234) builds the lead, named [`LEAD`](pattern.py#L24) (`team-lead`), with [`LEAD_PROMPT`](pattern.py#L29) and the harness file tools (`list_files`, `read_file`, `write_file`, `run_python`) plus `task_create`, `task_get`, `task_list`, `task_update`, `send_message` and, for the lead only, `spawn_teammate` ([`Team.tools`](pattern.py#L99)). Its first message is the task plus "Create an agent team for this task: spawn teammates and coordinate them through the shared task list."
+2. **Spawning.** [`Team.spawn`](pattern.py#L189) refuses an empty, duplicate or `team-lead` name; otherwise it creates a new agent with [`TEAMMATE_PROMPT`](pattern.py#L47), marks it `running`, rewrites the team config at [`CONFIG`](pattern.py#L25) (`.swarm/team/config.json`, a `members` array with the lead's entry carrying `agentType: team-lead`), and starts [`teammate_loop`](pattern.py#L203) on a new daemon thread. The teammate's first prompt is the lead's spawn prompt only; it does not see the task text unless the lead includes it.
+3. **Atomic coordination.** [`Team.wrap`](pattern.py#L171) wraps every tool. Task, message and spawn tools run while holding one `threading.Condition` (`self.cv`), so claims cannot race. File tools run outside the lock. Mail is not delivered during a turn. When a turn starts, waiting mail is popped ([`pop_mail`](pattern.py#L85)) and becomes the prompt, with each message marked "Message from X (another agent on the team)" or "[Notification]".
 4. **Task list.** Agents create tasks, add dependencies and claim or assign owners with `task_update` ([`update`](pattern.py#L114)). Completing a task reports which pending dependents are now unblocked. Rules are in [The task list](#the-task-list).
 5. **Messaging.** [`send`](pattern.py#L144) puts one message in one named member's inbox. Sending to yourself, to an unknown name, or to a teammate that has stopped is refused. There is no broadcast.
-6. **Teammate turns.** In `teammate_loop`, each turn is one `agent.send(prompt)`. When the turn ends normally, every `in_progress` task the teammate owns is marked `completed`, the lead's inbox gets "`<name>` went idle. Final message: ...", and the teammate becomes `idle`. If the turn raised an error, the notice is "`<name>` failed: ..." and its tasks are left as they are. An idle teammate waits until its inbox has mail (or the team is stopping); the mail then becomes the prompt of its next turn in the same conversation. After [`MAX_TEAMMATE_TURNS`](pattern.py#L27) (8) turns the teammate stops for good.
-7. **Lead wakes.** After the lead's first turn ends, the loop at [pattern.py#L242](pattern.py#L242) waits until the lead's inbox has mail, the team is quiet, or an error occurred. Each batch of waiting mail becomes one new lead turn, at most [`MAX_LEAD_WAKES`](pattern.py#L26) (12) times. The team is quiet ([`quiet`](pattern.py#L91)) when every teammate is stopped, or idle with an empty inbox.
+6. **Teammate turns.** In `teammate_loop`, each turn is one `agent.send(prompt)`. When the turn ends normally, every `in_progress` task the teammate owns is marked `completed`, the lead's inbox gets "`<name>` went idle. Final message: ...", and the teammate becomes `idle`. If the turn raised an error, the notice is "`<name>` failed: ..." and its tasks are left as they are. An idle teammate waits until its inbox has mail (or the team is stopping); the mail then becomes the prompt of its next turn in the same conversation. After [`MAX_TEAMMATE_TURNS`](pattern.py#L27) (12) turns the teammate stops for good.
+7. **Lead wakes.** After the lead's first turn ends, the loop at [pattern.py#L240](pattern.py#L240) waits until the lead's inbox has mail, the team is quiet, or an error occurred. Each batch of waiting mail becomes one new lead turn, at most [`MAX_LEAD_WAKES`](pattern.py#L26) (20) times. The team is quiet ([`quiet`](pattern.py#L91)) when every teammate is stopped, or idle with an empty inbox.
 8. **Shutdown.** When the team is quiet with no lead mail, or the wake cap is reached, `stopping` is set. A teammate still running ends its turn right after its current tool call (`Agent.end_turn()` in [`core.py`](../../src/swarmbench/core.py)), and all threads are joined. If any agent hit the run's token budget (`BudgetExceeded`), the run re-raises it.
-9. **Final answer (benchmark adapter).** The lead gets one last prompt with any remaining notifications, "The team has stopped.", the current task list, and an instruction to give the final answer in the task's format ([pattern.py#L257](pattern.py#L257)). Its reply is the run's answer.
+9. **Final answer (benchmark adapter).** The lead gets one last prompt with any remaining notifications, "The team has stopped.", the current task list, and an instruction to give the final answer in the task's format ([pattern.py#L255](pattern.py#L255)). Its reply is the run's answer.
 
 Harness limits also apply to every agent: 40 model turns per `send` (`max_turns`) and a token budget per run (`budget_tokens`), both in [`core.py`](../../src/swarmbench/core.py).
 
@@ -122,7 +122,7 @@ sequenceDiagram
     A->>B: send_message, task 3 is unblocked
     Note over B: idle, the message starts a new turn
     B->>TL: claim task 3, work, mark completed
-    loop each batch of mail wakes the idle lead, at most 12 wakes
+    loop each batch of mail wakes the idle lead, at most 20 wakes
         A-->>L: notification, A went idle
         B-->>L: notification, B went idle
         L->>TL: task_list to check progress
@@ -144,7 +144,7 @@ The diagram shows one possible interleaving. Because teammates run on separate t
 | Role | Sees | Can do (tools) | Cannot do |
 |---|---|---|---|
 | Lead (`team-lead`) | The task, its own conversation, teammates' messages and idle or failure notifications, the task list, the working directory | `list_files`, `read_file`, `write_file`, `run_python`, `task_create`, `task_get`, `task_list`, `task_update`, `send_message`, `spawn_teammate` | See teammates' conversations; broadcast to all teammates in one message; message a teammate that has stopped; run more than 12 wake turns |
-| Teammate | Only the lead's spawn prompt, messages sent to it, the task list, the team config and the working directory | `list_files`, `read_file`, `write_file`, `run_python`, `task_create`, `task_get`, `task_list`, `task_update`, `send_message` | Spawn teammates; assign a task to another member; claim a task another member owns; claim a blocked task; see the lead's conversation or the original task text unless the lead passes it on; run more than 8 turns |
+| Teammate | Only the lead's spawn prompt, messages sent to it, the task list, the team config and the working directory | `list_files`, `read_file`, `write_file`, `run_python`, `task_create`, `task_get`, `task_list`, `task_update`, `send_message` | Spawn teammates; assign a task to another member; claim a task another member owns; claim a blocked task; see the lead's conversation or the original task text unless the lead passes it on; run more than 12 turns |
 
 ## The task list
 
@@ -164,7 +164,7 @@ The list is held in memory as a Python list in [`Team`](pattern.py#L64); only th
 - **Versus the [single-agent baseline](../single_agent/pattern.py).** The baseline is one agent with the four file and Python tools. Here several agents with separate contexts work at the same time, and they need a task list, a mailbox and a team config to coordinate.
 - **Versus [orchestrator_workers](../orchestrator_workers/README.md).** Both have a lead that spawns helpers who start from the lead's prompt. There, subagents cannot talk to each other and the lead waits for each batch to return. Here teammates keep running after the lead's turn ends, claim tasks from a shared list, message each other and the lead directly, and can be woken for more turns.
 - **Versus [claim_board](../claim_board/README.md).** Both use exclusive claims on shared work. claim_board has no leader: identical agents claim work with git lock files in their own clones. Here a fixed lead spawns the team and can assign tasks, claims are checked under an in-process lock, dependencies between tasks are explicit, and everyone shares one working directory.
-- **Versus [planner_worker_judge](../planner_worker_judge/README.md).** There, planners never implement, workers are isolated, and a judge decides whether to restart a cycle. Here the lead is asked, by prompt only, to wait rather than implement; workers can talk to each other; and there is no separate judge.
+- **Versus [recursive_planners](../recursive_planners/README.md).** There, planners have no tools to write code and workers can't communicate: each reports only to the planner that asked. Here the lead is asked, by prompt only, to wait rather than implement, and teammates can talk to each other.
 - **Versus [swarm_handoff](../swarm_handoff/README.md).** There, agents pass control of one shared conversation, so only one agent acts at a time. Here each teammate has its own conversation and they run concurrently.
 
 ## When it should help, and when it should not
@@ -199,7 +199,7 @@ Main deviations (full list in [SOURCE.md, section 4](SOURCE.md)):
 - **Prompts.** The product's default lead and teammate system prompts are not published. `LEAD_PROMPT` and `TEAMMATE_PROMPT` paraphrase the mechanics and best practices the docs describe.
 - **Run end and benchmark adapter.** The product session ends when the user ends it. Here the run ends when the team is quiet with no mail (or a cap is hit), and one extra lead turn asks for the answer in the task's format.
 
-SOURCE.md, section 6, lists what could not be verified: mid-turn delivery "between tool calls" comes from the cross-session-messaging page, not the agent-teams page; whether an owner change notifies the new owner; the exact Task tool parameters; the automatic completion of in-progress tasks; and the product's default prompts.
+SOURCE.md, section 6, lists what could not be verified: whether an owner change notifies the new owner; the exact Task tool parameters; the automatic completion of in-progress tasks; and the product's default prompts.
 
 ## Settings
 
@@ -207,8 +207,8 @@ SOURCE.md, section 6, lists what could not be verified: mid-turn delivery "betwe
 |---|---|---|
 | Number of teammates | Chosen by the lead, no cap | Source: the lead decides, "no hard limit"; the prompt cites "3-5" |
 | Tasks per teammate | Guidance only, "5-6" in the prompt | Source best practice; not enforced |
-| `MAX_LEAD_WAKES` | `12` | Our choice; the source has no limit |
-| `MAX_TEAMMATE_TURNS` | `8` (first turn plus wakes, per teammate) | Our choice; the source has no limit. Once reached, the teammate stops and messages to it are refused |
+| `MAX_LEAD_WAKES` | `20` | Our choice; the source has no limit |
+| `MAX_TEAMMATE_TURNS` | `12` (first turn plus wakes, per teammate) | Our choice; the source has no limit. Once reached, the teammate stops and messages to it are refused |
 | `LEAD` | `"team-lead"` | The source gives `team-lead` as the lead's agent type; using it as the name is our choice |
 | `CONFIG` | `".swarm/team/config.json"` | Source path is `~/.claude/teams/{team-name}/config.json`; moved under `.swarm/` by benchmark rule |
 | `STATUSES` | `pending`, `in_progress`, `completed` (plus `deleted` in `task_update`) | Source: three states; `deleted` from the tools-reference description of TaskUpdate |
@@ -242,6 +242,6 @@ uv run swarmbench run --llm openai --patterns agent_teams --tasks logic_grid --m
 - [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams): the architecture, task list, messaging, best practices and the limitations section.
 - [Tools reference](https://code.claude.com/docs/en/tools-reference): one-line descriptions of the Task tools (`TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`).
 - [Hooks](https://code.claude.com/docs/en/hooks): `TaskCompleted` and `TeammateIdle`, including when a task is marked completed at the end of a teammate's turn.
-- [Cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging): how a message reaches a running session (between tool calls) or an idle one (a new turn).
+- [Claude Code changelog](https://code.claude.com/docs/en/changelog): when a busy teammate or lead reads a message (when its turn ends).
 - [Costs](https://code.claude.com/docs/en/costs): the token cost of agent teams.
 - [`SOURCE.md`](SOURCE.md): mechanism-by-mechanism mapping, parameters, deviations and what could not be verified.

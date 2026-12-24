@@ -13,7 +13,7 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 <table>
 <tr>
 <td align="center"><a href="patterns/orchestrator_workers/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="patterns/orchestrator_workers/assets/run-dark.gif"><img alt="Animated walkthrough of orchestrator_workers" src="patterns/orchestrator_workers/assets/run-light.gif" width="280"></picture></a><br/><b>orchestrator_workers</b><br/>Anthropic</td>
-<td align="center"><a href="patterns/planner_worker_judge/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="patterns/planner_worker_judge/assets/run-dark.gif"><img alt="Animated walkthrough of planner_worker_judge" src="patterns/planner_worker_judge/assets/run-light.gif" width="280"></picture></a><br/><b>planner_worker_judge</b><br/>Cursor</td>
+<td align="center"><a href="patterns/recursive_planners/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="patterns/recursive_planners/assets/run-dark.gif"><img alt="Animated walkthrough of recursive_planners" src="patterns/recursive_planners/assets/run-light.gif" width="280"></picture></a><br/><b>recursive_planners</b><br/>Cursor</td>
 <td align="center"><a href="patterns/claim_board/README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="patterns/claim_board/assets/run-dark.gif"><img alt="Animated walkthrough of claim_board" src="patterns/claim_board/assets/run-light.gif" width="280"></picture></a><br/><b>claim_board</b><br/>Carlini, Anthropic</td>
 </tr>
 <tr>
@@ -92,7 +92,7 @@ How architectures were chosen: a lab, company or engineer built it, used it on r
 | Architecture | Built by | Core idea | Who decides the split of work | How agents communicate | Parallel? | Published evidence |
 |---|---|---|---|---|---|---|
 | [orchestrator_workers](patterns/orchestrator_workers/README.md) | Anthropic | A lead plans, saves the plan to memory, runs subagents with structured briefs, synthesises their condensed reports and writes the answer itself | The lead | Briefs and reports through the lead; a shared directory | Yes | Internal research eval results |
-| [planner_worker_judge](patterns/planner_worker_judge/README.md) | Cursor | Planners create tasks but never implement; isolated workers do one task each; a judge decides whether a fresh cycle starts | Planners and recursive sub-planners | Task list, one task text per worker; a shared directory, the only thing kept between cycles | Yes, workers | Case study: the FastRender browser |
+| [recursive_planners](patterns/recursive_planners/README.md) | Cursor | Planners own a scope and never code; isolated workers do one task each; every handoff goes back to the planner that asked, which can plan again. No judge | Planners and recursive subplanners | Handoffs from worker to requesting planner; a shared git repo, one clone per agent | Yes | Case study: a web browser |
 | [claim_board](patterns/claim_board/README.md) | Nicholas Carlini, Anthropic | Identical agents with no leader, restarted in a loop with fresh git clones, claim work by pushing lock files and merge each other's changes | Each agent picks its own work | Git: lock files, notes and merges in a shared repo | Yes, 4 loops | Case study: a Rust C compiler that builds Linux 6.9 |
 | [dual_ledger](patterns/dual_ledger/README.md) | Microsoft Research | An Orchestrator keeps a task ledger and a five-question progress ledger, picks one specialist per step, and re-plans and clears contexts when the team stalls | The Orchestrator, at every step | One shared conversation thread | No | Benchmark results (GAIA, AssistantBench, WebArena) and ablations |
 | [tournament_evolution](patterns/tournament_evolution/README.md) | Google Research and Google DeepMind | A population of whole candidate solutions is reviewed, ranked in an Elo tournament and evolved; the highest Elo wins | No split: each candidate attempts the whole task; fixed supervisor code schedules the agents | State held by the supervisor (population, Elo, meta-review feedback added to prompts); one forked workspace per candidate | Yes, within each step | Benchmark (GPQA diamond), compute scaling, ablations, expert evaluations |
@@ -113,7 +113,7 @@ flowchart TD
     subgraph LEAD["A lead or planner splits the work"]
         OW["orchestrator_workers<br/>lead briefs parallel subagents"]
         AT["agent_teams<br/>lead plus teammates, shared task list"]
-        PWJ["planner_worker_judge<br/>planners, isolated workers, judge"]
+        RP["recursive_planners<br/>planners, isolated workers, handoffs"]
         DL["dual_ledger<br/>orchestrator picks one specialist per step"]
     end
     subgraph FLAT["No leader"]
@@ -127,7 +127,7 @@ flowchart TD
     subgraph POP["Competing whole solutions"]
         TE["tournament_evolution<br/>Elo tournament and evolution"]
     end
-    CB -.-|"Cursor tried a flat, lock-based shape first and moved away from it"| PWJ
+    CB -.-|"Cursor tried a flat, lock-based shape first and moved away from it"| RP
     OW -.-|"LangChain compared supervisor and swarm"| SH
     SWR -.-|"argues against parallel writers"| OW
     PGE -.-|"absolute threshold versus pairwise ranking"| TE
@@ -135,11 +135,11 @@ flowchart TD
 
 Main contrasts the READMEs draw:
 
-- **Leaderless success versus leaderless failure.** Carlini reports a leaderless swarm of 16 agents building a C compiler. Cursor reports that its own first attempt, equal-status agents claiming tasks through a shared file with locks, did not scale: "Twenty agents would slow down to the effective throughput of two or three". Cursor replaced it with planners, workers and a judge. `claim_board` and `planner_worker_judge` implement both shapes.
-- **Parallel writers or one writer.** `orchestrator_workers`, `agent_teams`, `planner_worker_judge` and `claim_board` let several agents change files at once. Cognition argues "Actions carry implicit decisions, and conflicting decisions carry bad results" and keeps writes single-threaded. Anthropic's research-system post also says "most coding tasks involve fewer truly parallelizable tasks than research".
+- **Leaderless success versus leaderless failure.** Carlini reports a leaderless swarm of 16 agents building a C compiler. Cursor reports that its own first attempt, equal-status agents claiming tasks through a shared file with locks, did not scale: "Twenty agents would slow down to the effective throughput of two or three". Cursor replaced it with planners and workers. `claim_board` and `recursive_planners` implement both shapes.
+- **Parallel writers or one writer.** `orchestrator_workers`, `agent_teams`, `recursive_planners` and `claim_board` let several agents change files at once. Cognition argues "Actions carry implicit decisions, and conflicting decisions carry bad results" and keeps writes single-threaded. Anthropic's research-system post also says "most coding tasks involve fewer truly parallelizable tasks than research".
 - **What crosses between agents.** In `swarm_handoff` the entire conversation crosses each handoff unchanged. In `orchestrator_workers` only a brief goes out and a condensed report comes back. In `single_writer_reviewer` the reviewer is deliberately given none of the writer's context, only the diff.
 - **How work is judged.** `planner_generator_evaluator` scores each criterion against a fixed threshold. `tournament_evolution` ranks candidates against each other in head-to-head matches. In `dual_ledger` the Orchestrator judges its own team's progress through the ledger questions, with no separate verifier.
-- **Fresh starts.** `planner_worker_judge` discards every agent each cycle and keeps only the directory. `dual_ledger` clears every agent's context after a re-plan but keeps an updated fact sheet. `claim_board` sessions start from a fresh clone, so the repo is the only memory.
+- **Fresh starts.** `recursive_planners` gives every task a fresh worker, while its planners keep their context for the whole run. `dual_ledger` clears every agent's context after a re-plan but keeps an updated fact sheet. `claim_board` sessions start from a fresh clone, so the repo is the only memory.
 
 ## Reading order
 
@@ -153,7 +153,7 @@ A suggested path if you are new to multi-agent systems:
 6. [dual_ledger](patterns/dual_ledger/README.md): explicit planning records, stall detection and re-planning, with one specialist acting per step.
 7. [swarm_handoff](patterns/swarm_handoff/README.md): no supervisor. Control passes between agents along with the full history.
 8. [claim_board](patterns/claim_board/README.md): no leader with agents running in parallel. Git provides the mutual exclusion.
-9. [planner_worker_judge](patterns/planner_worker_judge/README.md): read right after claim_board. It is Cursor's account of why the flat shape failed for them and the hierarchy they adopted.
+9. [recursive_planners](patterns/recursive_planners/README.md): read right after claim_board. It is Cursor's account of why the flat shape failed for them and the hierarchy they ended up with.
 10. [tournament_evolution](patterns/tournament_evolution/README.md): a different idea altogether. The agents produce competing whole solutions, and one is selected rather than merged.
 
 ## How the learning harness works
@@ -312,7 +312,7 @@ CLAUDE.md, .claude/skills/verify   guidance and the pre-publish check for Claude
 [`docs/ARCHITECTURES.md`](docs/ARCHITECTURES.md) lists each architecture's primary source and evidence type, the limits that apply to all of them (one model, same tools, scaled down), the designs considered and left out, and what the wider literature says to expect. Per-architecture provenance:
 
 - [orchestrator_workers/SOURCE.md](patterns/orchestrator_workers/SOURCE.md)
-- [planner_worker_judge/SOURCE.md](patterns/planner_worker_judge/SOURCE.md)
+- [recursive_planners/SOURCE.md](patterns/recursive_planners/SOURCE.md)
 - [claim_board/SOURCE.md](patterns/claim_board/SOURCE.md)
 - [dual_ledger/SOURCE.md](patterns/dual_ledger/SOURCE.md)
 - [tournament_evolution/SOURCE.md](patterns/tournament_evolution/SOURCE.md)

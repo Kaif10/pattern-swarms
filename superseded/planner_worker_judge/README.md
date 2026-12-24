@@ -1,4 +1,6 @@
-# Planner, worker, judge
+# Planner, worker, judge (superseded)
+
+> **Superseded.** This is Cursor's January 2026 design. In February Cursor published a later one without the judge, built here as [recursive_planners](../../patterns/recursive_planners/README.md). This version is kept for reference, isn't discovered by the harness, and has no published results. To run it, move the folder back under `patterns/`.
 
 > Planners explore and create tasks but never implement, isolated workers carry out one task each in a shared workspace, and a judge decides at the end of each cycle whether a fresh cycle should start.
 
@@ -148,17 +150,17 @@ Cursor's post says "the prompts matter more" but publishes none, so every prompt
 
 ## What makes it different
 
-**Versus the single-agent baseline** ([`single_agent`](../single_agent/pattern.py)): one agent plans, implements and decides when to stop in one context. Here those three jobs belong to different agents, workers never see the overall goal, and context is thrown away at every cycle boundary. The source gives the reason for the fresh starts: "We still need periodic fresh starts to combat drift and tunnel vision."
+**Versus the single-agent baseline** ([`single_agent`](../../patterns/single_agent/pattern.py)): one agent plans, implements and decides when to stop in one context. Here those three jobs belong to different agents, workers never see the overall goal, and context is thrown away at every cycle boundary. The source gives the reason for the fresh starts: "We still need periodic fresh starts to combat drift and tunnel vision."
 
 **Versus the most similar architectures in this repo:**
 
 | Architecture | Shared trait | Key difference |
 |---|---|---|
-| [orchestrator_workers](../orchestrator_workers/README.md) | A planning agent hands work to parallel workers | The orchestrator reads its subagents' reports and writes the answer itself. Here planners never see worker output, workers write to a shared directory, and a separate judge decides whether to go again. |
-| [claim_board](../claim_board/README.md) | Many workers, one shared state, conflicts handled by the workers | Claim board is leaderless: identical agents claim work via lock files. Cursor reports trying flat self-coordination with locks first and abandoning it for this role split. |
-| [agent_teams](../agent_teams/README.md) | A shared task list | Teammates claim tasks, track dependencies and message each other. Workers here receive exactly one task and have no channel to anyone. |
-| [planner_generator_evaluator](../planner_generator_evaluator/README.md) | Planner, builder, and a checker that can send work round again | That evaluator scores against criteria and thresholds and sends feedback back. This judge only decides continue or stop, and nothing it says reaches the next cycle. |
-| [dual_ledger](../dual_ledger/README.md) | Replanning when progress stops | Magentic-One keeps a task ledger and progress ledger across steps. Here nothing but the directory carries over. |
+| [orchestrator_workers](../../patterns/orchestrator_workers/README.md) | A planning agent hands work to parallel workers | The orchestrator reads its subagents' reports and writes the answer itself. Here planners never see worker output, workers write to a shared directory, and a separate judge decides whether to go again. |
+| [claim_board](../../patterns/claim_board/README.md) | Many workers, one shared state, conflicts handled by the workers | Claim board is leaderless: identical agents claim work via lock files. Cursor reports trying flat self-coordination with locks first and abandoning it for this role split. |
+| [agent_teams](../../patterns/agent_teams/README.md) | A shared task list | Teammates claim tasks, track dependencies and message each other. Workers here receive exactly one task and have no channel to anyone. |
+| [planner_generator_evaluator](../../patterns/planner_generator_evaluator/README.md) | Planner, builder, and a checker that can send work round again | That evaluator scores against criteria and thresholds and sends feedback back. This judge only decides continue or stop, and nothing it says reaches the next cycle. |
+| [dual_ledger](../../patterns/dual_ledger/README.md) | Replanning when progress stops | Magentic-One keeps a task ledger and progress ledger across steps. Here nothing but the directory carries over. |
 
 ## When it should help, and when it should not
 
@@ -202,12 +204,7 @@ Main deviations; [SOURCE.md](SOURCE.md) has the full list with reasons.
 
 ## Results in this benchmark
 
-<!-- publish:pattern -->
-- **GPQA Diamond on Haiku 4.5, 2026-12-23** (Haiku 4.5 for every agent): not run.
-- **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): not run.
-
-One run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).
-<!-- /publish -->
+None published. An early pilot on small self-made tasks is only in git history, and SWE-bench runs were stopped before any task finished.
 
 ## Run it
 
@@ -229,5 +226,6 @@ uv run swarmbench run --llm openai --patterns planner_worker_judge --tasks logic
 
 - [Wilson Lin, "Scaling long-running autonomous coding"](https://cursor.com/blog/scaling-agents) (Cursor, Jan 2026): the design implemented here, the abandoned flat designs and the integrator, the reported runs and the open problems.
 - [Simon Willison, "Wilson Lin on FastRender"](https://simonwillison.net/2026/Jan/23/fastrender/) (Jan 2026): written highlights of an interview, with scale figures (about 2,000 concurrent agents at peak, nearly 30,000 commits) and the browser-specific feedback loops.
-- [Wilson Lin, "Agent swarms and the new model economics"](https://cursor.com/blog/agent-swarm-model-economics) (Cursor, Jul 2026): the later two-role swarm that replaced this harness, and the SQLite comparison between the old and new designs.
+- [Wilson Lin, "Towards self-driving codebases"](https://cursor.com/blog/self-driving-codebases) (Cursor, Feb 2026): the design that replaced this one.
+- [Wilson Lin, "Agent swarms and the new model economics"](https://cursor.com/blog/agent-swarm-model-economics) (Cursor, Jul 2026): a still later two-role swarm, and the SQLite comparison between the old and new designs.
 - [SOURCE.md](SOURCE.md): every mechanism matched to a quote, every parameter's origin, every deviation, and what could not be verified.

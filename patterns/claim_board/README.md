@@ -168,7 +168,7 @@ There is no leader, planner or judge. Locks are a convention stated in the promp
 
 - **Versus [single_agent](../single_agent/README.md):** four agents work at once on separate clones, and each restarts with an empty context several times. Their only shared state, and their only memory across sessions, is the git repo and the notes they write into it. They must merge each other's changes.
 - **Versus [agent_teams](../agent_teams/README.md):** both let agents claim tasks under a lock. Agent teams has a lead that spawns teammates, a shared task list with dependencies and a mailbox for direct messages. Claim board has none of these: tasks exist only as lock-file names agents invent, and the only channel is the repo.
-- **Versus [planner_worker_judge](../planner_worker_judge/README.md):** Cursor's hierarchy separates planners, workers and a judge. Cursor's post reports that its own first attempt was a flat, lock-based design similar in shape to this one, and moved away from it (see below).
+- **Versus [recursive_planners](../recursive_planners/README.md):** Cursor's hierarchy separates planners from workers. Cursor's posts report that its own first attempt was a flat, lock-based design similar in shape to this one, and moved away from it (see below).
 - **Versus [orchestrator_workers](../orchestrator_workers/README.md):** there, a lead decides the split, briefs subagents and synthesises their results. Here no agent decides for the others, and nothing synthesises: the deliverable is the merged repo (the reporter is only a benchmark adapter).
 
 ## When it should help, and when it should not
@@ -239,4 +239,4 @@ uv run swarmbench run --llm openai --patterns claim_board --tasks logic_grid --m
 ## Further reading
 
 - Nicholas Carlini, [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/engineering/building-c-compiler), Anthropic Engineering, Feb 5, 2026: the loop script, the git and lock-file setup, how the test harness was designed for agents, the Linux-kernel convergence problem and the GCC oracle, costs and limits of the resulting compiler.
-- Wilson Lin, [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents), Cursor, Jan 14, 2026: Cursor's report on why its flat, lock-based first attempt did not scale, and the planner/worker/judge hierarchy it moved to (implemented here as [planner_worker_judge](../planner_worker_judge/README.md)).
+- Wilson Lin, [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents), Cursor, Jan 14, 2026: Cursor's report on why its flat, lock-based first attempt did not scale, and the planner/worker/judge hierarchy it moved to (since replaced by [recursive_planners](../recursive_planners/README.md)).

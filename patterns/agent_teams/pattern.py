@@ -6,8 +6,8 @@
               task list: pending / in_progress / completed; a task with unfinished blockers is blocked;
                   teammates self-claim unassigned, unblocked tasks (atomic claim), the lead may assign any
                   task, completing a task unblocks its dependents
-              mailbox: send_message to one member by name; delivered with the recipient's next tool result,
-                  or, if the recipient is idle, as the prompt of a new turn
+              mailbox: send_message to one member by name; a busy recipient reads it when its turn ends, an
+                  idle one at once: either way it is the prompt of a new turn
             a teammate that stops goes idle and the lead is notified with its final message (or its error);
             the lead, when idle, is woken by each notification or message
     -> everyone idle with no mail -> [team-lead] gives the final answer   (benchmark adapter)
@@ -23,8 +23,8 @@ from swarmbench import ARR, INT, STR, BudgetExceeded, Tool, enum, obj
 
 LEAD = "team-lead"
 CONFIG = ".swarm/team/config.json"
-MAX_LEAD_WAKES = 12      # not specified by the source; caps how often an idle lead is woken
-MAX_TEAMMATE_TURNS = 8   # not specified by the source; caps how many turns (initial + wakes) a teammate runs
+MAX_LEAD_WAKES = 20      # not specified by the source; caps how often an idle lead is woken
+MAX_TEAMMATE_TURNS = 12  # not specified by the source; caps how many turns (initial + wakes) a teammate runs
 
 LEAD_PROMPT = (
     "You are the lead of an agent team working on a task in a shared working directory. You spawn teammates, "
@@ -42,7 +42,7 @@ LEAD_PROMPT = (
     "team works, wait for your teammates to complete their tasks instead of doing them yourself: check progress, "
     "answer messages, redirect approaches that are not working, and update a task's status if a teammate finished "
     "the work but did not mark it. When a teammate stops you are notified with its final message. Messages and "
-    "notifications arrive with your tool results, or start a new turn for you when you are idle."
+    "notifications reach you only between turns: end your turn to wait for them, and they start a new one."
 )
 TEAMMATE_PROMPT = (
     "You are {me}, a teammate in an agent team. The team lead, named team-lead, spawned you and coordinates the "
@@ -54,7 +54,7 @@ TEAMMATE_PROMPT = (
     "it completed (tasks that depend on it unblock automatically), then pick up the next unassigned, unblocked "
     "task on your own. You can add tasks. You can message the lead or any teammate by name, one recipient per "
     "message: share findings, ask for what you need, and challenge findings you think are wrong. Messages to you "
-    "arrive with your tool results, or start a new turn for you when you are idle. Do not edit files another "
+    "are read when your turn ends, and start a new turn for you. Do not edit files another "
     "teammate is working on. When you stop, the lead is notified automatically with your final message, so end "
     "with a clear report of what you did and found."
 )
@@ -169,21 +169,19 @@ class Team:
         return tools
 
     def wrap(self, me, tools, holder):
-        """Every tool call is atomic on team state, delivers waiting mail between tool calls, and stops the turn
-        once the team is shutting down (the agent finishes its current tool call first)."""
+        """Coordination tools are atomic on team state, and a teammate's turn stops once the team is shutting down
+        (it finishes its current tool call first). Mail is not delivered here: it waits for the turn to end."""
         def wrapped(t):
             def call(a):
                 if t.name in ("list_files", "read_file", "write_file", "run_python"):
                     out = t.fn(a)
-                    with self.cv:
-                        mail = self.pop_mail(me)
                 else:
                     with self.cv:
-                        out, mail = t.fn(a), self.pop_mail(me)
+                        out = t.fn(a)
                         self.cv.notify_all()
                 if self.stopping and me != LEAD:
                     holder[0].end_turn()
-                return str(out) + (f"\n\n[New messages]\n{mail}" if mail else "")
+                return str(out)
             return Tool(t.name, t.description, t.input_schema, call)
         return [wrapped(t) for t in tools]
 

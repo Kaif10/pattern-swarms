@@ -57,7 +57,7 @@ Sources loaded as raw pages (curl, HTML converted to text and read in full): Swa
 
 - The exact scores and token counts in LangChain's charts (images, not read).
 - How `langgraph-swarm` implements handoffs (tool result format, history handling); LangChain's post does not say and the package was not read.
-- Whether the Agents SDK runner, when a model calls several handoffs in one turn, uses the first or the last (not in the pages read).
+- Resolved 2026-12-23 from the SDK code (`run_internal/turn_resolution.py`): when a model calls several handoffs in one turn, the Agents SDK uses the first (`run_handoffs[0]`), while Swarm uses the last. This pattern follows Swarm.
 
 ## 7. Published-benchmark runs (2026-12-16)
 

@@ -35,7 +35,7 @@ automatically with its final answer.
 | Lead can fix task status | "update the task status manually or tell the lead to nudge the teammate" | any agent, including the lead, may change any task's status |
 | In-progress tasks complete when a teammate's turn ends | hooks.md, TaskCompleted: "Runs when a task is being marked as completed. This fires in two situations: ... or when an agent team teammate finishes its turn with in-progress tasks." | when a teammate's turn ends normally, its in-progress tasks become completed (inferred from the hook description) |
 | Direct messages, one recipient each | "send a message to one specific teammate by name. To reach everyone, send one message per recipient." | `send_message(to, text)`, no broadcast; any member can message any other or the lead |
-| Automatic delivery | "when teammates send messages, they're delivered automatically to recipients." ; cross-session-messaging.md: "The receiving Claude reads the message between tool calls during an active turn. When the receiving session is idle, Claude Code starts a new turn with the message." | running recipient: mail is appended to its next tool result; idle recipient: woken with the mail as its next prompt |
+| Automatic delivery | "when teammates send messages, they're delivered automatically to recipients." ; changelog.md: "a busy teammate or lead reads a message when its turn ends". | mail waits until the recipient's turn ends, then starts its next turn; an idle recipient is woken at once |
 | Waking an idle teammate | "When Claude messages an in-process teammate that is no longer running, Claude Code brings it back in the same session, restores any conversation saved for it, and gives it the message as its next prompt." | idle teammate thread waits; a message resumes the same conversation with `send(mail)` |
 | Messages are marked as from another agent | "Claude Code tells the receiving agent the message came from another Claude session, not from you." | mail is shown as "Message from X (another agent on the team)" |
 | Idle notifications to the lead | "when a teammate finishes and stops, it automatically notifies the lead and includes its final answer in the notification. A teammate whose turn ends on an API error notifies the lead that it failed and includes the error text." | on turn end the lead's inbox gets "X went idle. Final message: ..."; on an exception, "X failed: <error>" |
@@ -51,8 +51,8 @@ automatically with its final answer.
 |---|---|---|
 | number of teammates | chosen by the lead, no cap | source: lead decides, "no hard limit"; prompt cites "Start with 3-5 teammates" |
 | tasks per teammate | guidance only: "5-6 tasks per teammate" | source, not scaled (the lead decides; no enforced count) |
-| MAX_LEAD_WAKES | 12 | our choice: the harness needs every loop capped; the source has no limit |
-| MAX_TEAMMATE_TURNS | 8 (initial turn + wakes, per teammate) | our choice, same reason; once reached, the teammate stops and messages to it are refused |
+| MAX_LEAD_WAKES | 20 | our choice: the harness needs every loop capped; the source has no limit |
+| MAX_TEAMMATE_TURNS | 12 (initial turn + wakes, per teammate) | our choice, same reason; once reached, the teammate stops and messages to it are refused |
 | turns per agent conversation | harness default (Config.max_turns = 40) | harness |
 | team config path | `.swarm/team/config.json` | source path is `~/.claude/teams/{team-name}/config.json`; moved under `.swarm/` by benchmark rule |
 | lead name | `team-lead` | source gives `team-lead` as the lead's agent type; using it as the name is our choice |
@@ -81,6 +81,11 @@ automatically with its final answer.
   models; shutdown requests (triggered by the user asking the lead; the end of the run stops all teammates, as
   the end of a session does); session resumption; `SendMessage` summaries and `notify_when_idle`; team cleanup.
 
+- Corrected 2026-12-23, before any run was scored: messages were first delivered with the recipient's next tool
+  result, following cross-session-messaging.md, which is about separate sessions.
+- The Task tools depend on the model: the docs give them by default to Haiku 4.5, Sonnet 4.6, Opus 4.7 and earlier.
+  Newer models coordinate by messages alone, so this pattern matches the default only for those models.
+
 ## 5. Results and limits reported by the source
 
 The docs report no benchmark results. Stated costs and limits (https://code.claude.com/docs/en/agent-teams):
@@ -99,8 +104,8 @@ The docs report no benchmark results. Stated costs and limits (https://code.clau
 
 ## 6. Not verified
 
-- How the product delivers a message to a teammate that is mid-turn: the agent-teams page says only "delivered
-  automatically"; the "between tool calls" detail is quoted from the cross-session-messaging page.
+- Whether a claim on a blocked task is refused or only warned about. The page says teammates pick up "unblocked"
+  tasks; a changelog fix mentions a warning. Ours refuses the claim.
 - Whether TaskUpdate's owner change notifies the new owner, and the exact parameters of the Task tools beyond the
   one-line descriptions in tools-reference.
 - That a teammate's in-progress tasks are marked completed when its turn ends is inferred from the TaskCompleted

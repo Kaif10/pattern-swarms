@@ -21,7 +21,7 @@ Or serve the folder:
 uv run python -m http.server -d docs/explorer
 ```
 
-and open <http://localhost:8000>. The links to each pattern's files are relative (`../../patterns/<name>/...`), so they work when the page is opened from a checkout of the repo. A pattern can be linked directly: `index.html#claim_board`, or `index.html#compare=claim_board,planner_worker_judge` for the compare view.
+and open <http://localhost:8000>. The links to each pattern's files are relative (`../../patterns/<name>/...`), so they work when the page is opened from a checkout of the repo. A pattern can be linked directly: `index.html#claim_board`, or `index.html#compare=claim_board,recursive_planners` for the compare view.
 
 ## Regenerate it
 

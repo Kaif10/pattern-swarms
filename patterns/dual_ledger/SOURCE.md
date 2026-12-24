@@ -81,7 +81,7 @@ From [B] (summary tool, fragments only): "far from human-level performance and c
 ## 6. What could not be verified
 
 - Whether tag `v0.4.0.dev3` is exactly the code version used for the paper's experiments. [P] says only "AutoGen version 0.4" and that experiments ran "between August and October 2024". The prompts are identical in dev3, dev6, dev8, dev10 and the later [C2] port.
-- Whether the stall counter in the experiments decremented on progress. [P] is silent, [C1] does not decrement, and [C2] does.
+- Whether the stall counter in the experiments decremented on progress. [P] is silent, [C1] does not decrement, and [C2] does. So does its successor, Microsoft Agent Framework (`stall_count = max(0, stall_count - 1)`, checked 2026-12-23), which also defaults to 3 stalls.
 - The paper's exact GAIA-specific final-answer prompt. It is mentioned but not published in [P].
 - The blog [B] was seen only through a summarising tool. Its quotes are fragments and were not checked against the raw page.
 

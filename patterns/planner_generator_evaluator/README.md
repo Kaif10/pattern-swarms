@@ -137,7 +137,7 @@ Note that `run_python` can itself write files, so "the evaluator does not fix an
 
 - **Versus the [single-agent baseline](../single_agent/pattern.py).** The baseline is one agent with the same four tools that checks its own work. Here the checking is done by a separate agent with a sceptical prompt, and a fixed rule in code (every criterion at or above 7/10) decides whether another build happens.
 - **Versus [single_writer_reviewer](../single_writer_reviewer/README.md).** Both have one agent that writes and another that checks. There the reviewer sees only the diff in a clean context. Here the evaluator exercises the work in the working directory, scores fixed criteria against a threshold, and keeps one conversation across all QA rounds.
-- **Versus [planner_worker_judge](../planner_worker_judge/README.md).** Both separate planning, building and judging. There, isolated workers do the building and a judge decides whether to restart a cycle. Here a single generator builds the whole spec in one continuous session, and the loop decision is a numeric threshold check applied by the harness.
+- **Versus [recursive_planners](../recursive_planners/README.md).** Both separate planning from building. There, many isolated workers build and nobody judges the result. Here a single generator builds the whole spec in one continuous session, and the loop decision is a numeric threshold check applied by the harness.
 - **Versus [orchestrator_workers](../orchestrator_workers/README.md).** There a lead plans, runs subagents in parallel and writes the answer. Here nothing runs in parallel and the planner stops after writing the spec.
 
 ## When it should help, and when it should not

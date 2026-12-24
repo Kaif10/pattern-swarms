@@ -218,6 +218,7 @@ The swarm's handoff framing tells the replying agent its reply "goes directly to
   | GPQA Diamond, first 20 | 20 | 0.62 | about 0.43 |
 
 - **Three of nine architectures.** The other six in this repo were not run on these benchmarks.
+- **Magentic-One's stall counter:** the runs use the rule in the original code, where the count never goes down until a re-plan. Microsoft's later versions lower it by one on each step that makes progress, so they re-plan less. It could only matter in runs that re-planned: 1 of 33 on AssistantBench and 5 of 20 on BrowseComp.
 - **One weak model for every role.** The original systems used stronger models, and often mixed them:
   - Anthropic reported an Opus 4 lead with Sonnet 4 subagents.
   - Magentic-One used GPT-4o, and o1-preview in one variant.
