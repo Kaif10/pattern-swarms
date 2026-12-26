@@ -1,5 +1,25 @@
 [
  {
+  "id": "grid-swebench-haiku45-2026-12-26",
+  "title": "SWE-bench Verified on Haiku 4.5, 2026-12-26",
+  "models": "Haiku 4.5 for every agent",
+  "per_benchmark": true,
+  "order": [
+   "single_agent",
+   "single_writer_reviewer",
+   "planner_generator_evaluator",
+   "agent_teams",
+   "recursive_planners",
+   "claim_board"
+  ],
+  "files": [
+   "grid-swebench-haiku45-2026-12-26.json"
+  ],
+  "pattern_notes": {
+   "recursive_planners": "Mixed line endings in our Windows setup made merges harder in two of its 20 runs (see RESULTS)."
+  }
+ },
+ {
   "id": "grid-gpqa-haiku45-2026-12-23",
   "title": "GPQA Diamond on Haiku 4.5, 2026-12-23",
   "models": "Haiku 4.5 for every agent",

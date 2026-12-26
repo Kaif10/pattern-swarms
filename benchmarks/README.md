@@ -30,6 +30,12 @@ Every agent step runs on Claude Code. τ-bench conversations for the single agen
 - **Source:** the public copy OpenAI hosts for simple-evals (`gpqa_diamond.csv`), with simple-evals' prompt template and answer shuffling (`random.Random(0)`).
 - **`gpqa_grade.py`:** scores with simple-evals' `ANSWER_PATTERN_MULTICHOICE` regex. Deterministic, so no judge is needed.
 
+## SWE-bench Verified
+
+- **Source:** the public [SWE-bench Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified) test split; 20 tasks sampled with `random.Random(0)`.
+- **`swe_run.py`:** runs the single agent or a coding design's own `pattern.py` on each task and writes patches in SWE-bench's submission format.
+- **`score_lf.py`:** runs the official `swebench` harness in Docker, unchanged except that text files are written with LF endings on Windows. The benchmark's own fix is scored first for every task.
+
 ## Not run
 
 - **GAIA** (Magentic-One's benchmark): gated behind a Hugging Face login; AssistantBench, Magentic-One's other web benchmark, is used instead.

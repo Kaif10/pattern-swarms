@@ -6,6 +6,7 @@ cell fails the audit. Every number in the output is recomputed here from raw fil
   AssistantBench    the official question_scorer (via ab_score.clean + evaluation.evaluator)
   GPQA Diamond      the extracted letter compared with the correct letter, recomputed from the CSV with
                     gpqa_run.load (simple-evals sampling and option shuffling)
+  SWE-bench         "resolved" in the official harness's report.json, for the exact patch the run produced
 
 Audit, per cell: the expected number of instances is present; no instance shows a usage-limit or harness error
 (failed_calls > 0, is_error, "hit your ... limit", "(error:"); every BrowseComp answer is graded.
@@ -20,6 +21,8 @@ config.json: {"run": "...", "tau_py": ".../tau_session.py", "ab_official": "..."
   the benchmark's own published data (e.g. its Hugging Face page), so it is scored 0 and the reason recorded.
   tau_retail dirs: {"t<N>": "<session folder>"} or {"base": "<folder holding t0..t19>"}; n tasks = 20
   browsecomp / assistantbench / gpqa dirs: {"base": "<out_dir>"}; gpqa also needs "gpqa_csv" in config
+  swebench_verified dirs: {"base": "<out_dir>"}; config needs "swe_reports" (the harness's logs/run_evaluation,
+  with one run per setup named ps_<pattern>, and ps_gold for the benchmark's own fixes, which must all pass)
 """
 import glob
 import json
@@ -28,7 +31,7 @@ import re
 import subprocess
 import sys
 
-EXPECTED = {"tau_retail": 20, "browsecomp": 50, "assistantbench": 33, "gpqa_diamond": 40}
+EXPECTED = {"tau_retail": 20, "browsecomp": 50, "assistantbench": 33, "gpqa_diamond": 40, "swebench_verified": 20}
 LIMIT_RE = re.compile(r"hit your .{0,40}limit|^\(error:", re.IGNORECASE)
 
 
@@ -107,6 +110,44 @@ def gpqa_cell(cfg, cell, problems):
     return rows
 
 
+def swe_cell(cfg, cell, problems):
+    def report(run, iid):
+        found = glob.glob(os.path.join(cfg["swe_reports"], f"ps_{run}", "*", iid, "report.json"))
+        if len(found) != 1:
+            problems.append(f"{iid}: {len(found)} reports for {run}")
+            return None, None
+        return json.load(open(found[0], encoding="utf-8"))[iid], os.path.dirname(found[0])
+
+    def norm(text):
+        return text.replace("\r\n", "\n").strip()
+
+    base, rows = cell["dirs"]["base"], []
+    preds = {}
+    for line in open(os.path.join(base, "predictions.jsonl"), encoding="utf-8"):
+        if line.strip():
+            d = json.loads(line)
+            preds[d["instance_id"]] = d["model_patch"]
+    for iid in sorted(preds):
+        d = json.load(open(os.path.join(base, iid + ".json"), encoding="utf-8"))
+        rep, folder = report(cell["pattern"], iid)
+        gold, _ = report("gold", iid)
+        if not rep or not gold:
+            continue
+        if not gold["resolved"]:
+            problems.append(f"{iid}: the benchmark's own fix did not pass")
+        if rep.get("infra_failure"):
+            problems.append(f"{iid}: harness infrastructure failure")
+        if norm(open(os.path.join(folder, "patch.diff"), encoding="utf-8", newline="").read()) != norm(preds[iid]):
+            problems.append(f"{iid}: the scored patch is not the run's patch")
+        if d.get("failed_calls"):
+            problems.append(f"{iid}: {d['failed_calls']} failed calls")
+        if any(m != cell.get("model", "claude-haiku-4-5") for m in str(d.get("model", "")).split(",") if m):
+            problems.append(f"{iid}: served by {d.get('model')}")
+        rows.append({"instance": f"swebench_verified-{iid}", "score": float(rep["resolved"]),
+                     "cost_usd": round(d.get("cost_usd") or 0, 4), "detail": f"{d.get('llm_calls')} model calls"})
+    return rows
+
+
 def main():
     cfg = json.load(open(sys.argv[1], encoding="utf-8"))
     out, allow = sys.argv[2], "--allow-incomplete" in sys.argv
@@ -114,7 +155,7 @@ def main():
     for cell in cfg["cells"]:
         bm, problems = cell["benchmark"], []
         rows = {"tau_retail": tau_cell, "browsecomp": bc_cell, "assistantbench": ab_cell,
-                "gpqa_diamond": gpqa_cell}[bm](cfg, cell, problems)
+                "gpqa_diamond": gpqa_cell, "swebench_verified": swe_cell}[bm](cfg, cell, problems)
         for r in rows:
             for key, why in cell.get("contaminated", {}).items():
                 if key in r["instance"]:

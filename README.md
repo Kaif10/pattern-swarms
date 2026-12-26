@@ -2,11 +2,11 @@
 
 A learning guide to nine multi-agent architectures that labs and companies have built and published, each reimplemented from its primary source, plus a single-agent baseline. The repo has two parts:
 
-- **Published-benchmark results:** three of the architectures (Anthropic's research system, OpenAI's Swarm and Microsoft's Magentic-One) compared with a single agent on τ-bench retail, BrowseComp and AssistantBench. Every agent runs on Claude Haiku 4.5, and each benchmark uses its official scorer. See [the results below](#results-on-published-benchmarks-2026-12-16).
+- **Published-benchmark results:** all nine architectures compared with a single agent, each on at least one public benchmark: τ-bench retail, BrowseComp, AssistantBench, GPQA Diamond or SWE-bench Verified. Every agent runs on Claude Haiku 4.5 except in one model-mix experiment, and each benchmark uses its official scorer. See [the results below](#results-on-published-benchmarks-2026-12-16).
 - **A learning harness:** all nine architectures implemented on one offline harness, with ten generated task families and deterministic graders, for studying how each design works.
 
 > [!NOTE]
-> **Latest results (2026-12-16):** single agent vs Anthropic's research system, OpenAI's Swarm and Magentic-One on τ-bench retail, BrowseComp and AssistantBench, every agent on Claude Haiku 4.5. See [below](#results-on-published-benchmarks-2026-12-16) and [docs/RESULTS.md](docs/RESULTS.md).
+> **Latest results (2026-12-26):** a single agent vs the five coding designs on 20 SWE-bench Verified tasks, scored with the official harness. The single agent fixed 14; the teams fixed 14 to 16, with no significant difference. See [below](#the-five-coding-designs-on-swe-bench-verified-2026-12-26) and [docs/RESULTS.md](docs/RESULTS.md).
 
 Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pattern.py` (the implementation) and `SOURCE.md`, which traces every mechanism to a quote from the source and records every deviation. There is also a `README.md` (a learning guide with diagrams and an animated walkthrough) and `storyboard.py`, which produces the animation.
 
@@ -33,7 +33,7 @@ Each architecture has its own folder, `patterns/<name>/`. Inside you'll find `pa
 
 ## Results on published benchmarks (2026-12-16)
 
-A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). Google's co-scientist is benchmarked on GPQA Diamond below; the five coding designs are being run on SWE-bench Verified.
+A single agent against three of the nine architectures: Anthropic's research system (`orchestrator_workers`), OpenAI's Swarm (`swarm_handoff`) and Microsoft's Magentic-One (`dual_ledger`). Google's co-scientist (GPQA Diamond) and the five coding designs (SWE-bench Verified) are below.
 
 - **Model:** every solving agent is Claude Haiku 4.5, so the designs differ only in structure, prompts and per-agent tools. τ-bench's simulated customer (Sonnet 5.5) and BrowseComp's grader (Sonnet 4.6) are the same for every setup.
 - **Benchmarks:** τ-bench retail (20 tasks), BrowseComp (50 questions; Magentic-One ran the first 20) and AssistantBench (33 dev-set questions).
@@ -84,6 +84,25 @@ Google reported its co-scientist design on GPQA Diamond, so it was run there: th
 - **Same 20 questions:** the table compares the single agent on all 40 with the co-scientist on the first 20. On those same 20: co-scientist 18/20, single agent 14/20 (paired p = 0.22). That's directionally positive but not significant at this size.
 - **Cost:** about 60× more ($7.80 against $0.13 a question; a median of 118 model calls and 68 minutes per question).
 - **No contamination found** in any run. Details: [docs/RESULTS.md](docs/RESULTS.md#gpqa-diamond-googles-ai-co-scientist-2026-12-23).
+
+### The five coding designs on SWE-bench Verified (2026-12-26)
+
+None of these five designs' authors published a benchmark score, so SWE-bench Verified is this repo's choice: 20 real GitHub issues, each design's own `pattern.py` on the harness, every agent Haiku 4.5, scored with the official harness.
+
+<!-- publish:table grid-swebench-haiku45-2026-12-26 compact -->
+| Architecture | swebench_verified |
+|---|---|
+| [single_agent](patterns/single_agent/README.md) (baseline) | 0.70 |
+| [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 0.80 |
+| [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 0.75 |
+| [agent_teams](patterns/agent_teams/README.md) | 0.70 |
+| [recursive_planners](patterns/recursive_planners/README.md) | 0.80 |
+| [claim_board](patterns/claim_board/README.md) | 0.80 |
+<!-- /publish -->
+
+- **No significant difference.** The single agent fixed 14 of 20 and the teams 14 to 16 (every Holm p = 1.0). Eleven tasks were fixed by all six setups and three by none, so only six tasks separate them.
+- **Cost varied far more than accuracy:** from $1.90 a task (single agent, writer + reviewer) to $14.43 (claim board).
+- **The tasks are short.** Several of these designs were built for projects lasting days. This says little about how they do there. Details: [docs/RESULTS.md](docs/RESULTS.md#swe-bench-verified-the-five-coding-designs-2026-12-26).
 
 ## The architectures
 

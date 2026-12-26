@@ -12,8 +12,8 @@ The issue text is given as in SWE-bench (problem_statement; no hints).
 
 Output: <out_dir>/<instance_id>.json (cost, calls, seconds, files changed) and <out_dir>/predictions.jsonl in
 SWE-bench's format ({"instance_id", "model_name_or_path", "model_patch"}), scored afterwards with the official
-harness (sb-cli). Several runner processes can share one out_dir: a lock file per instance. A run with any failed
-model call is saved to <out_dir>_failed and the runner stops.
+harness in Docker (score_lf.py on Windows). Several runner processes can share one out_dir: a lock file per instance. A run with any failed
+model call is saved to <out_dir>_failed and the runner stops. With SWE_ONE_TASK set, a runner exits after one task.
 """
 import difflib
 import importlib.util
@@ -156,6 +156,8 @@ def main():
         lock.unlink()
         print(pattern, iid, f"{len(keep['files_changed'])} files", f"{row['llm_calls']} calls", f"${row['cost_usd']}",
               f"{row['seconds']}s", flush=True)
+        if os.environ.get("SWE_ONE_TASK"):
+            return
 
 
 if __name__ == "__main__":

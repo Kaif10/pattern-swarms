@@ -254,6 +254,7 @@ Not verified ([SOURCE.md](SOURCE.md) section 6): whether `v0.4.0.dev3` is exactl
 ## Results in this benchmark
 
 <!-- publish:pattern -->
+- **SWE-bench Verified on Haiku 4.5, 2026-12-26** (Haiku 4.5 for every agent): not run.
 - **GPQA Diamond on Haiku 4.5, 2026-12-23** (Haiku 4.5 for every agent): not run.
 - **Published benchmarks on Haiku 4.5, 2026-12-16** (Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge): assistantbench 0.38; browsecomp 0.55. BrowseComp covers the first 20 of the 50 questions; on those 20 the single agent scored 0.35. Not run on τ-bench (see RESULTS).
 

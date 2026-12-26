@@ -1,6 +1,51 @@
 # Results
 
-Does a published multi-agent architecture beat one agent with the same model and tools? This page runs three of the repo's nine architectures, the three most widely cited, against a single-agent baseline, on benchmarks their authors used, or close equivalents. Each benchmark uses its official data and scorer. The other six architectures (Cursor's planner/worker/judge, Carlini's claim board, Claude Code agent teams, Anthropic's planner/generator/evaluator, Cognition's single writer with reviewer and Google's co-scientist tournament) are implemented and documented in `patterns/` but were not run on these benchmarks. Most were built for multi-week coding or science projects that are out of reach here.
+Does a published multi-agent architecture beat one agent with the same model and tools? This page compares each of the repo's nine architectures with a single-agent baseline on at least one public benchmark, using the benchmark's official data and scorer. Magentic-One and Google's co-scientist were tested on benchmarks their own authors used; for the others the benchmark is this repo's choice. No design shows a statistically reliable gain over one agent at these sample sizes once answer formats are equalised. Several designs were built for multi-day projects that are out of reach here.
+
+## SWE-bench Verified: the five coding designs, 2026-12-26
+
+### Setup
+
+- **Why this benchmark:** the authors of these five designs published case studies or guidance, not benchmark scores. SWE-bench Verified (fix a real GitHub issue, checked by the project's own tests) is the closest standard public test of coding agents.
+- **Tasks:** 20 of the 500, sampled with `random.Random(0)`, the same for every setup. One run each.
+- **Agents:** each design's own `pattern.py`, unchanged, on the repo's harness ([`swe_run.py`](../benchmarks/swebench/swe_run.py)), every agent Haiku 4.5. Agents see the issue and the project's main package. The tests are not included, and the project's dependencies are not installed, so agents can't run the project's tests.
+- **Scoring:** the official `swebench` 5.0.2 harness in Docker. The benchmark's own fix was scored first in the same environment and passed on all 20 tasks.
+
+### Results
+
+<!-- publish:table grid-swebench-haiku45-2026-12-26 -->
+| Architecture | swebench_verified |
+|---|---|
+| [single_agent](../patterns/single_agent/README.md) (baseline) | 0.70 |
+| [single_writer_reviewer](../patterns/single_writer_reviewer/README.md) | 0.80 |
+| [planner_generator_evaluator](../patterns/planner_generator_evaluator/README.md) | 0.75 |
+| [agent_teams](../patterns/agent_teams/README.md) | 0.70 |
+| [recursive_planners](../patterns/recursive_planners/README.md) | 0.80 |
+| [claim_board](../patterns/claim_board/README.md) | 0.80 |
+<!-- /publish -->
+
+| Setup | Fixed | 95% CI | Fixed that the single agent missed / missed that it fixed | p | Holm p | Cost per task | Cost per fix |
+|---|---|---|---|---|---|---|---|
+| single_agent | 14/20 | 0.50–0.90 | — | — | — | $1.90 | $2.72 |
+| single_writer_reviewer | 16/20 | 0.60–0.95 | 2 / 0 | 0.499 | 1.000 | $1.90 | $2.38 |
+| planner_generator_evaluator | 15/20 | 0.55–0.90 | 1 / 0 | 1.000 | 1.000 | $2.53 | $3.37 |
+| agent_teams | 14/20 | 0.50–0.90 | 2 / 2 | 1.000 | 1.000 | $2.10 | $3.00 |
+| recursive_planners | 16/20 | 0.60–0.95 | 3 / 1 | 0.625 | 1.000 | $3.79 | $4.73 |
+| claim_board | 16/20 | 0.60–0.95 | 2 / 0 | 0.499 | 1.000 | $14.43 | $18.04 |
+
+### What it shows
+
+- **No design is reliably better or worse than one agent here.** Eleven tasks were fixed by all six setups and three by none.
+- **The teams did work as teams.** Agent teams created 51 teammates over the 20 tasks and used more than one agent on 19. Recursive planners delegated on all 20 (46 tasks handed out). The claim board ran 13 agent sessions on a typical task.
+- **Extra agents don't have to cost more.** Writer + reviewer cost the same as the single agent; the claim board cost about 7.6 times as much.
+
+### Limitations
+
+- **Small sample, little headroom.** With 20 tasks the smallest reliably detectable difference is about 0.41, and the single agent leaves only 0.30 above it, so even a perfect score would be hard to separate from chance.
+- **Short tasks.** A bug one agent fixes in a few minutes leaves little to share out. These results don't speak to the long projects several designs were built for.
+- **Line endings.** On Windows, some edited files changed between CRLF and LF, which turned small overlaps into whole-file merge conflicts in two `recursive_planners` runs (sympy-13372, fixed; django-13821, not fixed). In the second, a worker left part of a conflict marker in the file. The miss counts, but the setup made that merge harder than it should have been. Those runs have not been repeated.
+- **Reruns.** On matplotlib-22865, three setups (single agent, writer + reviewer, planner-generator-evaluator) first had access to a newer matplotlib installed on the machine. Those runs were discarded and repeated from scratch without it.
+- **Contamination:** every run was scanned. No agent opened the benchmark's answers or another task's files.
 
 ## BrowseComp with Anthropic's published model mix, 2026-12-23
 
@@ -217,7 +262,7 @@ The swarm's handoff framing tells the replying agent its reply "goes directly to
   | AssistantBench | 33 | 0.22 | about 0.29 |
   | GPQA Diamond, first 20 | 20 | 0.62 | about 0.43 |
 
-- **Three of nine architectures.** The other six in this repo were not run on these benchmarks.
+- **Three of nine architectures.** This section covers three designs. The other six are in the SWE-bench and GPQA sections above.
 - **Magentic-One's stall counter:** the runs use the rule in the original code, where the count never goes down until a re-plan. Microsoft's later versions lower it by one on each step that makes progress, so they re-plan less. It could only matter in runs that re-planned: 1 of 33 on AssistantBench and 5 of 20 on BrowseComp.
 - **One weak model for every role.** The original systems used stronger models, and often mixed them:
   - Anthropic reported an Opus 4 lead with Sonnet 4 subagents.
@@ -230,7 +275,7 @@ The swarm's handoff framing tells the replying agent its reply "goes directly to
   - swarm, tasks `291b53e665b4` and `b36ef2d8f264`: a web-search summary drew on the dataset page and stated the gold answer, which the agent then submitted.
 
   On BrowseComp, a dataset page holding question `bc06`'s text (not its answer) was fetched by two setups; both were graded wrong on it. A list of blocked domains would prevent this in future runs.
-- **System prompts differ by design, and the single agent's is Claude Code's default.** The single agent runs with Claude Code's own system prompt, a general-purpose agentic prompt. Each multi-agent setup runs with its authors' published prompts instead. So a difference between a design and the single agent is the design *plus* its prompts, not the structure alone. The AssistantBench swarm result shows this matters: that swarm never handed off, so its gain comes from its research-agent prompt. A single agent given the same prompt would isolate the structure; that control was not run.
+- **System prompts differ by design, and the single agent's is Claude Code's default.** The single agent runs with Claude Code's own system prompt, a general-purpose agentic prompt. Each multi-agent setup runs with its authors' published prompts instead. So a difference between a design and the single agent is the design *plus* its prompts, not the structure alone. The AssistantBench swarm result shows this matters: that swarm never handed off, so its gain comes from its research-agent prompt. A single agent given the same prompt isolates the structure. That control was run on 2026-12-23 and matched the swarm; see [the prompt control](#assistantbench-answer-format-sensitivity-check-and-prompt-control).
 - **BrowseComp grading.** simple-evals counts a judge reply with no parsable `correct: yes|no` as wrong. Here such a question is left ungraded, and `build_grid.py` refuses to publish the cell. None occurred: all 170 published answers had a parsable verdict.
 - **No real browser.** Magentic-One's WebSurfer browses with WebSearch and WebFetch, not a Chromium browser with screenshots and clicking.
 - **AssistantBench** uses the public dev set, because test-set answers are hidden.
