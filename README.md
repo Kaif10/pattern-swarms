@@ -2,7 +2,7 @@
 
 **Nine published multi-agent designs, rebuilt from their sources and tested against one agent on the same model.**
 
-The short version: one good agent is hard to beat. The teams really do work as teams, and several scored a little higher, but no gain is statistically reliable at these sample sizes, and most cost more.
+The short version: no team clearly beat one good agent. Several scored a little higher, but at 20 to 50 tasks each, only a large gap would show up as statistically reliable, and none did. Most cost more.
 
 ## Results
 

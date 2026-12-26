@@ -23,6 +23,7 @@ The published grid marks confirmed cases in its config ("contaminated") so build
 import argparse
 import glob
 import json
+import ntpath
 import os
 import re
 from collections import defaultdict
@@ -60,7 +61,7 @@ def scan_sessions(projects, cwd_sub):
         if not cwd or cwd_sub.replace("\\", "/").lower() not in cwd.replace("\\", "/").lower():
             continue
         n += 1
-        qid = os.path.basename(cwd.rstrip("/\\"))
+        qid = ntpath.basename(cwd.rstrip("/\\"))  # handles both slash styles, on any system
         own = {cwd, cwd.replace("\\", "/"), cwd.replace("\\", "\\\\"), json.dumps(cwd)[1:-1]}  # its own folder is fine
         for e in events:
             content = (e.get("message") or {}).get("content")
