@@ -10,6 +10,7 @@ Does a published multi-agent architecture beat one agent with the same model and
 - **Tasks:** 20 of the 500, sampled with `random.Random(0)`, the same for every setup. One run each.
 - **Agents:** each design's own `pattern.py`, unchanged, on the repo's harness ([`swe_run.py`](../benchmarks/swebench/swe_run.py)), every agent Haiku 4.5. Agents see the issue and the project's main package. The tests are not included, and the project's dependencies are not installed, so agents can't run the project's tests.
 - **Scoring:** the official `swebench` 5.0.2 harness in Docker. The benchmark's own fix was scored first in the same environment and passed on all 20 tasks.
+- **Evidence:** every patch and its official report is in [`evidence/swebench`](../evidence/swebench/README.md).
 
 ### Results
 

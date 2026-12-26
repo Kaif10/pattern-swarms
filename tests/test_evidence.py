@@ -1,0 +1,28 @@
+"""The published SWE-bench scores must match the patches and official reports in evidence/swebench."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE = ROOT / "evidence" / "swebench"
+
+
+def _resolved(setup, task):
+    return json.loads((EVIDENCE / setup / "reports" / f"{task}.json").read_text(encoding="utf-8"))[task]["resolved"]
+
+
+def test_published_scores_match_the_evidence():
+    grid = json.loads((ROOT / "docs/results/grid-swebench-haiku45-2026-12-26.json").read_text(encoding="utf-8"))
+    rows = grid["results"]
+    assert len(rows) == 120
+    for r in rows:
+        task = r["instance"].removeprefix("swebench_verified-")
+        assert float(_resolved(r["pattern"], task)) == r["score"], (r["pattern"], task)
+        assert _resolved("gold", task) is True
+
+
+def test_every_scored_task_has_its_patch():
+    for setup in (d for d in EVIDENCE.iterdir() if d.is_dir() and d.name != "gold"):
+        lines = (setup / "predictions.jsonl").read_text(encoding="utf-8").splitlines()
+        patches = {p["instance_id"]: p["model_patch"] for p in map(json.loads, filter(None, lines))}
+        assert set(patches) == {f.stem for f in (setup / "reports").glob("*.json")}
+        assert len(patches) == 20 and all(patches.values())

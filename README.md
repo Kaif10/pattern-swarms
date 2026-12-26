@@ -88,6 +88,7 @@ uv run swarmbench run --llm claude-code --patterns agent_teams --tasks bug_hunt
 - [Guide](docs/GUIDE.md): how the designs relate, how the harness works, all run options, adding your own
 - [Architectures](docs/ARCHITECTURES.md): how the nine were chosen, and what was left out
 - [Design rules](docs/DESIGN.md) and [threat model](docs/SECURITY.md): how the comparisons are kept fair
+- [Check the scores](evidence/swebench/README.md): every SWE-bench patch and its official test report
 - [Benchmark runners](benchmarks/README.md): how to reproduce the numbers
 
 [MIT license](LICENSE)
