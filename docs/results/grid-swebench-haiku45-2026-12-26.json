@@ -48,7 +48,7 @@
    "n": 20,
    "score_sum": 16.0,
    "mean": 0.8,
-   "solver_cost_usd": 75.75,
+   "solver_cost_usd": 69.33,
    "audit": "clean"
   },
   {
@@ -58,7 +58,7 @@
    "n": 20,
    "score_sum": 16.0,
    "mean": 0.8,
-   "solver_cost_usd": 288.68,
+   "solver_cost_usd": 286.77,
    "audit": "clean"
   }
  ],
@@ -716,8 +716,8 @@
    "family": "swebench_verified",
    "instance": "swebench_verified-django__django-13821",
    "score": 0.0,
-   "cost_usd": 5.9198,
-   "detail": "87 model calls"
+   "cost_usd": 12.7872,
+   "detail": "216 model calls"
   },
   {
    "pattern": "recursive_planners",
@@ -820,8 +820,8 @@
    "family": "swebench_verified",
    "instance": "swebench_verified-sympy__sympy-13372",
    "score": 1.0,
-   "cost_usd": 2.9947,
-   "detail": "75 model calls"
+   "cost_usd": 1.0366,
+   "detail": "28 model calls"
   },
   {
    "pattern": "recursive_planners",
@@ -844,8 +844,8 @@
    "family": "swebench_verified",
    "instance": "swebench_verified-sympy__sympy-19495",
    "score": 1.0,
-   "cost_usd": 20.9376,
-   "detail": "205 model calls"
+   "cost_usd": 9.6075,
+   "detail": "139 model calls"
   },
   {
    "pattern": "recursive_planners",
@@ -868,8 +868,8 @@
    "family": "swebench_verified",
    "instance": "swebench_verified-astropy__astropy-8707",
    "score": 1.0,
-   "cost_usd": 28.7527,
-   "detail": "354 model calls"
+   "cost_usd": 27.2369,
+   "detail": "356 model calls"
   },
   {
    "pattern": "claim_board",
@@ -972,8 +972,8 @@
    "family": "swebench_verified",
    "instance": "swebench_verified-sphinx-doc__sphinx-9711",
    "score": 1.0,
-   "cost_usd": 8.2901,
-   "detail": "157 model calls"
+   "cost_usd": 7.8915,
+   "detail": "156 model calls"
   },
   {
    "pattern": "claim_board",

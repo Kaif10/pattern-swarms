@@ -30,20 +30,20 @@ Does a published multi-agent architecture beat one agent with the same model and
 | single_writer_reviewer | 16/20 | 0.60–0.95 | 2 / 0 | 0.499 | 1.000 | $1.90 | $2.38 |
 | planner_generator_evaluator | 15/20 | 0.55–0.90 | 1 / 0 | 1.000 | 1.000 | $2.53 | $3.37 |
 | agent_teams | 14/20 | 0.50–0.90 | 2 / 2 | 1.000 | 1.000 | $2.10 | $3.00 |
-| recursive_planners | 16/20 | 0.60–0.95 | 3 / 1 | 0.625 | 1.000 | $3.79 | $4.73 |
-| claim_board | 16/20 | 0.60–0.95 | 2 / 0 | 0.499 | 1.000 | $14.43 | $18.04 |
+| recursive_planners | 16/20 | 0.60–0.95 | 3 / 1 | 0.625 | 1.000 | $3.47 | $4.33 |
+| claim_board | 16/20 | 0.60–0.95 | 2 / 0 | 0.499 | 1.000 | $14.34 | $17.92 |
 
 ### What it shows
 
 - **No design is reliably better or worse than one agent here.** Eleven tasks were fixed by all six setups and three by none.
-- **The teams did work as teams.** Agent teams created 51 teammates over the 20 tasks and used more than one agent on 19. Recursive planners delegated on all 20 (46 tasks handed out). The claim board ran 13 agent sessions on a typical task.
-- **Extra agents don't have to cost more.** Writer + reviewer cost the same as the single agent; the claim board cost about 7.6 times as much.
+- **The teams did work as teams.** Agent teams created 51 teammates over the 20 tasks and used more than one agent on 19. Recursive planners delegated on all 20 (54 tasks handed out). The claim board ran 13 agent sessions on a typical task.
+- **Extra agents don't have to cost more.** Writer + reviewer cost the same as the single agent; the claim board cost about 7.5 times as much.
 
 ### Limitations
 
 - **Small sample, little headroom.** With 20 tasks the smallest reliably detectable difference is about 0.41, and the single agent leaves only 0.30 above it, so even a perfect score would be hard to separate from chance.
 - **Short tasks.** A bug one agent fixes in a few minutes leaves little to share out. These results don't speak to the long projects several designs were built for.
-- **Line endings.** On Windows, some edited files changed between CRLF and LF, which turned small overlaps into whole-file merge conflicts in two `recursive_planners` runs (sympy-13372, fixed; django-13821, not fixed). In the second, a worker left part of a conflict marker in the file. The miss counts, but the setup made that merge harder than it should have been. Those runs have not been repeated.
+- **Line endings, fixed and rerun.** The task files were first copied with Windows (CRLF) line endings while the harness writes LF, which caused or enlarged merge conflicts in designs that merge through git. Replaying every merge in all 40 `recursive_planners` and `claim_board` runs found five affected: `recursive_planners` on django-13821, sympy-13372 and sympy-19495, and `claim_board` on astropy-8707 and sphinx-9711. The runner now gives agents LF files (tested in `tests/test_swe_run.py`), and all five were discarded, rerun from scratch and rescored. Every outcome was the same as before. On django-13821 the design failed both times; in the rerun, the team removed the SQLite version check instead of raising it.
 - **Reruns.** On matplotlib-22865, three setups (single agent, writer + reviewer, planner-generator-evaluator) first had access to a newer matplotlib installed on the machine. Those runs were discarded and repeated from scratch without it.
 - **Contamination:** every run was scanned. No agent opened the benchmark's answers or another task's files.
 

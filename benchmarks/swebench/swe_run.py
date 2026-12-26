@@ -63,7 +63,16 @@ def _files(root: Path):
 
 
 def seed_workspace(src: Path, pkg: str, ws: Path):
+    """Copy the package, with LF line endings whatever the checkout used.
+
+    The harness writes LF. If the copy has CRLF (git on Windows converts by default), the first edit to a file
+    changes every line, and designs that merge through git get whole-file conflicts instead of small ones."""
     shutil.copytree(src / pkg, ws / pkg, ignore=shutil.ignore_patterns(*SKIP))
+    for p in (ws / pkg).rglob("*"):
+        if p.is_file():
+            data = p.read_bytes()
+            if b"\r\n" in data and b"\0" not in data:
+                p.write_bytes(data.replace(b"\r\n", b"\n"))
 
 
 def make_patch(src: Path, ws: Path, pkg: str) -> tuple[str, list[str]]:

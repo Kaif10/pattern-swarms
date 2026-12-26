@@ -20,6 +20,7 @@ Tables are written between markers, so the prose around them is never touched:
     <!-- publish:table RUN_ID compact -->    short table (README.md)
     ... generated ...
     <!-- /publish -->
+    <!-- publish:summary -->                 every design against the single agent (README.md; see SUMMARY)
     <!-- publish:pattern -->                 a pattern's own scores (patterns/*/README.md)
 """
 from __future__ import annotations
@@ -32,7 +33,15 @@ from statistics import mean
 
 BASELINE = "single_agent"
 DROP_STATUS = {"session_cap_reached"}
-BLOCK = re.compile(r"(<!-- publish:(table [^ ]+(?: compact)?|pattern) -->\n)(.*?)(<!-- /publish -->)", re.S)
+# (task, benchmark, results file, family); AssistantBench uses the scores with equalised answer formats
+SUMMARY = [
+    ("Fix GitHub bugs", "SWE-bench Verified", "grid-swebench-haiku45-2026-12-26.json", "swebench_verified"),
+    ("Science questions", "GPQA Diamond", "grid-gpqa-haiku45-2026-12-23.json", "gpqa_diamond"),
+    ("Hard web search", "BrowseComp", "grid-haiku45-2026-12-16.json", "browsecomp"),
+    ("Web research", "AssistantBench", "grid-ab-extracted-haiku45-2026-12-23.json", "assistantbench"),
+    ("Customer service", "τ-bench retail", "grid-haiku45-2026-12-16.json", "tau_retail"),
+]
+BLOCK = re.compile(r"(<!-- publish:(table [^ ]+(?: compact)?|summary|pattern) -->\n)(.*?)(<!-- /publish -->)", re.S)
 
 
 def load_runs(results_dir: Path) -> list[dict]:
@@ -123,6 +132,33 @@ def pattern_block(pattern: str, runs: list[dict]) -> str:
     return "".join(out) + "\nOne run per question. Confidence intervals, paired differences and analysis: [docs/RESULTS.md](../../docs/RESULTS.md).\n"
 
 
+def summary_table(results_dir: Path, link_prefix: str) -> str:
+    """Each design next to the single agent, on the tasks both ran."""
+    out = "| Task | Design | Team | One agent | Team's cost |\n|---|---|---|---|---|\n"
+    for task, benchmark, name, family in SUMMARY:
+        cells = defaultdict(dict)
+        for r in json.loads((results_dir / name).read_text(encoding="utf-8"))["results"]:
+            if r["family"] == family:
+                cells[r["pattern"]][r["instance"]] = r
+        base = cells.pop(BASELINE)
+        rows = []
+        for pattern, mine in cells.items():
+            if pattern.startswith(BASELINE):  # prompt controls are not designs
+                continue
+            both = sorted(set(mine) & set(base))
+            team, one = [mine[i] for i in both], [base[i] for i in both]
+            binary = all(r["score"] in (0, 1) for r in team + one)
+            score = [f"{sum(r['score'] for r in x):.0f} of {len(x)}" if binary else f"{mean(r['score'] for r in x):.2f}"
+                     for x in (team, one)]
+            cost = [sum(r.get("cost_usd") or 0 for r in x) for x in (team, one)]
+            ratio = cost[0] / cost[1] if all(cost) else None
+            shown = "not recorded" if ratio is None else f"{ratio:.0f}×" if ratio >= 10 else f"{ratio:.1f}×"
+            rows.append((-mean(r["score"] for r in team), ratio or 0,
+                         f"| {task} ({benchmark}) | [{pattern}]({link_prefix}{pattern}/README.md) | {score[0]} | {score[1]} | {shown} |\n"))
+        out += "".join(line for *_, line in sorted(rows))
+    return out
+
+
 def render(path: Path, runs: list[dict], root: Path) -> str:
     text = path.read_text(encoding="utf-8")
     by_id = {r["id"]: r for r in runs}
@@ -132,6 +168,8 @@ def render(path: Path, runs: list[dict], root: Path) -> str:
         kind = m.group(2)
         if kind == "pattern":
             body = pattern_block(path.parent.name, runs)
+        elif kind == "summary":
+            body = summary_table(root / "docs" / "results", prefix)
         else:
             parts = kind.split()
             body = table(by_id[parts[1]], prefix, compact=len(parts) > 2)

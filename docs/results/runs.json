@@ -14,10 +14,7 @@
   ],
   "files": [
    "grid-swebench-haiku45-2026-12-26.json"
-  ],
-  "pattern_notes": {
-   "recursive_planners": "Mixed line endings in our Windows setup made merges harder in two of its 20 runs (see RESULTS)."
-  }
+  ]
  },
  {
   "id": "grid-gpqa-haiku45-2026-12-23",
@@ -38,7 +35,7 @@
  {
   "id": "grid-haiku45-2026-12-16",
   "title": "Published benchmarks on Haiku 4.5, 2026-12-16",
-  "models": "Haiku 4.5 for every agent; Sonnet 5.5 as the τ-bench customer; Sonnet 4.6 as the BrowseComp judge",
+  "models": "Haiku 4.5 for every agent; Sonnet 5.5 as the \u03c4-bench customer; Sonnet 4.6 as the BrowseComp judge",
   "per_benchmark": true,
   "order": [
    "single_agent",
@@ -50,7 +47,7 @@
    "grid-haiku45-2026-12-16.json"
   ],
   "pattern_notes": {
-   "dual_ledger": "BrowseComp covers the first 20 of the 50 questions; on those 20 the single agent scored 0.35. Not run on τ-bench (see RESULTS)."
+   "dual_ledger": "BrowseComp covers the first 20 of the 50 questions; on those 20 the single agent scored 0.35. Not run on \u03c4-bench (see RESULTS)."
   }
  }
 ]
