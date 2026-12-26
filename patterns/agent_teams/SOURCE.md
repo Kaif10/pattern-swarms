@@ -83,6 +83,9 @@ automatically with its final answer.
 
 - Corrected 2026-12-23, before any run was scored: messages were first delivered with the recipient's next tool
   result, following cross-session-messaging.md, which is about separate sessions.
+- The docs page changed after this was built (checked 2026-12-26). It no longer says "Task claiming uses file locking to
+  prevent race conditions" or "Teammates don't self-claim a blocked task", and now says each agent's mailbox is a JSON file
+  under `~/.claude/teams/`. The four parts, self-claiming, automatic unblocking, messages and idle notices are unchanged.
 - The Task tools depend on the model: the docs give them by default to Haiku 4.5, Sonnet 4.6, Opus 4.7 and earlier.
   Newer models coordinate by messages alone, so this pattern matches the default only for those models.
 

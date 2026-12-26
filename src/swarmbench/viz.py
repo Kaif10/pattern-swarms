@@ -2,8 +2,10 @@
 
 A storyboard (patterns/<name>/storyboard.py, a module-level STORYBOARD dict) is a list of frames over a
 fixed set of boxes. Each frame highlights the agents that act in that step, draws the messages they send,
-and carries a one-line caption. Storyboards describe the control flow of pattern.py, so they are reviewed
-against the code like any other documentation.
+and carries a one-line caption. Storyboards are reviewed against SOURCE.md and
+against the code like any other documentation. Captions show the design as published. An optional "note" says
+where our build differs, and a node "tag" marks a box that exists only in the original or only in our benchmark.
+Rendering also rewrites the "same steps as text" list in the pattern's README, so the two cannot drift apart.
 
     uv run python -m swarmbench.viz            # render every pattern that has a storyboard
     uv run python -m swarmbench.viz claim_board
@@ -20,7 +22,9 @@ from __future__ import annotations
 
 import importlib.util
 import io
+import re
 import sys
+import textwrap
 from pathlib import Path
 
 W, H = 100, 60  # storyboard grid
@@ -95,7 +99,7 @@ def render_frame(sb: dict, frame: dict, index: int, total: int, theme: str):
     t = THEMES[theme]
     fig = plt.figure(figsize=(11, 6.6), dpi=100)
     fig.patch.set_facecolor(t["bg"])
-    ax = fig.add_axes([0, 0.13, 1, 0.80])
+    ax = fig.add_axes([0, 0.17, 1, 0.76])
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.axis("off")
@@ -137,15 +141,23 @@ def render_frame(sb: dict, frame: dict, index: int, total: int, theme: str):
         edge = t[kind] if on else t["edge_idle"]
         style = "round,pad=0.4,rounding_size=1.6" if kind != "store" else "square,pad=0.4"
         ax.add_patch(FancyBboxPatch((x - w / 2, y - BOX_H / 2), w, BOX_H, boxstyle=style, fc=fill, ec=edge,
-                                    lw=2.0 if on else 1.2, zorder=4))
+                                    lw=2.0 if on else 1.2, ls=(0, (4, 3)) if n.get("tag") else "-", zorder=4))
+        if n.get("tag"):
+            ax.text(x, y - BOX_H / 2 - 1.9, n["tag"], fontsize=8.5, style="italic", color=t["muted"], ha="center",
+                    va="center", zorder=6)
         ax.text(x, y, n["label"], fontsize=10, ha="center", va="center", zorder=6, wrap=True,
                 color=t["active_fg"] if on else (t["fg"] if kind != "store" else t["muted"]),
                 fontweight="bold" if on else "normal")
 
     fig.text(0.02, 0.955, sb["title"], fontsize=15, fontweight="bold", color=t["fg"], va="center")
     fig.text(0.98, 0.955, f"step {index} of {total}", fontsize=10, color=t["muted"], va="center", ha="right")
-    fig.patches.append(Rectangle((0, 0), 1, 0.12, transform=fig.transFigure, fc=t["caption_bg"], ec="none"))
-    fig.text(0.5, 0.06, frame["caption"], fontsize=12, color=t["fg"], ha="center", va="center", wrap=True)
+    fig.patches.append(Rectangle((0, 0), 1, 0.16, transform=fig.transFigure, fc=t["caption_bg"], ec="none"))
+    note = frame.get("note")
+    fig.text(0.5, 0.105 if note else 0.08, textwrap.fill(frame["caption"], 112), fontsize=12, color=t["fg"], ha="center",
+             va="center")
+    if note:
+        fig.text(0.5, 0.034, textwrap.fill(note, 135), fontsize=10, style="italic", color=t["muted"], ha="center",
+                 va="center")
 
     buf = io.BytesIO()
     fig.savefig(buf, format="png", facecolor=t["bg"])
@@ -154,6 +166,22 @@ def render_frame(sb: dict, frame: dict, index: int, total: int, theme: str):
     from PIL import Image
 
     return Image.open(buf).convert("RGB")
+
+
+def steps_text(sb: dict) -> str:
+    """The storyboard as a numbered list, for the README."""
+    return "\n".join(f"{i}. {f['caption']}" + (f" *({f['note']})*" if f.get("note") else "")
+                     for i, f in enumerate(sb["frames"], 1))
+
+
+def sync_readme(pattern_dir: Path) -> None:
+    path = pattern_dir / "README.md"
+    text = path.read_text(encoding="utf-8")
+    block = re.compile(r"(<summary>The same steps as text</summary>\n\n).*?(\n\n</details>)", re.DOTALL)
+    new, n = block.subn(lambda m: m[1] + steps_text(load_storyboard(pattern_dir)) + m[2], text)
+    if n != 1:
+        raise ValueError(f"{pattern_dir.name}: README needs exactly one 'same steps as text' block, found {n}")
+    path.write_text(new, encoding="utf-8")
 
 
 def render(pattern_dir: Path, out_dir: Path | None = None) -> list[Path]:
@@ -169,7 +197,8 @@ def render(pattern_dir: Path, out_dir: Path | None = None) -> list[Path]:
     frames = sb["frames"]
     for theme in THEMES:
         images = [render_frame(sb, f, i, len(frames), theme) for i, f in enumerate(frames, 1)]
-        durations = [int(1000 * f.get("hold", 3.2)) for f in frames]
+        # long enough to read: about 28 characters a second
+        durations = [int(1000 * max(f.get("hold", 3.2), len(f["caption"] + f.get("note", "")) / 28)) for f in frames]
         durations[-1] = max(durations[-1], 5000)
         path = out_dir / f"run-{theme}.gif"
         paletted = [im.quantize(colors=64, method=2) for im in images]
@@ -184,6 +213,7 @@ def main(argv=None) -> None:
 
     names = (argv if argv is not None else sys.argv[1:]) or [p.name for p in sorted((root() / "patterns").iterdir())]
     for name in names:
+        sync_readme(root() / "patterns" / name)
         for path in render(root() / "patterns" / name):
             print(f"{path}  {path.stat().st_size / 1024:.0f} KB")
 

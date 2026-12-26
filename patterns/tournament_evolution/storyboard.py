@@ -1,36 +1,56 @@
 """Storyboard for the animated walkthrough in README.md. Rendered by `uv run python -m swarmbench.viz tournament_evolution`.
-Each frame follows pattern.py's control flow; see the README's sequence diagram for the same run in text."""
+Captions show the published design (evidence in SOURCE.md). A "note" says where pattern.py or our benchmark runs differ."""
 
-STORYBOARD = {
-    "title": "AI co-scientist: tournament and evolution (Google)",
-    "nodes": {
-        "sup": {"label": "Supervisor", "pos": (50, 53), "w": 18},
-        "gen": {"label": "Generation", "pos": (12, 38), "w": 16},
-        "refl": {"label": "Reflection\nreviews", "pos": (12, 20), "w": 16},
-        "pop": {"label": "Population\nsolutions + Elo", "pos": (50, 30), "kind": "store", "w": 22},
-        "prox": {"label": "Proximity\nsimilarity", "pos": (88, 38), "w": 16},
-        "rank": {"label": "Ranking\nmatches", "pos": (88, 20), "w": 16},
-        "meta": {"label": "Meta-review", "pos": (30, 6), "w": 16},
-        "evo": {"label": "Evolution", "pos": (70, 6), "w": 16},
-    },
-    "frames": [
-        {"caption": "The supervisor turns the task into criteria, preferences and constraints that shape every later prompt.",
-         "active": ["sup"]},
-        {"caption": "Generation creates candidates in parallel, each in its own workspace: by exploring files, by a simulated debate, by assumption hops.",
-         "active": ["sup", "gen", "pop"], "edges": [("sup", "gen", "generate"), ("gen", "pop", "3 candidates")]},
-        {"caption": "Reflection reviews each new candidate. Those that pass the initial review enter the tournament at Elo 1200.",
-         "active": ["refl", "pop"], "edges": [("pop", "refl", "review"), ("refl", "pop", "pass / fail")]},
-        {"caption": "Proximity scores how similar pairs of candidates are, so similar ones can be matched against each other.",
-         "active": ["prox", "pop"], "edges": [("pop", "prox", "pairs"), ("prox", "pop", "similarity")]},
-        {"caption": "Ranking runs matches: a debate if both candidates are in the top half, otherwise a single-turn comparison. Elo updates.",
-         "active": ["rank", "pop"], "edges": [("pop", "rank", "pairs"), ("rank", "pop", "winners")]},
-        {"caption": "Meta-review reads all reviews and match transcripts and writes a critique that is fed into every agent's next prompts.",
-         "active": ["meta", "pop", "sup"], "edges": [("pop", "meta", "reviews"), ("meta", "sup", "feedback")]},
-        {"caption": "If the top candidate did not change, Evolution makes new candidates from the top 5. They join the population; parents stay.",
-         "active": ["evo", "pop"], "edges": [("pop", "evo", "top 5"), ("evo", "pop", "new candidates")]},
-        {"caption": "If it did change, Generation explores a new direction instead. New candidates are reviewed and join the next tournament.",
-         "active": ["gen", "pop", "refl"], "edges": [("gen", "pop", "1 candidate")]},
-        {"caption": "After the last iteration, the highest-Elo candidate wins: its workspace is graded and its answer returned.",
-         "active": ["pop", "sup"], "edges": [("pop", "sup", "top Elo")], "hold": 4.5},
-    ],
-}
+STORYBOARD = {'title': 'AI co-scientist: tournament and evolution (Google)',
+ 'nodes': {'sup': {'label': 'Supervisor', 'pos': (50, 53), 'kind': 'agent', 'w': 18},
+           'gen': {'label': 'Generation', 'pos': (12, 40), 'kind': 'agent', 'w': 16},
+           'refl': {'label': 'Reflection\nreviews', 'pos': (12, 21), 'kind': 'agent', 'w': 16},
+           'pop': {'label': 'Hypotheses\nwith Elo ratings', 'pos': (50, 30), 'kind': 'store', 'w': 22},
+           'prox': {'label': 'Proximity\nsimilarity', 'pos': (88, 40), 'kind': 'agent', 'w': 16},
+           'rank': {'label': 'Ranking\ntournament', 'pos': (88, 21), 'kind': 'agent', 'w': 16},
+           'meta': {'label': 'Meta-review', 'pos': (30, 6), 'kind': 'agent', 'w': 16},
+           'evo': {'label': 'Evolution', 'pos': (70, 6), 'kind': 'agent', 'w': 16}},
+ 'frames': [{'caption': "The Supervisor turns the scientist's goal into a research plan, then assigns work to six "
+                        'specialised agents.',
+             'active': ['sup', 'gen', 'refl', 'prox', 'rank', 'meta', 'evo'],
+             'edges': [],
+             'note': 'Original: agents run continuously from a task queue. Ours: fixed rounds, up to 3, with '
+                     'parallel work inside each.'},
+            {'caption': 'Generation proposes hypotheses: from the literature, from simulated debates between '
+                        'experts, and by chaining assumptions.',
+             'active': ['gen', 'pop'],
+             'edges': [('gen', 'pop', 'new hypotheses')],
+             'note': 'Original: searches the web. Our GPQA runs: no web access. A hypothesis is a candidate answer.'},
+            {'caption': 'Reflection reviews each one. Flawed ones are discarded early; the rest get deeper reviews '
+                        'and join the tournament at Elo 1200.',
+             'active': ['refl', 'pop'],
+             'edges': [('pop', 'refl', 'review'), ('refl', 'pop', 'pass or discard')]},
+            {'caption': 'Proximity measures how similar hypotheses are, so that similar ones are more likely to face '
+                        'each other.',
+             'active': ['prox', 'pop'],
+             'edges': [('pop', 'prox', 'compare'), ('prox', 'pop', 'similarity')]},
+            {'caption': 'Ranking runs the matches: multi-turn debates for the top-ranked, single-turn comparisons '
+                        'for the rest. Elo ratings update.',
+             'active': ['rank', 'pop'],
+             'edges': [('pop', 'rank', 'pairs'), ('rank', 'pop', 'winners')]},
+            {'caption': 'Evolution creates new hypotheses from the top-ranked ones: combining, simplifying, thinking '
+                        'differently. It never replaces the originals.',
+             'active': ['evo', 'pop'],
+             'edges': [('pop', 'evo', 'top ranked'), ('evo', 'pop', 'new hypotheses')]},
+            {'caption': 'Meta-review finds recurring problems across reviews and debates. Its feedback is added to '
+                        "every agent's prompt.",
+             'active': ['meta', 'gen', 'refl', 'prox', 'rank', 'evo'],
+             'edges': [('meta', 'gen', ''),
+                       ('meta', 'refl', ''),
+                       ('meta', 'prox', ''),
+                       ('meta', 'rank', ''),
+                       ('meta', 'evo', 'feedback')]},
+            {'caption': 'Every new hypothesis is reviewed and must compete too. The cycle repeats, and the ideas '
+                        'improve.',
+             'active': ['gen', 'evo', 'refl', 'rank', 'pop'],
+             'edges': [('gen', 'pop', ''), ('evo', 'pop', ''), ('pop', 'refl', ''), ('pop', 'rank', '')]},
+            {'caption': 'The scientist gets ranked hypotheses and a research overview. For GPQA, the highest-rated '
+                        'answer is used.',
+             'active': ['pop', 'sup'],
+             'edges': [('pop', 'sup', 'top rated')],
+             'note': 'Our build returns only the highest-rated answer. Google scored GPQA the same way.'}]}

@@ -20,7 +20,7 @@ How architectures were chosen: a lab, company or engineer built it, used it on r
 
 ## How they relate
 
-Each architecture appears once below, grouped by its main trait. The groups come from the comparisons each README draws in its "What makes it different" section. For example, `single_writer_reviewer` says it and `planner_generator_evaluator` "both pair one builder with a separate checker in a loop". `claim_board` and `swarm_handoff` both describe themselves as having no leader. `planner_generator_evaluator` also has a planner, but it sits under its checking loop because that loop decides whether another build happens. Dashed lines mark contrasts the READMEs draw directly.
+Each architecture appears once below, grouped by its main trait. The groups follow the comparisons in [ARCHITECTURES.md](ARCHITECTURES.md) and each `SOURCE.md`. For example, `single_writer_reviewer` says it and `planner_generator_evaluator` "both pair one builder with a separate checker in a loop". `claim_board` and `swarm_handoff` both describe themselves as having no leader. `planner_generator_evaluator` also has a planner, but it sits under its checking loop because that loop decides whether another build happens. Dashed lines mark contrasts the READMEs draw directly.
 
 ```mermaid
 flowchart TD
@@ -50,7 +50,7 @@ flowchart TD
     PGE -.-|"absolute threshold versus pairwise ranking"| TE
 ```
 
-Main contrasts the READMEs draw:
+Main contrasts:
 
 - **Leaderless success versus leaderless failure.** Carlini reports a leaderless swarm of 16 agents building a C compiler. Cursor reports that its own first attempt, equal-status agents claiming tasks through a shared file with locks, did not scale: "Twenty agents would slow down to the effective throughput of two or three". Cursor replaced it with planners and workers. `claim_board` and `recursive_planners` implement both shapes.
 - **Parallel writers or one writer.** `orchestrator_workers`, `agent_teams`, `recursive_planners` and `claim_board` let several agents change files at once. Cognition argues "Actions carry implicit decisions, and conflicting decisions carry bad results" and keeps writes single-threaded. Anthropic's research-system post also says "most coding tasks involve fewer truly parallelizable tasks than research".
@@ -219,7 +219,7 @@ CLAUDE.md, .claude/skills/verify   guidance and the pre-publish check for Claude
 
 - `pattern.py`: a module docstring (shown by `swarmbench list`), `CATEGORY = "swarm"`, and `run(task, ctx)`, which returns the final answer text. Build agents with `ctx.agent(name, system, tools=None)` and run them concurrently with `ctx.parallel([...])`. `ctx.workspace.fork(label)` gives an isolated copy and `ctx.workspace.adopt(fork)` makes it the graded workspace. The tests pick up new patterns automatically.
 - `SOURCE.md`: every mechanism matched to a source quote, every parameter marked as from the source or our choice, every deviation.
-- `README.md`: the learning guide, following the structure of the existing ones.
+- `README.md`: a one-page introduction, following the structure of the existing ones.
 - `storyboard.py`: a `STORYBOARD` dict of frames. Render the GIFs with `uv run python -m swarmbench.viz <name>`.
 
 **Task family.** Create `tasks/<name>/task.py` with `generate(seed, difficulty) -> TaskInstance`: a prompt, initial files, a deterministic `grade` and a `reference` solution that scores 1.0. The tests check the grader against the reference for every seed and difficulty.

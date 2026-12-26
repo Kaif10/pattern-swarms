@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 from swarmbench import registry
-from swarmbench.viz import load_storyboard, validate
+from swarmbench.viz import load_storyboard, steps_text, validate
 
 ROOT = registry.root()
 PATTERNS = sorted(registry.patterns())
@@ -24,6 +24,12 @@ def test_readme_embeds_both_gifs(name):
     for theme in ("light", "dark"):
         assert (d / "assets" / f"run-{theme}.gif").exists(), f"render it: uv run python -m swarmbench.viz {name}"
         assert f"assets/run-{theme}.gif" in readme
+
+
+@pytest.mark.parametrize("name", PATTERNS)
+def test_readme_steps_match_the_animation(name):
+    d = ROOT / "patterns" / name
+    assert steps_text(load_storyboard(d)) in (d / "README.md").read_text(encoding="utf-8")
 
 
 def test_validate_catches_mistakes():

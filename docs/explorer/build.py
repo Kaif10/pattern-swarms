@@ -261,7 +261,7 @@ def load_storyboard(d: Path, viz: dict) -> dict | None:
             if bad or not f.get("caption"):
                 raise ValueError(f"frame {k}: unknown nodes {bad}" if bad else f"frame {k}: no caption")
             out["frames"].append({
-                "caption": f["caption"],
+                "caption": f["caption"] + (f" ({f['note']})" if f.get("note") else ""),
                 "active": list(f.get("active", [])),
                 "edges": [[e[0], e[1], e[2] if len(e) > 2 and e[2] else ""] for e in f.get("edges", [])],
                 "hold": float(f.get("hold", 3.2)),
@@ -325,7 +325,7 @@ def build_pattern(d: Path, arch: dict, viz: dict) -> dict:
 
     summary_md = rd.get("summary_md") or (arch["baseline_line"] if name == BASELINE else "")
     builder_md = fact(facts, "built by") or row.get("builder", "") or fact(facts, "role")
-    source_md = fact(facts, "primary source", "primary sources") or row.get("source", "")
+    source_md = fact(facts, "source") or row.get("source", "")
     evidence_md = fact(facts, "published evidence") or row.get("evidence", "")
     src_link = re.search(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", source_md)
 

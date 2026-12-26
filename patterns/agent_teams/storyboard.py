@@ -1,35 +1,43 @@
 """Storyboard for the animated walkthrough in README.md. Rendered by `uv run python -m swarmbench.viz agent_teams`.
-Each frame follows pattern.py's control flow; see the README's sequence diagram for the same run in text.
-Teammates run on separate threads, so this is one possible order of events."""
+Captions show the published design (evidence in SOURCE.md). A "note" says where pattern.py or our benchmark runs differ."""
 
-STORYBOARD = {
-    "title": "Agent teams (Claude Code)",
-    "nodes": {
-        "lead": {"label": "Lead", "pos": (50, 52), "w": 16},
-        "tl": {"label": "Task list\n1  2  3 (blocked by 1)", "pos": (50, 30), "kind": "store", "w": 26},
-        "a": {"label": "Teammate A", "pos": (14, 30), "w": 16},
-        "b": {"label": "Teammate B", "pos": (86, 30), "w": 16},
-        "ws": {"label": "Shared working directory", "pos": (50, 7), "kind": "store", "w": 34},
-        "answer": {"label": "Final answer", "pos": (88, 52), "kind": "output", "w": 14},
-    },
-    "frames": [
-        {"caption": "The lead creates tasks. Task 3 depends on task 1, so it stays blocked until task 1 is completed.",
-         "active": ["lead", "tl"], "edges": [("lead", "tl", "create tasks")]},
-        {"caption": "The lead spawns teammates. Each starts with only the lead's spawn prompt, not the lead's conversation.",
-         "active": ["lead", "a", "b"], "edges": [("lead", "a", "spawn"), ("lead", "b", "spawn")]},
-        {"caption": "Teammates claim tasks themselves, under a lock. A claims task 1.",
-         "active": ["a", "tl"], "edges": [("a", "tl", "claim 1: ok")]},
-        {"caption": "B tries task 3 and is refused because it is blocked, so B claims task 2 instead.",
-         "active": ["b", "tl"], "edges": [("b", "tl", "claim 3: blocked")]},
-        {"caption": "Both work in the shared directory at the same time, on their own threads.",
-         "active": ["a", "b", "ws"], "edges": [("a", "ws", ""), ("b", "ws", "")]},
-        {"caption": "B completes task 2 and goes idle. The lead is notified with B's final message.",
-         "active": ["b", "lead"], "edges": [("b", "lead", "idle notice")]},
-        {"caption": "A completes task 1, which unblocks task 3, and messages B directly.",
-         "active": ["a", "tl", "b"], "edges": [("a", "tl", "complete 1"), ("a", "b", "task 3 is free")]},
-        {"caption": "The message wakes the idle B in the same conversation. B claims and finishes task 3.",
-         "active": ["b", "tl"], "edges": [("b", "tl", "claim 3: ok")]},
-        {"caption": "When everyone is idle and no mail is waiting, the lead gets one last turn to give the final answer.",
-         "active": ["lead", "answer"], "edges": [("lead", "answer", "answer")], "hold": 4.5},
-    ],
-}
+STORYBOARD = {'title': 'Agent teams (Claude Code)',
+ 'nodes': {'lead': {'label': 'Team lead', 'pos': (50, 52), 'kind': 'agent', 'w': 16},
+           'tl': {'label': 'Shared task list\n1   2   3 (blocked by 1)', 'pos': (50, 34), 'kind': 'store', 'w': 28},
+           'a': {'label': 'Teammate A', 'pos': (13, 28), 'kind': 'agent', 'w': 16},
+           'b': {'label': 'Teammate B', 'pos': (87, 28), 'kind': 'agent', 'w': 16},
+           'mail': {'label': 'Mailbox\none inbox per agent', 'pos': (50, 20), 'kind': 'store', 'w': 24},
+           'ws': {'label': 'Shared working directory', 'pos': (50, 6), 'kind': 'store', 'w': 34},
+           'answer': {'label': 'Synthesis', 'pos': (87, 52), 'kind': 'output', 'w': 14}},
+ 'frames': [{'caption': 'The lead creates tasks in a shared list. Task 3 depends on task 1, so it shows as blocked.',
+             'active': ['lead', 'tl'],
+             'edges': [('lead', 'tl', 'create tasks')]},
+            {'caption': "The lead spawns teammates. Each gets its own context window and the lead's spawn prompt, "
+                        "not the lead's conversation.",
+             'active': ['lead', 'a', 'b'],
+             'edges': [('lead', 'a', 'spawn'), ('lead', 'b', 'spawn')]},
+            {'caption': 'Teammates pick up unassigned, unblocked tasks themselves: A takes task 1 and B takes task '
+                        '2. The lead can also assign tasks.',
+             'active': ['a', 'b', 'tl'],
+             'edges': [('a', 'tl', 'claim 1'), ('b', 'tl', 'claim 2')]},
+            {'caption': 'They work at the same time, each in its own session, in the same project.',
+             'active': ['a', 'b', 'ws'],
+             'edges': [('a', 'ws', ''), ('b', 'ws', '')]},
+            {'caption': "B finishes and goes idle. The lead is notified automatically, with B's final answer.",
+             'active': ['b', 'lead'],
+             'edges': [('b', 'lead', 'idle notice + answer')]},
+            {'caption': 'A completes task 1, which unblocks task 3 automatically.',
+             'active': ['a', 'tl'],
+             'edges': [('a', 'tl', 'complete 1')]},
+            {'caption': 'A messages B directly, without going through the lead. The message wakes B in the same '
+                        'conversation.',
+             'active': ['a', 'mail', 'b'],
+             'edges': [('a', 'mail', 'message'), ('mail', 'b', 'wakes B')]},
+            {'caption': 'B claims task 3, now unblocked, and finishes it.',
+             'active': ['b', 'tl'],
+             'edges': [('b', 'tl', 'claim 3')]},
+            {'caption': "The lead synthesises the team's findings.",
+             'active': ['lead', 'answer'],
+             'edges': [('lead', 'answer', '')],
+             'note': 'Our build ends the run once everyone is idle, with one last lead turn for the answer. In '
+                     'Claude Code, the user ends the session.'}]}
