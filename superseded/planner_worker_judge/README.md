@@ -216,12 +216,6 @@ Offline plumbing check, free:
 uv run swarmbench run --llm fake --patterns planner_worker_judge --tasks logic_grid
 ```
 
-Real model:
-
-```bash
-uv run swarmbench run --llm openai --patterns planner_worker_judge --tasks logic_grid --max-cost 0.02
-```
-
 ## Further reading
 
 - [Wilson Lin, "Scaling long-running autonomous coding"](https://cursor.com/blog/scaling-agents) (Cursor, Jan 2026): the design implemented here, the abandoned flat designs and the integrator, the reported runs and the open problems.

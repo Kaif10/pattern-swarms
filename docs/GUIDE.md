@@ -153,17 +153,11 @@ uv run swarmbench list     # patterns and task families
 uv run swarmbench run --llm fake --patterns all --tasks all
 ```
 
-**Real run with OpenAI.** The key is read from `OPENAI_API_KEY` or from a git-ignored `.env` file in the repo root (`OPENAI_API_KEY=...`). `--llm openai` must be passed explicitly, because the default backend is `anthropic`. The default OpenAI model is `gpt-5-nano`. `--service-tier flex` is half price but slower and may be briefly unavailable. `--max-cost` is a hard USD cap for the whole session: no call is made that could exceed it. The command asks for confirmation before spending; pass `--yes` to skip the prompt.
+**Anthropic API.** Use `--llm anthropic` (the default). Credentials come from `ANTHROPIC_API_KEY` (also read from a git-ignored `.env` file in the repo root) or an `ant auth login` profile. The default model is `claude-opus-5-5` at `medium` effort. The command asks for confirmation before spending; pass `--yes` to skip the prompt. There is no spending cap, so start small.
 
 ```bash
-# one pattern on one task family, as in each pattern's README
-uv run swarmbench run --llm openai --patterns orchestrator_workers --tasks logic_grid --max-cost 0.02
-
-# every pattern once on one task, under a 12-cent hard cap
-uv run swarmbench run --llm openai --service-tier flex --effort low --max-cost 0.12 --budget 300000 --patterns all --tasks logic_grid --seeds 0 --difficulty 1
+uv run swarmbench run --patterns orchestrator_workers --tasks logic_grid
 ```
-
-**Anthropic.** Use `--llm anthropic` (the default). Credentials come from `ANTHROPIC_API_KEY` or an `ant auth login` profile. The default model is `claude-opus-5-5` at `medium` effort. `--max-cost` is not supported with this backend.
 
 **Claude Code.** Use `--llm claude-code` to run on a Claude Code login instead of an API key. Each model call becomes one headless `claude -p` session with no built-in tools; the harness's own tools are offered through structured output, so every pattern runs unchanged ([`claude_code_llm.py`](../src/swarmbench/claude_code_llm.py)). The default model is `claude-haiku-4-5`. Hung calls are killed after 15 minutes and retried, as are dropped connections; a usage-limit error stops the run. This backend runs the GPQA comparison ([`benchmarks/gpqa/gpqa_run.py`](../benchmarks/gpqa/gpqa_run.py)).
 
@@ -200,7 +194,7 @@ patterns/
     assets/               run-light.gif, run-dark.gif
 tasks/<family>/task.py    generators and deterministic graders
 src/swarmbench/           harness: core.py, cli.py, runner.py, report.py, viz.py, ...
-tests/                    offline tests for patterns, tasks and the OpenAI and Claude Code backends
+tests/                    offline tests for patterns, tasks and the Claude Code backend
 benchmarks/               published-benchmark runners (tau-bench, BrowseComp, AssistantBench, GPQA, SWE-bench),
                           build_grid.py (recomputes and audits every published score), grid_stats.py
 workflows/                Claude Code workflow scripts that drove the tau-bench runs (see workflows/README.md)

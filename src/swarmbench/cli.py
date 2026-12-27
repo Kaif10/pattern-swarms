@@ -34,7 +34,7 @@ def _load_dotenv(path: Path = Path(".env")) -> None:
             os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-DEFAULT_MODEL = {"anthropic": Config.model, "openai": "gpt-5-nano", "claude-code": "claude-haiku-4-5", "fake": Config.model}
+DEFAULT_MODEL = {"anthropic": Config.model, "claude-code": "claude-haiku-4-5", "fake": Config.model}
 
 
 def main(argv=None) -> None:
@@ -48,15 +48,13 @@ def main(argv=None) -> None:
     r.add_argument("--seeds", default="0", help="comma-separated seeds; each seed is a different instance")
     r.add_argument("--difficulty", default="1", help="comma-separated difficulty levels (1-3)")
     r.add_argument("--repeats", type=int, default=1, help="repeat each run to measure variance")
-    r.add_argument("--llm", choices=["anthropic", "openai", "claude-code", "fake"], default="anthropic",
+    r.add_argument("--llm", choices=["anthropic", "claude-code", "fake"], default="anthropic",
                    help="claude-code: each model call is one headless `claude -p` session on your Claude Code login")
-    r.add_argument("--model", default=None, help="default: claude-opus-5-5 for anthropic, gpt-5-nano for openai")
+    r.add_argument("--model", default=None, help="default: claude-opus-5-5 for anthropic, claude-haiku-4-5 for claude-code")
     r.add_argument("--effort", default=Config.effort, choices=["low", "medium", "high", "xhigh", "max"])
     r.add_argument("--budget", type=int, default=Config.budget_tokens, help="token cap per run")
     r.add_argument("--jobs", type=int, default=4, help="runs executed concurrently")
     r.add_argument("--fallbacks", action="store_true", help="let the API reroute refused requests to a fallback model (off by default: it would mix models within a comparison)")
-    r.add_argument("--max-cost", type=float, default=None, help="hard USD cap for the whole session, across all runs; no call is made that could exceed it")
-    r.add_argument("--service-tier", default="default", choices=["default", "flex"], help="openai only: flex is half price but slower and may be briefly unavailable")
     r.add_argument("--out", default="runs")
     r.add_argument("--yes", action="store_true", help="skip the confirmation prompt")
 
@@ -109,25 +107,15 @@ def main(argv=None) -> None:
         from .llm import FakeLLM
         llm = FakeLLM()
     else:
-        cap = f", session hard cap ${args.max_cost:.4f}" if args.max_cost is not None else ", NO session spending cap"
-        print(f"About to start {total} runs on {args.model} (effort {args.effort}), each capped at {args.budget:,} tokens{cap}.")
+        print(f"About to start {total} runs on {args.model} (effort {args.effort}), each capped at {args.budget:,} tokens. There is no spending cap.")
         if not args.yes and input("This spends API credits (or Claude Code usage). Proceed? [y/N] ").strip().lower() != "y":
             return
         if args.llm == "claude-code":
             from .claude_code_llm import ClaudeCodeLLM
             llm = ClaudeCodeLLM()
-        elif args.llm == "openai":
-            from .openai_llm import OpenAILLM
-            llm = OpenAILLM(service_tier=args.service_tier)
         else:
             from .llm import AnthropicLLM
             llm = AnthropicLLM(fallbacks=args.fallbacks)
-    spend = None
-    if args.max_cost is not None:
-        from .openai_llm import SpendCap
-        if not hasattr(llm, "worst_case_cost"):
-            sys.exit("--max-cost is only supported with --llm openai")
-        llm = spend = SpendCap(llm, args.max_cost)
 
     config = Config(model=args.model, effort=args.effort, budget_tokens=args.budget)
     run_dir = Path(args.out) / time.strftime("%Y%m%d-%H%M%S")
@@ -136,20 +124,16 @@ def main(argv=None) -> None:
     def on_result(row: dict) -> None:
         nonlocal done
         done += 1
-        spent = f" session ${spend.spent:.4f}" if spend else ""
         print(f"[{done}/{total}] {row['pattern']:22} {row['instance']:28} score={row['score']:.2f} "
-              f"tokens={row['tokens']:>9,} ${row['cost_usd']:.4f} {row['seconds']:>6.0f}s {row['status']}{spent}", flush=True)
+              f"tokens={row['tokens']:>9,} ${row['cost_usd']:.4f} {row['seconds']:>6.0f}s {row['status']}", flush=True)
 
-    stop = (lambda: spend.exhausted) if spend else None
-    rows = run_matrix(patterns, instances, llm, config, run_dir, args.repeats, args.jobs, on_result, categories, stop)
+    rows = run_matrix(patterns, instances, llm, config, run_dir, args.repeats, args.jobs, on_result, categories)
     if not rows:
         print("No runs completed.")
         return
     board = leaderboard(rows)
     (run_dir / "leaderboard.md").write_text(board, encoding="utf-8")
     print("\n" + board + f"\n\nResults, traces and workspaces: {run_dir}")
-    if spend:
-        print(f"Session spend: ${spend.spent:.4f} of ${spend.max_cost:.4f} cap, {spend.calls} model calls.")
 
 
 if __name__ == "__main__":
