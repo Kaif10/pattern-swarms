@@ -2,12 +2,14 @@
 
 Adapters for running the architectures on benchmarks the labs themselves used, with each benchmark's official data, prompt format and scoring. Results are in [docs/RESULTS.md](../docs/RESULTS.md). `build_grid.py` recomputes and audits every published score from the raw outputs; `grid_stats.py` adds confidence intervals and paired differences.
 
-Every agent step runs on Claude Code. τ-bench conversations for the single agent and Anthropic's design ran as Claude Code workflows ([`workflows/`](../workflows)). So did the τ-bench customer-service swarm, with per-role tool access enforced by `tau_bench/tau_role.py`. BrowseComp and AssistantBench use headless `claude -p` sessions driven by the Python runners here. The Magentic-One τ-bench attempt (`tau_bench/tau_m1.py`) also used headless sessions; it was dropped. Control flow and prompts come from each architecture's `pattern.py` or its published prompts.
+Every agent step runs on Claude Code, in headless `claude -p` sessions driven by the Python runners here. On τ-bench, `tau_bench/tau_role.py` gives each agent of the customer-service swarm only its own tools. The Magentic-One τ-bench attempt (`tau_bench/tau_m1.py`) was dropped. Control flow and prompts come from each architecture's `pattern.py` or its published prompts.
 
 ## τ-bench (retail)
 
 - **Source:** [sierra-research/tau-bench](https://github.com/sierra-research/tau-bench). Download it and extract it so that `tau-bench-main/` sits next to these files.
 - **`tau_session.py`:** a command-line bridge, so agents call τ-bench's own tools on a per-conversation copy of its database. Scoring uses τ-bench's own `Env.calculate_reward()`, unchanged. Commands: `init`, `tools`, `wiki`, `call`, `respond`, `log`, `finish`, `status`, `reward`. The session folder never contains the task's instruction or ground truth.
+- **`tau_run.py`:** runs the chats for all three setups and logs every step. Its prompts, in `tau_prompts.json`, are exported from [`workflows/tau_bench_architectures.js`](../workflows/tau_bench_architectures.js).
+- **`tau_cost.py`:** priced the first τ-bench runs, which are [no longer used](../docs/RESULTS.md#replaced-the-first-τ-bench-runs).
 - **`tau_user.py`:** prints τ-bench's exact simulated-user system prompt for a task.
 - **`test_tau_session.py`:** replaying each task's ground-truth actions scores 1; missing or wrong actions score 0; no answers leak into the session.
 - `litellm` is stubbed and τ-bench's own files are not modified. Set `PYDANTIC_DISABLE_PLUGINS=__all__` for speed.

@@ -6,9 +6,9 @@
    "pattern": "single_agent",
    "config": "",
    "n": 20,
-   "score_sum": 17.0,
-   "mean": 0.85,
-   "solver_cost_usd": 6.24,
+   "score_sum": 18.0,
+   "mean": 0.9,
+   "solver_cost_usd": 3.77,
    "audit": "clean"
   },
   {
@@ -16,9 +16,9 @@
    "pattern": "orchestrator_workers",
    "config": "",
    "n": 20,
-   "score_sum": 17.0,
-   "mean": 0.85,
-   "solver_cost_usd": 7.26,
+   "score_sum": 18.0,
+   "mean": 0.9,
+   "solver_cost_usd": 4.75,
    "audit": "clean"
   },
   {
@@ -26,9 +26,9 @@
    "pattern": "swarm_handoff",
    "config": "OpenAI customer-service example (per-agent tools)",
    "n": 20,
-   "score_sum": 10.0,
-   "mean": 0.5,
-   "solver_cost_usd": 8.9,
+   "score_sum": 14.0,
+   "mean": 0.7,
+   "solver_cost_usd": 4.47,
    "audit": "clean"
   },
   {
@@ -117,161 +117,161 @@
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t00",
-   "score": 0.0,
-   "detail": "13 store actions",
-   "cost_usd": 0.2526
+   "score": 1.0,
+   "detail": "14 store actions",
+   "cost_usd": 0.2016
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t01",
    "score": 1.0,
-   "detail": "14 store actions",
-   "cost_usd": 0.2329
+   "detail": "16 store actions",
+   "cost_usd": 0.2031
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t02",
    "score": 1.0,
-   "detail": "14 store actions",
-   "cost_usd": 0.2232
+   "detail": "15 store actions",
+   "cost_usd": 0.1625
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t03",
    "score": 1.0,
-   "detail": "25 store actions",
-   "cost_usd": 0.3573
+   "detail": "17 store actions",
+   "cost_usd": 0.1672
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t04",
    "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.2722
+   "detail": "24 store actions",
+   "cost_usd": 0.2367
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t05",
-   "score": 1.0,
-   "detail": "20 store actions",
-   "cost_usd": 0.5076
+   "score": 0.0,
+   "detail": "17 store actions",
+   "cost_usd": 0.2911
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t06",
-   "score": 0.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.3015
+   "score": 1.0,
+   "detail": "15 store actions",
+   "cost_usd": 0.1714
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t07",
-   "score": 0.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.3676
+   "score": 1.0,
+   "detail": "12 store actions",
+   "cost_usd": 0.1869
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t08",
    "score": 1.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.4159
+   "detail": "18 store actions",
+   "cost_usd": 0.2143
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t09",
    "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.484
+   "detail": "22 store actions",
+   "cost_usd": 0.2767
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t10",
+   "score": 1.0,
+   "detail": "13 store actions",
+   "cost_usd": 0.1646
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t11",
+   "score": 1.0,
+   "detail": "14 store actions",
+   "cost_usd": 0.15
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t12",
+   "score": 1.0,
+   "detail": "14 store actions",
+   "cost_usd": 0.1782
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t13",
+   "score": 1.0,
+   "detail": "16 store actions",
+   "cost_usd": 0.2061
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t14",
+   "score": 1.0,
+   "detail": "13 store actions",
+   "cost_usd": 0.1373
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t15",
+   "score": 1.0,
+   "detail": "12 store actions",
+   "cost_usd": 0.1248
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t16",
+   "score": 1.0,
+   "detail": "14 store actions",
+   "cost_usd": 0.1514
+  },
+  {
+   "pattern": "single_agent",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t17",
    "score": 1.0,
    "detail": "6 store actions",
-   "cost_usd": 0.1333
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t11",
-   "score": 1.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.3294
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t12",
-   "score": 1.0,
-   "detail": "11 store actions",
-   "cost_usd": 0.2286
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t13",
-   "score": 1.0,
-   "detail": "13 store actions",
-   "cost_usd": 0.2296
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t14",
-   "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.3065
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t15",
-   "score": 1.0,
-   "detail": "11 store actions",
-   "cost_usd": 0.1857
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t16",
-   "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.4391
-  },
-  {
-   "pattern": "single_agent",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t17",
-   "score": 1.0,
-   "detail": "7 store actions",
-   "cost_usd": 0.167
+   "cost_usd": 0.1129
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t18",
    "score": 1.0,
-   "detail": "13 store actions",
-   "cost_usd": 0.3237
+   "detail": "16 store actions",
+   "cost_usd": 0.2342
   },
   {
    "pattern": "single_agent",
    "family": "tau_retail",
    "instance": "tau_retail-test-t19",
-   "score": 1.0,
-   "detail": "17 store actions",
-   "cost_usd": 0.4775
+   "score": 0.0,
+   "detail": "4 store actions",
+   "cost_usd": 0.194
   },
   {
    "pattern": "orchestrator_workers",
@@ -279,79 +279,79 @@
    "instance": "tau_retail-test-t00",
    "score": 1.0,
    "detail": "16 store actions",
-   "cost_usd": 0.2593
+   "cost_usd": 0.261
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t01",
    "score": 1.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.3611
+   "detail": "16 store actions",
+   "cost_usd": 0.272
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t02",
    "score": 1.0,
-   "detail": "17 store actions",
-   "cost_usd": 0.2844
+   "detail": "18 store actions",
+   "cost_usd": 0.2154
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t03",
    "score": 1.0,
-   "detail": "29 store actions",
-   "cost_usd": 0.4346
+   "detail": "18 store actions",
+   "cost_usd": 0.2238
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t04",
-   "score": 0.0,
-   "detail": "21 store actions",
-   "cost_usd": 0.3121
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t05",
-   "score": 0.0,
-   "detail": "15 store actions",
-   "cost_usd": 0.3036
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "tau_retail",
-   "instance": "tau_retail-test-t06",
    "score": 1.0,
    "detail": "26 store actions",
-   "cost_usd": 0.5483
+   "cost_usd": 0.2689
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t05",
+   "score": 0.0,
+   "detail": "24 store actions",
+   "cost_usd": 0.3539
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "tau_retail",
+   "instance": "tau_retail-test-t06",
+   "score": 1.0,
+   "detail": "21 store actions",
+   "cost_usd": 0.2617
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t07",
    "score": 1.0,
-   "detail": "44 store actions",
-   "cost_usd": 0.9708
+   "detail": "19 store actions",
+   "cost_usd": 0.2823
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t08",
    "score": 1.0,
-   "detail": "27 store actions",
-   "cost_usd": 0.7569
+   "detail": "26 store actions",
+   "cost_usd": 0.3715
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t09",
    "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.3293
+   "detail": "20 store actions",
+   "cost_usd": 0.2594
   },
   {
    "pattern": "orchestrator_workers",
@@ -359,87 +359,87 @@
    "instance": "tau_retail-test-t10",
    "score": 1.0,
    "detail": "7 store actions",
-   "cost_usd": 0.1618
+   "cost_usd": 0.1223
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t11",
-   "score": 0.0,
-   "detail": "7 store actions",
-   "cost_usd": 0.1524
+   "score": 1.0,
+   "detail": "16 store actions",
+   "cost_usd": 0.1947
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t12",
    "score": 1.0,
-   "detail": "16 store actions",
-   "cost_usd": 0.2863
+   "detail": "15 store actions",
+   "cost_usd": 0.2057
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t13",
    "score": 1.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.236
+   "detail": "18 store actions",
+   "cost_usd": 0.2459
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t14",
    "score": 1.0,
-   "detail": "17 store actions",
-   "cost_usd": 0.2488
+   "detail": "18 store actions",
+   "cost_usd": 0.2044
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t15",
    "score": 1.0,
-   "detail": "17 store actions",
-   "cost_usd": 0.2553
+   "detail": "10 store actions",
+   "cost_usd": 0.1409
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t16",
    "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.3886
+   "detail": "14 store actions",
+   "cost_usd": 0.158
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t17",
    "score": 1.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.2419
+   "detail": "6 store actions",
+   "cost_usd": 0.1186
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t18",
    "score": 1.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.2879
+   "detail": "19 store actions",
+   "cost_usd": 0.3732
   },
   {
    "pattern": "orchestrator_workers",
    "family": "tau_retail",
    "instance": "tau_retail-test-t19",
-   "score": 1.0,
-   "detail": "18 store actions",
-   "cost_usd": 0.4434
+   "score": 0.0,
+   "detail": "20 store actions",
+   "cost_usd": 0.2134
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t00",
    "score": 1.0,
-   "detail": "14 store actions",
-   "cost_usd": 0.439
+   "detail": "17 store actions",
+   "cost_usd": 0.2255
   },
   {
    "pattern": "swarm_handoff",
@@ -447,151 +447,151 @@
    "instance": "tau_retail-test-t01",
    "score": 1.0,
    "detail": "15 store actions",
-   "cost_usd": 0.3325
+   "cost_usd": 0.1959
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t02",
-   "score": 0.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.2438
+   "score": 1.0,
+   "detail": "23 store actions",
+   "cost_usd": 0.3181
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t03",
    "score": 0.0,
-   "detail": "36 store actions",
-   "cost_usd": 0.8144
+   "detail": "19 store actions",
+   "cost_usd": 0.2521
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t04",
    "score": 1.0,
-   "detail": "30 store actions",
-   "cost_usd": 0.6039
+   "detail": "23 store actions",
+   "cost_usd": 0.3314
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t05",
    "score": 0.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.3982
+   "detail": "15 store actions",
+   "cost_usd": 0.242
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t06",
-   "score": 0.0,
-   "detail": "20 store actions",
-   "cost_usd": 0.5991
+   "score": 1.0,
+   "detail": "18 store actions",
+   "cost_usd": 0.239
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t07",
    "score": 1.0,
-   "detail": "20 store actions",
-   "cost_usd": 0.4613
+   "detail": "23 store actions",
+   "cost_usd": 0.3094
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t08",
    "score": 1.0,
-   "detail": "19 store actions",
-   "cost_usd": 0.5091
+   "detail": "17 store actions",
+   "cost_usd": 0.2896
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t09",
    "score": 1.0,
-   "detail": "25 store actions",
-   "cost_usd": 0.549
+   "detail": "17 store actions",
+   "cost_usd": 0.2459
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t10",
-   "score": 0.0,
-   "detail": "15 store actions",
-   "cost_usd": 0.4085
+   "score": 1.0,
+   "detail": "10 store actions",
+   "cost_usd": 0.1957
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t11",
-   "score": 0.0,
-   "detail": "11 store actions",
-   "cost_usd": 0.3695
+   "score": 1.0,
+   "detail": "15 store actions",
+   "cost_usd": 0.1893
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t12",
    "score": 1.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.2558
+   "detail": "8 store actions",
+   "cost_usd": 0.1288
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t13",
    "score": 0.0,
-   "detail": "28 store actions",
-   "cost_usd": 0.7486
+   "detail": "8 store actions",
+   "cost_usd": 0.1235
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t14",
-   "score": 1.0,
-   "detail": "30 store actions",
-   "cost_usd": 0.5813
+   "score": 0.0,
+   "detail": "8 store actions",
+   "cost_usd": 0.1318
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t15",
    "score": 1.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.2319
+   "detail": "13 store actions",
+   "cost_usd": 0.1519
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t16",
-   "score": 0.0,
-   "detail": "11 store actions",
-   "cost_usd": 0.2542
+   "score": 1.0,
+   "detail": "18 store actions",
+   "cost_usd": 0.3141
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t17",
    "score": 1.0,
-   "detail": "11 store actions",
-   "cost_usd": 0.3143
+   "detail": "7 store actions",
+   "cost_usd": 0.1338
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t18",
    "score": 0.0,
-   "detail": "12 store actions",
-   "cost_usd": 0.3478
+   "detail": "10 store actions",
+   "cost_usd": 0.1682
   },
   {
    "pattern": "swarm_handoff",
    "family": "tau_retail",
    "instance": "tau_retail-test-t19",
    "score": 0.0,
-   "detail": "16 store actions",
-   "cost_usd": 0.4329
+   "detail": "18 store actions",
+   "cost_usd": 0.2816
   },
   {
    "pattern": "single_agent",

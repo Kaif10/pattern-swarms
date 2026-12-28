@@ -1,5 +1,7 @@
 """The published SWE-bench scores must match the patches and official reports in evidence/swebench."""
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,3 +28,17 @@ def test_every_scored_task_has_its_patch():
         patches = {p["instance_id"]: p["model_patch"] for p in map(json.loads, filter(None, lines))}
         assert set(patches) == {f.stem for f in (setup / "reports").glob("*.json")}
         assert len(patches) == 20 and all(patches.values())
+
+
+def test_the_published_claims_match_the_logs():
+    p = subprocess.run([sys.executable, str(ROOT / "evidence" / "check_claims.py")], capture_output=True, text=True)
+    assert p.returncode == 0, p.stdout
+
+
+def test_published_tau_scores_match_the_chats():
+    grid = json.loads((ROOT / "docs/results/grid-haiku45-2026-12-16.json").read_text(encoding="utf-8"))
+    rows = [r for r in grid["results"] if r["family"] == "tau_retail"]
+    assert len(rows) == 60
+    for r in rows:
+        chat = ROOT / "evidence/tau_bench" / r["pattern"] / f"t{int(r['instance'][-2:])}.jsonl"
+        assert json.loads(chat.read_text(encoding="utf-8").splitlines()[-1])["score"] == r["score"], chat

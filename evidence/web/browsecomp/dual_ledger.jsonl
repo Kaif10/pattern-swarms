@@ -1,0 +1,20 @@
+{"question": "bc00", "correct": true, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.5488}
+{"question": "bc01", "correct": true, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 1.7598}
+{"question": "bc02", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 1", "WebSurfer", "WebSurfer", "replan 2", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 3", "WebSurfer", "WebSurfer", "Coder", "replan 4"], "sessions": 39, "subagents": null, "cost_usd": 13.0128}
+{"question": "bc03", "correct": true, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 2.7356}
+{"question": "bc04", "correct": true, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 1.159}
+{"question": "bc05", "correct": true, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "Coder", "Coder", "satisfied"], "sessions": 16, "subagents": null, "cost_usd": 3.6357}
+{"question": "bc06", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "Coder", "WebSurfer", "replan 1", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 2", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "WebSurfer", "Coder", "replan 3", "WebSurfer", "Coder", "ComputerTerminal", "Coder"], "sessions": 49, "subagents": null, "cost_usd": 14.5755}
+{"question": "bc07", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 1", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 27, "subagents": null, "cost_usd": 9.2525}
+{"question": "bc08", "correct": true, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 2.4163}
+{"question": "bc09", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 1", "WebSurfer", "WebSurfer", "replan 2", "WebSurfer", "WebSurfer", "replan 3", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 39, "subagents": null, "cost_usd": 22.7273}
+{"question": "bc10", "correct": false, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.859}
+{"question": "bc11", "correct": true, "steps": ["WebSurfer", "WebSurfer", "Coder", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 0.7211}
+{"question": "bc12", "correct": true, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 1.5028}
+{"question": "bc13", "correct": true, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 1", "WebSurfer", "Coder", "WebSurfer", "satisfied"], "sessions": 25, "subagents": null, "cost_usd": 8.2252}
+{"question": "bc14", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "Coder", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 3.2605}
+{"question": "bc15", "correct": true, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 4.9561}
+{"question": "bc16", "correct": true, "steps": ["WebSurfer", "WebSurfer", "Coder", "WebSurfer", "WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "WebSurfer", "Coder", "ComputerTerminal", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 27, "subagents": null, "cost_usd": 5.7164}
+{"question": "bc17", "correct": false, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.2677}
+{"question": "bc18", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 4.5902}
+{"question": "bc19", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 14, "subagents": null, "cost_usd": 7.9119}

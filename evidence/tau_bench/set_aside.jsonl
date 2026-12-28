@@ -1,0 +1,7 @@
+{"setup": "swarm_handoff", "task": 4, "turn": 7, "reason": "Customer: timed out"}
+{"setup": "single_agent", "task": 5, "turn": 6, "reason": "Single agent: timed out"}
+{"setup": "swarm_handoff", "task": 5, "turn": 2, "reason": "Exchange Agent: timed out"}
+{"setup": "single_agent", "task": 6, "turn": 2, "reason": "Single agent: timed out"}
+{"setup": "orchestrator_workers", "task": 5, "turn": 3, "reason": "Lead: timed out"}
+{"setup": "swarm_handoff", "task": 6, "turn": 2, "reason": "Exchange Agent: timed out"}
+{"setup": "orchestrator_workers", "task": 6, "turn": 2, "reason": "Lead: timed out"}

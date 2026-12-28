@@ -19,6 +19,6 @@ On Windows, replace `-m swebench.harness.run_evaluation` with `benchmarks/sweben
 
 ## What this does and doesn't show
 
-It shows that these patches earn the published scores. It doesn't show how they were made: the agents' full logs are not published. Some runs were redone after problems in our setup. These are the final patches, and [the results page](../../docs/RESULTS.md) lists every rerun and why.
+It shows that these patches earn the published scores. How they were made is in `<setup>/logs/<task>.jsonl`: every model reply and tool call of every agent. Some runs were redone after problems in our setup. These are the final patches, and [the results page](../../docs/RESULTS.md) lists every rerun and why.
 
 The patches change open-source projects (such as Django and SymPy) and fall under those projects' licences.

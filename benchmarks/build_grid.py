@@ -38,15 +38,13 @@ LIMIT_RE = re.compile(r"hit your .{0,40}limit|^\(error:", re.IGNORECASE)
 def tau_cell(cfg, cell, problems):
     dirs = dict(cell["dirs"])
     base = dirs.pop("base", None)
-    # priced afterwards from the saved transcripts by tau_bench/tau_cost.py
-    costs = json.load(open(cfg["tau_costs"], encoding="utf-8"))[cell["pattern"]] if cfg.get("tau_costs") else None
     rows = []
     for t in range(EXPECTED["tau_retail"]):
         d = dirs.get(f"t{t}") or (os.path.join(base, f"t{t}") if base else None)
         if not d or not os.path.isdir(d):
             problems.append(f"t{t}: missing session folder")
             continue
-        res = d + ".result.json"  # Python-driven runs (tau_m1.py) record calls and failures here
+        r, res = {}, d + ".result.json"  # written by tau_run.py and tau_m1.py: cost, failed calls
         if os.path.exists(res):
             r = json.load(open(res, encoding="utf-8"))
             if r.get("failed_calls"):
@@ -59,7 +57,7 @@ def tau_cell(cfg, cell, problems):
         rw = json.loads(p.stdout)
         rows.append({"instance": f"tau_retail-test-t{t:02d}", "score": float(rw["reward"]),
                      "detail": f"{rw.get('num_actions')} store actions",
-                     **({"cost_usd": costs[f"t{t}"]["cost_usd"]} if costs else {})})
+                     **({"cost_usd": r["cost_usd"]} if "cost_usd" in r else {})})
     return rows
 
 

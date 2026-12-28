@@ -1,0 +1,33 @@
+{"question": "0ec4371851b9", "correct": null, "steps": ["WebSurfer", "WebSurfer", "Coder", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 16, "subagents": null, "cost_usd": 0.9589}
+{"question": "291b53e665b4", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 2.3198}
+{"question": "2aa5dd83fbcd", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.7631}
+{"question": "2ddae3b7a208", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 2.0159}
+{"question": "3af8028c2a59", "correct": null, "steps": ["WebSurfer", "WebSurfer", "Coder", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 0.6252}
+{"question": "4dbedc5e1a02", "correct": null, "steps": ["WebSurfer", "Coder", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.356}
+{"question": "4e615af6f034", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 16, "subagents": null, "cost_usd": 0.8861}
+{"question": "52f7224e9c79", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 1.1321}
+{"question": "557e78eceec0", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 1.2651}
+{"question": "55f4258484c5", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 1.7075}
+{"question": "57d9dc6935e8", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 0.1733}
+{"question": "6b06d186921b", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "Coder", "WebSurfer", "replan 1", "WebSurfer", "Coder", "WebSurfer", "Coder", "Coder", "Coder", "Coder", "Coder", "replan 2", "WebSurfer", "WebSurfer", "Coder", "WebSurfer", "replan 3", "WebSurfer", "WebSurfer"], "sessions": 52, "subagents": null, "cost_usd": 7.6701}
+{"question": "6e3be83d1949", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.7078}
+{"question": "6f224e7730ed", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.5413}
+{"question": "748899d9d70c", "correct": null, "steps": ["WebSurfer", "WebSurfer", "Coder", "WebSurfer", "Coder", "satisfied"], "sessions": 14, "subagents": null, "cost_usd": 2.1352}
+{"question": "797f7a5b65ca", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 7, "subagents": null, "cost_usd": 1.1891}
+{"question": "8ad84bd6fe38", "correct": null, "steps": ["WebSurfer", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "WebSurfer", "satisfied"], "sessions": 16, "subagents": null, "cost_usd": 1.0031}
+{"question": "8fa423601850", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 0.7068}
+{"question": "929b45f34805", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.5568}
+{"question": "99da66d8af02", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "ComputerTerminal", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.252}
+{"question": "9baaa267c95f", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "WebSurfer", "WebSurfer", "Coder", "satisfied"], "sessions": 19, "subagents": null, "cost_usd": 2.6878}
+{"question": "9bdca8677af1", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 11, "subagents": null, "cost_usd": 0.4366}
+{"question": "9e31099fffa6", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.9319}
+{"question": "a9074997e698", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 1.8973}
+{"question": "b36ef2d8f264", "correct": null, "steps": ["WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "Coder", "ComputerTerminal", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 24, "subagents": null, "cost_usd": 2.4417}
+{"question": "c7afe00869f9", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 1.0276}
+{"question": "cca4776df3c7", "correct": null, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 0.5799}
+{"question": "ccec2229ced2", "correct": null, "steps": ["WebSurfer", "WebSurfer", "ComputerTerminal", "Coder", "ComputerTerminal", "satisfied"], "sessions": 12, "subagents": null, "cost_usd": 1.1113}
+{"question": "e2dc3a6b10b7", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.4349}
+{"question": "e6bc98089608", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.8082}
+{"question": "efc0f3a47e9e", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "satisfied"], "sessions": 10, "subagents": null, "cost_usd": 2.2248}
+{"question": "f88066d274e2", "correct": null, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "Coder", "WebSurfer", "satisfied"], "sessions": 14, "subagents": null, "cost_usd": 1.6995}
+{"question": "fb9ba3ab6a13", "correct": null, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.2198}

@@ -23,13 +23,11 @@ Each row compares a design with a single agent on the same tasks, using the benc
 | Web research (AssistantBench) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.46 | 0.33 | 2.1× |
 | Web research (AssistantBench) | [dual_ledger](patterns/dual_ledger/README.md) | 0.41 | 0.33 | 4.5× |
 | Web research (AssistantBench) | [swarm_handoff](patterns/swarm_handoff/README.md) | 0.37 | 0.33 | 1.8× |
-| Customer service (τ-bench retail) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 17 of 20 | 17 of 20 | 1.2× |
-| Customer service (τ-bench retail) | [swarm_handoff](patterns/swarm_handoff/README.md) | 10 of 20 | 17 of 20 | 1.4× |
+| Customer service (τ-bench retail) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 18 of 20 | 18 of 20 | 1.3× |
+| Customer service (τ-bench retail) | [swarm_handoff](patterns/swarm_handoff/README.md) | 14 of 20 | 18 of 20 | 1.2× |
 <!-- /publish -->
 
-**The two customer service rows are invalid and are being rerun** ([why](docs/RESULTS.md#invalid-the-customer-service-results-found-2026-12-28)).
-
-AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Why the results came out this way](docs/RESULTS.md#why-the-results-came-out-this-way) · [Full results, statistics and limitations](docs/RESULTS.md).
+AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Check the claims against the agents' logs](evidence/README.md) · [Why the results came out this way](docs/RESULTS.md#why-the-results-came-out-this-way) · [Full results, statistics and limitations](docs/RESULTS.md).
 
 ## The nine designs
 
