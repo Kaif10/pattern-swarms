@@ -2,6 +2,12 @@
 
 Does a published multi-agent architecture beat one agent with the same model and tools? This page compares each of the repo's nine architectures with a single-agent baseline on at least one public benchmark, using the benchmark's official data and scorer. Magentic-One and Google's co-scientist were tested on benchmarks their own authors used; for the others the benchmark is this repo's choice. No design shows a statistically reliable gain over one agent at these sample sizes once answer formats are equalised. Several designs were built for multi-day projects that are out of reach here.
 
+## Invalid: the customer service results (found 2026-12-28)
+
+**Do not rely on any τ-bench result on this page. All three setups are being rerun.**
+
+The chats ran as Claude Code workflows. For the OpenAI swarm's runs, that tool added one of the operator's own chat messages (such as "what is the status here ???") to every agent's prompt, marked as overriding its task, and in some of the runs also the state of this git repository. The runs of the single agent and Anthropic's research system didn't get such a message. In 6 of the swarm's 20 chats, agents sent out status reports or setup text (one greeted the customer with "Git repository is clean on main branch"), and 5 of those 6 failed. How the swarm would have scored without this is unknown, so 10/20 against 17/20 is not a fair comparison. The other benchmarks used a different runner that doesn't do this.
+
 ## Why the results came out this way
 
 Read from the run logs after scoring. These explain individual tasks; they are not statistical evidence, and the samples are too small to generalise from.
