@@ -27,7 +27,7 @@ Each row compares a design with a single agent on the same tasks, using the benc
 | Customer service (τ-bench retail) | [swarm_handoff](patterns/swarm_handoff/README.md) | 10 of 20 | 17 of 20 | 1.4× |
 <!-- /publish -->
 
-AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Full results, statistics and limitations](docs/RESULTS.md).
+AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Why the results came out this way](docs/RESULTS.md#why-the-results-came-out-this-way) · [Full results, statistics and limitations](docs/RESULTS.md).
 
 ## The nine designs
 

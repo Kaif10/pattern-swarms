@@ -2,6 +2,23 @@
 
 Does a published multi-agent architecture beat one agent with the same model and tools? This page compares each of the repo's nine architectures with a single-agent baseline on at least one public benchmark, using the benchmark's official data and scorer. Magentic-One and Google's co-scientist were tested on benchmarks their own authors used; for the others the benchmark is this repo's choice. No design shows a statistically reliable gain over one agent at these sample sizes once answer formats are equalised. Several designs were built for multi-day projects that are out of reach here.
 
+## Why the results came out this way
+
+Read from the run logs after scoring. These explain individual tasks; they are not statistical evidence, and the samples are too small to generalise from.
+
+| Design | Result | What the logs show |
+|---|---|---|
+| OpenAI's customer-service swarm (τ-bench) | 10/20 vs 17/20 | Each agent has one narrow job. In 5 of the 10 failures (tasks 5, 6, 16, 18, 19) the customer's next request wasn't that agent's job, and it transferred them to a human instead of back to triage. In 2 (tasks 2, 3) the customer never got the T-shirt count they asked for. The other 3 (tasks 10, 11, 13) were refund or return mistakes. |
+| OpenAI's research swarm (web) | 19/50 vs 15/50; 0.37 vs 0.33 | It never handed off in 83 questions: the first agent already had web search and could finish alone. One agent given the same prompt scored 0.38 on AssistantBench, so the edge there is the prompt, not teamwork. |
+| Anthropic's research system (τ-bench) | 17/20 vs 17/20 | The lead started only 2 subagents in 20 conversations, so it worked almost entirely as one agent. |
+| Cursor's recursive planners (SWE-bench) | 16/20 vs 14/20 | Its one loss to the single agent, django-13821, came from two clashing orders: one worker updated the SQLite version check to 3.9.0, another was told to remove checks for versions below 3.9.0, and the deletion won the merge. |
+| Cognition's writer + reviewer (SWE-bench) | 16/20 vs 14/20 | One of its two extra fixes was the reviewer's: on matplotlib-22865 it caught a fix that was too broad. On sympy-24066 the writer already had the final fix before the review. All five teams fixed sympy-24066, so that one was a miss by the single agent. |
+| Google's co-scientist (GPQA) | 18/20 vs 14/20 | On all 5 questions it won, its first call had already named the answer. That is a [fault in our build](#gpqa-diamond-googles-ai-co-scientist-2026-12-23), fixed since but not rerun. |
+| Sonnet lead with Haiku subagents (BrowseComp) | 12/20 vs 17/20 | About three quarters of the money ($55 of $74) went to the Haiku subagents, so the weaker model did most of the searching. Likely cause, not tested separately. |
+| Magentic-One (BrowseComp) | 11/20 vs 7/20 | On the 4 questions it won, the single agent gave up once and settled on the wrong person three times. Magentic-One's ledger of confirmed and open facts may be why it kept looking. Not tested separately. |
+
+**No explanation yet:** why Anthropic's research system kept most of its AssistantBench lead after answer formats were equalised, and the one- and two-task differences of the other SWE-bench designs.
+
 ## SWE-bench Verified: the five coding designs, 2026-12-26
 
 ### Setup
@@ -251,6 +268,7 @@ The swarm's handoff framing tells the replying agent its reply "goes directly to
 - **Magentic-One used its whole team:**
   - **BrowseComp (20 questions):** the Orchestrator chose WebSurfer 96 times, Coder 15 and ComputerTerminal 6. It re-planned after a stall 12 times, and ended satisfied on 18 questions.
   - **AssistantBench (33 questions):** WebSurfer was chosen 77 times, Coder 32 and ComputerTerminal 26.
+- **Some saved τ-bench replies are cut short.** Shell quoting cut the stored copy of a store message at an apostrophe, in every setup. The simulated customer saw the full message, but τ-bench's check for a required number reads the stored copy. In the four swarm failures that needed a number (tasks 2, 3, 16, 19), the full messages didn't contain it either, and none of the single agent's failures needed one, so neither score is affected.
 - **Magentic-One on τ-bench was dropped.** Its first conversation ran for 3 hours and 25 store actions without finishing. Its agents invented user IDs (`user_id_123456`) instead of looking them up, and repeated lookups. They also sent the Orchestrator's internal text ("[Orchestrator] …") to the customer. Magentic-One was designed for web and file tasks, not for a live conversation with a customer, so it has no τ-bench score.
 
 ### Limitations
