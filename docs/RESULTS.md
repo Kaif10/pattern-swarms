@@ -7,6 +7,7 @@ Does a published multi-agent architecture beat one agent with the same model and
 An independent check of the raw logs found faults in this repo's setup, not in the designs:
 
 - **`planner_generator_evaluator` on SWE-bench (15/20): do not rely on it.** Agents that called a tool directly were told it didn't exist. The evaluator mostly concluded it had no tools and failed work it had never opened, so this run doesn't test the design.
+- **`agent_teams` on SWE-bench (14/20): do not rely on it.** Two edits to one file made in the same reply could overwrite each other. This removed an import from its fix for sphinx-9711, which then failed. Every SWE-bench log was checked, and it happened only once. The tool fault above also hit some of its teammates.
 - **`orchestrator_workers` on BrowseComp (17/50) and AssistantBench: do not rely on them.** The lead could also start Claude Code's built-in helpers, which don't have Anthropic's subagent prompt, and often did. On BrowseComp, four runs whose subagents were cut off were scored as wrong. The Sonnet and Haiku mix had the same helper problem (16 of 105 subagents) and is not being rerun.
 - **The other SWE-bench setups had the same tool fault.** Most of their agents recovered, so it mainly raised their costs. The single agent is being rerun too, so that the comparison is fair.
 - **`dual_ledger` on AssistantBench:** one of the 33 questions was scored on a connection error and is being rerun.
