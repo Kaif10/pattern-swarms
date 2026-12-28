@@ -50,6 +50,20 @@ def test_budget_is_enforced(tmp_path):
     assert row["status"] == "budget_exceeded" and row["llm_calls"] <= 4
 
 
+def test_co_scientist_supervisor_is_told_not_to_solve_the_task(tmp_path):
+    """Its output reaches every later agent, so an answer in it would decide the tournament before it starts."""
+    calls = []
+
+    class Spy(FakeLLM):
+        def complete(self, **kw):
+            calls.append(kw)
+            return super().complete(**kw)
+
+    run_one("tournament_evolution", PATTERNS["tournament_evolution"], FAMILIES["logic_grid"](0, 1), Spy(), Config(), tmp_path)
+    assert "Do not solve it" in calls[0]["system"]
+    assert "do not solve it" in str(calls[0]["messages"])
+
+
 def test_every_agent_gets_the_same_model(tmp_path):
     seen = set()
 

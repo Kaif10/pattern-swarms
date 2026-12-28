@@ -38,6 +38,8 @@ LIMIT_RE = re.compile(r"hit your .{0,40}limit|^\(error:", re.IGNORECASE)
 def tau_cell(cfg, cell, problems):
     dirs = dict(cell["dirs"])
     base = dirs.pop("base", None)
+    # priced afterwards from the saved transcripts by tau_bench/tau_cost.py
+    costs = json.load(open(cfg["tau_costs"], encoding="utf-8"))[cell["pattern"]] if cfg.get("tau_costs") else None
     rows = []
     for t in range(EXPECTED["tau_retail"]):
         d = dirs.get(f"t{t}") or (os.path.join(base, f"t{t}") if base else None)
@@ -56,7 +58,8 @@ def tau_cell(cfg, cell, problems):
             continue
         rw = json.loads(p.stdout)
         rows.append({"instance": f"tau_retail-test-t{t:02d}", "score": float(rw["reward"]),
-                     "detail": f"{rw.get('num_actions')} store actions"})
+                     "detail": f"{rw.get('num_actions')} store actions",
+                     **({"cost_usd": costs[f"t{t}"]["cost_usd"]} if costs else {})})
     return rows
 
 

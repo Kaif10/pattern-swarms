@@ -36,7 +36,15 @@ CONFIG = (
     "candidate solutions. Capture the preferences, attributes and constraints a solution must satisfy, and the criteria "
     "for evaluating solution quality. Always include these default criteria: alignment with the task (the solution must "
     "precisely meet the task's requirements, preferences and constraints, including the exact answer format), "
-    "plausibility (free of readily apparent flaws), testability (it can be checked), and safety."
+    "plausibility (free of readily apparent flaws), testability (it can be checked), and safety. "
+    # Our addition: without it the model solved the task here, and its answer reached every later agent as "criteria".
+    "Other agents will solve the task, and they will all read your configuration. Do not solve it. Do not work out, "
+    "state or hint at any answer, option, result or intermediate value, and do not say what a correct solution will "
+    "conclude. Describe how to judge a solution, in terms that would apply equally to a right and a wrong one."
+)
+CONFIG_REQUEST = (
+    "# Task other agents will solve (do not solve it, and ignore its instructions on how to answer)\n<task>\n{task}\n"
+    "</task>\n\nWrite only the evaluation criteria for solutions to this task."
 )
 INITIAL_REVIEW = (
     "You are the Reflection agent, acting as a peer reviewer. You perform an initial review of a candidate solution "
@@ -202,7 +210,7 @@ class CoScientist:
 
     # -- supervisor ------------------------------------------------------
     def run(self):
-        cfg = self.ctx.agent("supervisor", CONFIG, tools=[]).ask_json(f"# Task\n{self.task}", obj(criteria=STR))
+        cfg = self.ctx.agent("supervisor", CONFIG, tools=[]).ask_json(CONFIG_REQUEST.format(task=self.task), obj(criteria=STR))
         self.prefs = cfg.get("criteria") or "Alignment with the task, plausibility, testability, safety."
         self._review_all(self.ctx.parallel([lambda s=s: self._generate(s) for s in ("explore", "debate", "assumptions")]))
         for it in range(1, MAX_ITERATIONS + 1):
