@@ -2,6 +2,15 @@
 
 Does a published multi-agent architecture beat one agent with the same model and tools? This page compares each of the repo's nine architectures with a single-agent baseline on at least one public benchmark, using the benchmark's official data and scorer. Magentic-One and Google's co-scientist were tested on benchmarks their own authors used; for the others the benchmark is this repo's choice. No design shows a statistically reliable gain over one agent at these sample sizes once answer formats are equalised. Several designs were built for multi-day projects that are out of reach here.
 
+## Invalid and being rerun (found 2026-12-28)
+
+An independent check of the raw logs found faults in this repo's setup, not in the designs:
+
+- **`planner_generator_evaluator` on SWE-bench (15/20): do not rely on it.** Agents that called a tool directly were told it didn't exist. The evaluator mostly concluded it had no tools and failed work it had never opened, so this run doesn't test the design.
+- **`orchestrator_workers` on BrowseComp (17/50) and AssistantBench: do not rely on them.** The lead could also start Claude Code's built-in helpers, which don't have Anthropic's subagent prompt, and often did. On BrowseComp, four runs whose subagents were cut off were scored as wrong. The Sonnet and Haiku mix had the same helper problem (16 of 105 subagents) and is not being rerun.
+- **The other SWE-bench setups had the same tool fault.** Most of their agents recovered, so it mainly raised their costs. The single agent is being rerun too, so that the comparison is fair.
+- **`dual_ledger` on AssistantBench:** one of the 33 questions was scored on a connection error and is being rerun.
+
 ## Why the results came out this way
 
 Read from the run logs after scoring. The logs are in [`evidence/`](../evidence/README.md), with a script that recounts the main claims. These explain individual tasks; they are not statistical evidence, and the samples are too small to generalise from.
@@ -119,6 +128,8 @@ On the same 20 questions:
 | tournament_evolution | 18/20 | 0.90 | [0.75, 1.00] | +0.20, 95% CI [0.00, +0.40] | 0.218 | $156.03 | $8.67 | 68 min |
 
 The co-scientist got 5 questions right that the single agent missed, and missed 1 that the single agent got right.
+
+**Sensitivity check: answer format.** The official scorer needs the answer in a set format. The single agent gave four correct answers in another format, and they count as wrong above. Counting them, it scores 15/20 on the shared questions (29/40 on all of its own), and the comparison becomes 18/20 against 15/20 (p = 0.38).
 
 **Known fault in these runs (found 2026-12-28).** The supervisor should only turn the task into judging criteria. In these runs it often solved the question as well: on at least 11 of the 20 questions, including all 5 the co-scientist won and the 1 it lost to the single agent, its first call named the answer the design finally gave. That text goes into every later agent's prompt, so the reviews and the tournament weren't judging independently. The score is what the design as built achieved, but it is not evidence that the tournament helped. `pattern.py` now tells the supervisor not to solve the task; in a check on the same 20 questions, none of its new criteria named an answer. **The 18/20 above is from the old version. The fixed version has not been benchmarked.**
 
@@ -300,7 +311,7 @@ The swarm's handoff framing tells the replying agent its reply "goes directly to
 - **No real browser.** Magentic-One's WebSurfer browses with WebSearch and WebFetch, not a Chromium browser with screenshots and clicking.
 - **AssistantBench** uses the public dev set, because test-set answers are hidden.
 - **Magentic-One on BrowseComp** covers the first 20 of the 50 sampled questions, to keep its cost and run time manageable. The table above compares every setup on those same 20.
-- **Re-runs:** some runs were interrupted by usage limits, the laptop sleeping or memory pressure. Every interrupted or errored result was set aside and re-run from scratch. `benchmarks/build_grid.py` refuses to publish a cell containing any failed call, error result or usage-limit message, and it recomputes every score from the raw outputs.
+- **Re-runs:** some runs were interrupted by usage limits, the laptop sleeping or memory pressure. Interrupted and errored results were meant to be set aside and re-run from scratch, but five were missed and scored (see [above](#invalid-and-being-rerun-found-2026-12-28)). `benchmarks/build_grid.py` refuses to publish a cell containing any failed call, error result or usage-limit message, and it recomputes every score from the raw outputs.
 
 ### Reproducing
 

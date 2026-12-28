@@ -27,6 +27,8 @@ Each row compares a design with a single agent on the same tasks, using the benc
 | Customer service (τ-bench retail) | [swarm_handoff](patterns/swarm_handoff/README.md) | 14 of 20 | 18 of 20 | 1.2× |
 <!-- /publish -->
 
+**Three rows are invalid and being rerun:** planner_generator_evaluator, and both web rows of orchestrator_workers. [What went wrong](docs/RESULTS.md#invalid-and-being-rerun-found-2026-12-28).
+
 AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Check the claims against the agents' logs](evidence/README.md) · [Why the results came out this way](docs/RESULTS.md#why-the-results-came-out-this-way) · [Full results, statistics and limitations](docs/RESULTS.md).
 
 ## The nine designs
