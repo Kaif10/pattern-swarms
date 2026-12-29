@@ -1,12 +1,15 @@
 """A task's working directory, plus the file/code tools every pattern gets."""
 from __future__ import annotations
 
+import hashlib
+import tempfile
 import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
+GUARD = str(Path(__file__).resolve().parent / "guard")
 SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 
 
@@ -61,8 +64,15 @@ class Workspace:
         shutil.copytree(other.root, self.root, dirs_exist_ok=True, ignore=shutil.ignore_patterns(*SKIP_DIRS))
 
     def run_python(self, code: str, timeout: int = 60) -> str:
-        """Run model-written code with the workspace as cwd. NOT sandboxed."""
-        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1"}
+        """Run model-written code with the workspace as cwd: no network, no installs, no writes elsewhere (see guard/).
+        A guard against accidents, NOT a security sandbox."""
+        tmp = Path(tempfile.gettempdir(), "swarmbench", hashlib.sha256(str(self.root).encode()).hexdigest()[:16])
+        tmp.mkdir(parents=True, exist_ok=True)
+        path = [str(Path(sys.executable).parent), *([os.path.join(os.environ["SYSTEMROOT"], "System32")] if os.name == "nt" else ["/usr/bin", "/bin"])]
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": GUARD,
+               "SWARMBENCH_ROOT": str(self.root), "SWARMBENCH_TMP": str(tmp), "TEMP": str(tmp), "TMP": str(tmp), "TMPDIR": str(tmp),
+               "MPLCONFIGDIR": str(tmp), "SWARMBENCH_PYTHON": os.pathsep.join([sys.prefix, sys.base_prefix]),
+               "PATH": os.pathsep.join(path), "PIP_NO_INDEX": "1", "UV_OFFLINE": "1"}
         try:
             r = subprocess.run(
                 [sys.executable, "-"], input=code, cwd=self.root, env=env, timeout=timeout,

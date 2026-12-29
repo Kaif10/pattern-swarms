@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from .llm import LLM, LLMResponse, ToolCall, Usage
+from .llm import LLM, LLMResponse, ModelCallFailed, ToolCall, Usage
 from .task import extract_json
 from .workspace import Workspace
 
@@ -46,7 +46,18 @@ def _read_range(ws: Workspace, a: dict) -> str:
     return f"[{a['path']}: lines {lo}-{hi} of {len(lines)}]\n{body}"
 
 
+SERIAL = {"write_file", "run_python", "send_message", "spawn_teammate"}  # calls whose order in a reply matters
+_edit_lock = threading.Lock()
+
+
 def _write_or_edit(ws: Workspace, a: dict) -> str:
+    # Tool calls in one reply, and agents sharing a workspace, run at the same time. Without the lock, two edits to
+    # one file both start from the same text and the second silently undoes the first.
+    with _edit_lock:
+        return _write_or_edit_unlocked(ws, a)
+
+
+def _write_or_edit_unlocked(ws: Workspace, a: dict) -> str:
     if a.get("old") is None:
         ws.write(a["path"], a["content"])
         return f"wrote {a['path']}"
@@ -161,7 +172,7 @@ class Context:
             self.calls += 1
         self.log("llm", agent=agent, tier=tier, model=model, served_by=resp.model, stop=resp.stop_reason,
                  tokens_in=resp.usage.input_tokens + resp.usage.cache_read_tokens + resp.usage.cache_write_tokens,
-                 tokens_out=resp.usage.output_tokens, seconds=round(time.time() - t0, 2),
+                 tokens_out=resp.usage.output_tokens, seconds=round(time.time() - t0, 2), cost=resp.extra.get("cost"), rejected=resp.extra.get("rejected", 0),
                  text=resp.text[:2000], tools=[{"name": c.name, "input": c.input} for c in resp.tool_calls])
         return resp
 
@@ -194,7 +205,10 @@ class Agent:
                 if resp.stop_reason in ("refusal", "max_tokens"):
                     self.ctx.log("warning", agent=self.name, stop=resp.stop_reason)
                 return resp.text
-            results = self.ctx.parallel([lambda c=c: self._execute(c) for c in resp.tool_calls])
+            if any(c.name in SERIAL or c.name.startswith("task_") for c in resp.tool_calls):
+                results = [self._execute(c) for c in resp.tool_calls]  # in order: a later call may need an earlier one
+            else:
+                results = self.ctx.parallel([lambda c=c: self._execute(c) for c in resp.tool_calls])
             if turn == self.ctx.config.max_turns - 1:
                 results.append({"type": "text", "text": "Turn limit reached. Give your final answer now; do not call more tools."})
             self.messages.append({"role": "user", "content": results})
@@ -222,9 +236,9 @@ class Agent:
         tool = self.tools.get(call.name)
         error = False
         try:
-            out = tool.fn(call.input) if tool else f"Error: unknown tool {call.name}"
+            out = tool.fn(call.input) if tool else f"Error: unknown tool {call.name}. Your tools are: {', '.join(self.tools)}"
             error = tool is None
-        except BudgetExceeded:
+        except (BudgetExceeded, ModelCallFailed):
             raise
         except Exception as e:  # tool errors go back to the model, not up the stack
             out, error = f"Error: {type(e).__name__}: {e}", True

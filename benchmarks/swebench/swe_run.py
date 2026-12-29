@@ -13,7 +13,8 @@ The issue text is given as in SWE-bench (problem_statement; no hints).
 Output: <out_dir>/<instance_id>.json (cost, calls, seconds, files changed) and <out_dir>/predictions.jsonl in
 SWE-bench's format ({"instance_id", "model_name_or_path", "model_patch"}), scored afterwards with the official
 harness in Docker (score_lf.py on Windows). Several runner processes can share one out_dir: a lock file per instance. A run with any failed
-model call is saved to <out_dir>_failed and the runner stops. With SWE_ONE_TASK set, a runner exits after one task.
+model call is saved to <out_dir>_failed and the runner stops. With SWE_ONE_TASK set, a runner exits after one task;
+with SWE_ONLY=<instance_id> it runs just that one.
 """
 import difflib
 import importlib.util
@@ -106,6 +107,12 @@ def make_patch(src: Path, ws: Path, pkg: str) -> tuple[str, list[str]]:
     return "".join(parts), changed
 
 
+def python_packages() -> list[str]:
+    """What is installed in this Python, which the agents' code shares. It must be the same before and after a run."""
+    return sorted(f"{p} {p.stat().st_size}" for d in map(Path, sys.path) if d.name == "site-packages" and d.is_dir()
+                  for p in d.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+
+
 def load_pattern(name):
     spec = importlib.util.spec_from_file_location(name, ROOT / "patterns" / name / "pattern.py")
     mod = importlib.util.module_from_spec(spec)
@@ -125,6 +132,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for r in load(data, n)[:first]:
         iid, pkg = r["instance_id"], PACKAGE[r["repo"]]
+        if os.environ.get("SWE_ONLY", iid) != iid:
+            continue
         f = out / f"{iid}.json"
         if f.exists():
             print(pattern, iid, "cached", flush=True)
@@ -143,12 +152,17 @@ def main():
         patch_holder = {}
 
         def grade(_answer, root, src=src, pkg=pkg):
+            if not (Path(root) / pkg).is_dir():
+                raise RuntimeError(f"{pkg} is missing from the workspace")
             patch_holder["patch"], patch_holder["files"] = make_patch(src, Path(root), pkg)
             return Grade(0.0, f"pending official scoring; {len(patch_holder['files'])} files changed")
 
         inst = TaskInstance(iid, "swebench_verified", PROMPT.format(issue=r["problem_statement"], pkg=pkg, repo=r["repo"]),
                             {}, grade, lambda _d: "")
+        installed = python_packages()
         row = run_one(pattern, fn, inst, llm, config, out / "runs")
+        if python_packages() != installed:
+            row["status"] = "error: the shared Python environment changed during the run"
         if row["status"] != "ok":
             bad = Path(str(out) + "_failed")
             bad.mkdir(exist_ok=True)
@@ -159,9 +173,11 @@ def main():
         keep["files_changed"] = patch_holder.get("files", [])
         pred = {"instance_id": iid, "model_name_or_path": f"{pattern}-{model}", "model_patch": patch_holder.get("patch", "")}
         (out / f"{iid}.patch").write_text(pred["model_patch"], encoding="utf-8", newline="\n")
-        f.write_text(json.dumps(keep, indent=1), encoding="utf-8")
         with open(out / "predictions.jsonl", "a", encoding="utf-8", newline="\n") as p:
             p.write(json.dumps(pred) + "\n")
+        tmp = f.with_suffix(".tmp")  # written last and in one step: a result file means the run is complete
+        tmp.write_text(json.dumps(keep, indent=1), encoding="utf-8")
+        os.replace(tmp, f)
         lock.unlink()
         print(pattern, iid, f"{len(keep['files_changed'])} files", f"{row['llm_calls']} calls", f"${row['cost_usd']}",
               f"{row['seconds']}s", flush=True)

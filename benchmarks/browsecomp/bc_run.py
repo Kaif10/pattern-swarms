@@ -44,6 +44,31 @@ In this environment `web_search` and `web_fetch` are the WebSearch and WebFetch 
 </tool_mapping>"""
 
 
+# Claude Code's own helper agents. They don't have Anthropic's subagent prompt, so the lead may not start them. While
+# "web-fetch" is allowed, Claude Code also takes the WebFetch tool away from the lead.
+BUILT_IN_AGENTS = ("general-purpose", "Explore", "Plan", "claude", "claude-code-guide", "statusline-setup", "web-fetch", "fork")
+
+
+def subagent_problem(d):
+    """Why a finished lead session is not a valid run of the design, or None."""
+    s = d.get("subagent_stats")
+    if s is None:
+        return "no subagent statistics recorded"
+    if s.get("started_in_background"):
+        return "subagents ran in the background, so the lead did not wait for them"
+    if sum((s.get("killed") or {}).values()) or s.get("failed"):
+        return f"subagents cut off or failed: {s.get('killed')}, failed {s.get('failed')}"
+    if s.get("completed", 0) < s.get("spawned", 0):
+        return f"only {s.get('completed')} of {s.get('spawned')} subagents finished"
+    other = set(s.get("by_type") or {}) - {"research_subagent"}
+    return f"built-in helpers used: {sorted(other)}" if other else None
+
+
+# Anthropic's lead waits for its subagents. Without this, Claude Code starts them in the background and, in headless
+# mode, cuts off any still running 10 minutes after the lead's last turn (the second setting: no such limit).
+FOREGROUND = {"CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1", "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "0"}
+
+
 def date_str():
     return datetime.date.today().strftime("%B %d, %Y")
 
@@ -64,7 +89,8 @@ def build_cmd(arch, model, workdir, sub_model=None):
         "description": "A research subagent that carries out one research task given by the lead researcher and returns a dense report.",
         "prompt": sub, "tools": ["WebSearch", "WebFetch"], "model": sub_model or model}}
     json.dump(agents, open(agents_f, "w", encoding="utf-8"))
-    return base + ["--tools", "Agent,WebSearch,WebFetch", "--system-prompt-file", lead_f, "--agents", agents_f]
+    return base + ["--tools", "Agent,WebSearch,WebFetch", "--system-prompt-file", lead_f, "--agents", agents_f,
+                   "--disallowedTools", ",".join(f"Agent({a})" for a in BUILT_IN_AGENTS)]
 
 
 def run_one(arch, q, out_dir, model, workdir):
@@ -79,7 +105,7 @@ def run_one(arch, q, out_dir, model, workdir):
     os.makedirs(cwd, exist_ok=True)
     # pin every model call in the session (subagents, and the helper model that runs WebSearch) to `model`
     env = dict(os.environ, CLAUDE_CODE_SUBAGENT_MODEL=sub_model, ANTHROPIC_DEFAULT_HAIKU_MODEL=sub_model,
-               ANTHROPIC_SMALL_FAST_MODEL=sub_model)
+               ANTHROPIC_SMALL_FAST_MODEL=sub_model, **FOREGROUND)
     prompt = QUERY_TEMPLATE.format(Question=q["problem"])
     try:
         p = subprocess.run(build_cmd(arch, model, workdir, sub_model), input=prompt, capture_output=True, text=True,
@@ -88,12 +114,15 @@ def run_one(arch, q, out_dir, model, workdir):
     except Exception as e:  # noqa: BLE001
         d = {"error": repr(e)[:500], "stderr": (locals().get("p").stderr[-1000:] if locals().get("p") else "")}
     d["id"], d["arch"], d["model"] = q["id"], arch, model + (f"+{sub_model}" if sub_model != model else "")
+    if arch == "orchestrator_workers" and "error" not in d and subagent_problem(d):
+        d["error"] = subagent_problem(d)
     text = d.get("result") or ""
     if "error" in d or d.get("is_error") or not text or "hit your" in text[:200]:  # limit/harness error
         os.makedirs(out_dir + "_failed", exist_ok=True)
         json.dump(d, open(os.path.join(out_dir + "_failed", f"{q['id']}.json"), "w", encoding="utf-8"), indent=1)
         raise SystemExit(f"{q['id']}: limit or harness error; stopping so nothing invalid is recorded")
-    json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
+    json.dump(d, open(out + ".tmp", "w", encoding="utf-8"), indent=1)
+    os.replace(out + ".tmp", out)
     return q["id"], d.get("subtype") or d.get("error", "?")
 
 

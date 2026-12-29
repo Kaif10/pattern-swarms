@@ -46,7 +46,7 @@ NAMES = list(DESCRIPTIONS)
 TEAM = "\n".join(f"{n}: {d}" for n, d in DESCRIPTIONS.items())
 
 
-def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800, schema=None):
+def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800, schema=None, log=None):
     cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--strict-mcp-config",
            "--setting-sources", "", "--dangerously-skip-permissions", "--tools", tools]
     if schema:
@@ -68,7 +68,11 @@ def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800, schema=
     finally:
         if tmp:
             os.unlink(tmp.name)
+    if log is not None:
+        log.append({k: d.get(k) for k in ("session_id", "num_turns", "terminal_reason", "duration_ms")})
     text = d.get("result") or ""
+    if d.get("is_error") or not text and d.get("structured_output") is None:
+        text = f"(error: {text[:200]})"
     if schema and d.get("structured_output") is not None:
         text = json.dumps(d["structured_output"])
     return text, d.get("modelUsage", {}), d.get("total_cost_usd") or 0
@@ -77,10 +81,11 @@ def claude(prompt, model, system=None, tools="", cwd=None, timeout=1800, schema=
 class Run:
     def __init__(self, model, cwd):
         self.model, self.cwd, self.usage, self.cost, self.calls = model, cwd, {}, 0.0, 0
+        self.sessions = []  # session id and subagent statistics, kept so runs can be audited
         self.failed_calls = 0  # calls refused by a usage limit or that crashed: such a run is invalid
 
     def call(self, prompt, system=None, tools="", schema=None):
-        text, usage, cost = claude(prompt, self.model, system, tools, self.cwd, schema=schema)
+        text, usage, cost = claude(prompt, self.model, system, tools, self.cwd, schema=schema, log=self.sessions)
         self.calls += 1
         self.cost += cost
         if text.startswith("(error:") or "hit your" in text[:80]:
@@ -209,7 +214,7 @@ def orchestrator_workers(prompt, run):
     """One headless session: lead with Anthropic's cookbook lead prompt, research_subagent subagents."""
     cmd = bc_run.build_cmd("orchestrator_workers", run.model, PROMPTS_DIR)
     env = dict(os.environ, CLAUDE_CODE_SUBAGENT_MODEL=run.model, ANTHROPIC_DEFAULT_HAIKU_MODEL=run.model,
-               ANTHROPIC_SMALL_FAST_MODEL=run.model)
+               ANTHROPIC_SMALL_FAST_MODEL=run.model, **bc_run.FOREGROUND)
     try:
         p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8", cwd=run.cwd,
                            env=env, timeout=3600)
@@ -217,6 +222,10 @@ def orchestrator_workers(prompt, run):
     except Exception as e:  # noqa: BLE001
         d = {"result": f"(error: {e!r})"[:300], "modelUsage": {}}
     text = d.get("result") or ""
+    run.sessions.append({k: d.get(k) for k in ("session_id", "subagent_stats", "num_turns", "terminal_reason", "duration_ms")})
+    problem = "is_error" if d.get("is_error") or not text else bc_run.subagent_problem(d)
+    if problem:
+        text = f"(error: {problem}) {text[:200]}"
     run.calls += 1
     run.cost += d.get("total_cost_usd") or 0
     if text.startswith("(error:") or "hit your" in text[:80]:
@@ -325,12 +334,14 @@ def run_one(arch, q, out_dir, model):
     else:
         raise SystemExit(f"unknown arch {arch}")
     d = {"id": q["id"], "arch": arch, "model": model, "answer": answer, "result": answer, "trace": trace,
-         "calls": run.calls, "failed_calls": run.failed_calls, "cost_usd": run.cost, "modelUsage": run.usage}
+         "calls": run.calls, "failed_calls": run.failed_calls, "cost_usd": run.cost, "modelUsage": run.usage,
+         "sessions": run.sessions}
     if run.failed_calls:  # usage limit or harness error: keep it out of the results, stop the queue
         os.makedirs(out_dir + "_failed", exist_ok=True)
         json.dump(d, open(os.path.join(out_dir + "_failed", os.path.basename(out)), "w", encoding="utf-8"), indent=1)
         raise SystemExit(f"{q['id'][:12]}: {run.failed_calls} failed calls; stopping so nothing invalid is recorded")
-    json.dump(d, open(out, "w", encoding="utf-8"), indent=1)
+    json.dump(d, open(out + ".tmp", "w", encoding="utf-8"), indent=1)
+    os.replace(out + ".tmp", out)
     return q["id"][:12], f"{run.calls} calls"
 
 

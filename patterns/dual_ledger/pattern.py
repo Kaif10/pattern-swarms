@@ -18,6 +18,7 @@ import threading
 
 from swarmbench import BOOL, STR, Tool, enum, obj
 from swarmbench.core import BudgetExceeded
+from swarmbench.llm import ModelCallFailed
 
 # ---- team (names and descriptions from the open-source implementation) -----------------------------
 FILE_SURFER, CODER, TERMINAL = "FileSurfer", "Coder", "ComputerTerminal"
@@ -196,7 +197,7 @@ def _file_surfer(ctx, thread, n):
         def fn(args):
             try:
                 out = tool.fn(args)
-            except BudgetExceeded:
+            except (BudgetExceeded, ModelCallFailed):
                 raise
             except Exception as e:
                 out = f"Error: {type(e).__name__}: {e}"

@@ -20,6 +20,7 @@ import json
 import threading
 
 from swarmbench import ARR, INT, STR, BudgetExceeded, Tool, enum, obj
+from swarmbench.llm import ModelCallFailed
 
 LEAD = "team-lead"
 CONFIG = ".swarm/team/config.json"
@@ -206,7 +207,7 @@ class Team:
             failed = False
             try:
                 note = f"{name} went idle. Final message:\n{m['agent'].send(prompt)}"
-            except BudgetExceeded as e:
+            except (BudgetExceeded, ModelCallFailed) as e:
                 with self.cv:
                     self.error, self.stopping, m["state"] = e, True, "stopped"
                     self.cv.notify_all()

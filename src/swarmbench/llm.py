@@ -20,6 +20,11 @@ PRICES = {
 FALLBACK_MODELS = {"claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
 
 
+class ModelCallFailed(RuntimeError):
+    """A model call produced no usable reply (usage limit, crash, lost connection). The whole run is invalid: no
+    pattern or tool may turn this into something the agents see."""
+
+
 @dataclass
 class Usage:
     input_tokens: int = 0
