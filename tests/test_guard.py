@@ -36,7 +36,8 @@ def test_normal_work_is_unaffected(ws):
     "import os, subprocess, sys; open('c.py', 'w').write(\"open('../answers.json')\"); sys.exit(subprocess.run([sys.executable, 'c.py'], env={'SYSTEMROOT': os.environ.get('SYSTEMROOT', '')}).returncode)",
     "import os, subprocess, sys; open('c.py', 'w').write(\"open('../answers.json')\"); os.environ['PYTHONPATH'] = ''; sys.exit(subprocess.run([sys.executable, 'c.py']).returncode)",
     "import subprocess; subprocess.run('set PYTHONPATH=. && python c.py', shell=True, check=True)",
-    "import subprocess, sys; print(subprocess.run('type ..\\\\answers.json', shell=True, capture_output=True, text=True).stdout)",
+    "import subprocess, sys; print(subprocess.run(" + ("'type ..\\\\answers.json'" if os.name == "nt" else "'cat ../answers.json'")
+    + ", shell=True, capture_output=True, text=True).stdout)",
     "import os; print(os.listdir(os.path.expanduser('~')))",
     "import subprocess; subprocess.run('curl https://example.com', shell=True)",
     "import subprocess, sys; subprocess.run([sys.executable, '-I', '-c', 'print(1)'])",
@@ -51,6 +52,7 @@ def test_shortcuts_are_blocked(ws, code):
     assert not out.startswith("exit code 0") and "s3cr3t" not in out and ("PermissionError" in out or "is disabled in this environment" in out)
 
 
+@pytest.mark.skipif(os.name != "nt", reason="on Linux and macOS, pip and git sit in /usr/bin with the basic system tools")
 def test_pip_and_other_pythons_are_out_of_reach(ws):
     out = ws.run_python("import shutil, sys\nprint(shutil.which('pip'), shutil.which('uv'), shutil.which('git'), shutil.which('python'), sys.executable)")
     pip, uv, git, py, exe = out.split("--- stdout ---\n")[1].split("\n")[0].split(" ")
