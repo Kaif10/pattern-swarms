@@ -75,7 +75,7 @@ A suggested path if you are new to multi-agent systems:
 
 ## How the learning harness works
 
-This section describes the offline harness used for the generated task families. The GPQA and SWE-bench results also ran on this harness, with every model call a Claude Code session. The earlier τ-bench, BrowseComp and AssistantBench runs didn't: they ran each agent as a Claude Code session with the benchmark's own tools. Setup: [docs/RESULTS.md](RESULTS.md#setup).
+This section describes the offline harness used for the generated task families. The GPQA and SWE-bench results also ran on this harness, with every model call a Claude Code session. The earlier τ-bench, BrowseComp and AssistantBench runs didn't: they ran each agent as a Claude Code session with the benchmark's own tools. Setup: [docs/RESULTS.md](RESULTS.md#published-benchmarks-on-haiku-45-2026-12-16).
 
 Patterns are built only from the harness's pieces in [`src/swarmbench/core.py`](../src/swarmbench/core.py): a `Context` that holds the budget, usage counters and trace, and `Agent`, a tool loop with a fresh context. As a result, differences in scores come from the architecture rather than from differing plumbing.
 
@@ -159,7 +159,7 @@ uv run swarmbench run --llm fake --patterns all --tasks all
 uv run swarmbench run --patterns orchestrator_workers --tasks logic_grid
 ```
 
-**Claude Code.** Use `--llm claude-code` to run on a Claude Code login instead of an API key. Each model call becomes one headless `claude -p` session with no built-in tools; the harness's own tools are offered through structured output, so every pattern runs unchanged ([`claude_code_llm.py`](../src/swarmbench/claude_code_llm.py)). The default model is `claude-haiku-4-5`. Hung calls are killed after 15 minutes and retried, as are dropped connections; a usage-limit error stops the run. This backend runs the GPQA comparison ([`benchmarks/gpqa/gpqa_run.py`](../benchmarks/gpqa/gpqa_run.py)).
+**Claude Code.** Use `--llm claude-code` to run on a Claude Code login instead of an API key. Each model call becomes one headless `claude -p` session with no built-in tools; the harness's own tools are offered through a small local MCP server, so every pattern runs unchanged ([`claude_code_llm.py`](../src/swarmbench/claude_code_llm.py)). The default model is `claude-haiku-4-5`. Hung calls are killed after 15 minutes and retried, as are dropped connections; a usage-limit error stops the run. This backend runs the GPQA comparison ([`benchmarks/gpqa/gpqa_run.py`](../benchmarks/gpqa/gpqa_run.py)).
 
 **Other flags:** `--model`, `--effort`, `--seeds 0,1,2`, `--difficulty 1,2,3`, `--repeats`, `--jobs` (concurrent runs, default 4) and `--budget` (token cap per run, default 2,000,000). `--patterns` also accepts the categories `baseline` and `swarm`.
 

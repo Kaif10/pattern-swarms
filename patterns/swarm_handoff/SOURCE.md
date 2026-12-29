@@ -61,7 +61,8 @@ Sources loaded as raw pages (curl, HTML converted to text and read in full): Swa
 
 ## 7. Published-benchmark runs (2026-12-16)
 
-The benchmark runs in [docs/RESULTS.md](../../docs/RESULTS.md) don't use the offline harness. Two of the deviations above don't apply to them:
+The benchmark runs in [docs/RESULTS.md](../../docs/RESULTS.md) don't use the offline harness. Two of the deviations above don't apply to them. One does that the offline harness doesn't have: agents share the messages of the conversation, but not the tool calls and results of the agent before them, while OpenAI's library passes on the whole history. The triage agent's customer details are not passed on either.
+
 
 - **τ-bench retail:** this is the canonical triage shape, adapted from Swarm's airline example (`examples/airline/configs/agents.py`). The triage and router agents hold transfer functions only. Each specialist holds only its own store tools and its own section of τ-bench's retail policy, and tool access is enforced. See `benchmarks/tau_bench/tau_role.py`. This replaces deviations 1 and 2.
 - **BrowseComp and AssistantBench:** these use the research-agent example. Only the Research agent has tools (web search, fetch and code); the Planning and Report-writing agents have none. See `swarm_research` in `benchmarks/assistantbench/ab_run.py`.

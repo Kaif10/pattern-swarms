@@ -33,11 +33,14 @@ from statistics import mean
 
 BASELINE = "single_agent"
 DROP_STATUS = {"session_cap_reached"}
-# (task, benchmark, results file, family); AssistantBench uses the scores with equalised answer formats
+# (task, benchmark, results file, family); AssistantBench uses the scores with equalised answer formats. Runs made on
+# different versions of the harness are separate entries, so every design is next to the single agent it ran with.
 SUMMARY = [
+    ("Fix GitHub bugs", "SWE-bench Verified", "grid-swebench-haiku45-2026-12-29.json", "swebench_verified"),
     ("Fix GitHub bugs", "SWE-bench Verified", "grid-swebench-haiku45-2026-12-26.json", "swebench_verified"),
     ("Science questions", "GPQA Diamond", "grid-gpqa-haiku45-2026-12-23.json", "gpqa_diamond"),
     ("Hard web search", "BrowseComp", "grid-haiku45-2026-12-16.json", "browsecomp"),
+    ("Web research", "AssistantBench", "grid-ab-extracted-haiku45-2026-12-29.json", "assistantbench"),
     ("Web research", "AssistantBench", "grid-ab-extracted-haiku45-2026-12-23.json", "assistantbench"),
     ("Customer service", "τ-bench retail", "grid-haiku45-2026-12-16.json", "tau_retail"),
 ]

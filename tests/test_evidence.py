@@ -12,13 +12,24 @@ def _resolved(setup, task):
     return json.loads((EVIDENCE / setup / "reports" / f"{task}.json").read_text(encoding="utf-8"))[task]["resolved"]
 
 
+EMPTY = {("single_agent_rerun", "matplotlib__matplotlib-22865")}  # ran out of turns; the official harness doesn't test it
+
+
+def _rows():
+    for name, folder, n in (("2026-12-26", "single_agent", 80), ("2026-12-29", "single_agent_rerun", 60)):
+        rows = json.loads((ROOT / f"docs/results/grid-swebench-haiku45-{name}.json").read_text(encoding="utf-8"))["results"]
+        assert len(rows) == n
+        for r in rows:
+            yield (folder if r["pattern"] == "single_agent" else r["pattern"]), r
+
+
 def test_published_scores_match_the_evidence():
-    grid = json.loads((ROOT / "docs/results/grid-swebench-haiku45-2026-12-26.json").read_text(encoding="utf-8"))
-    rows = grid["results"]
-    assert len(rows) == 120
-    for r in rows:
+    for setup, r in _rows():
         task = r["instance"].removeprefix("swebench_verified-")
-        assert float(_resolved(r["pattern"], task)) == r["score"], (r["pattern"], task)
+        if (setup, task) in EMPTY:
+            assert r["score"] == 0
+        else:
+            assert float(_resolved(setup, task)) == r["score"], (setup, task)
         assert _resolved("gold", task) is True
 
 
@@ -26,8 +37,10 @@ def test_every_scored_task_has_its_patch():
     for setup in (d for d in EVIDENCE.iterdir() if d.is_dir() and d.name != "gold"):
         lines = (setup / "predictions.jsonl").read_text(encoding="utf-8").splitlines()
         patches = {p["instance_id"]: p["model_patch"] for p in map(json.loads, filter(None, lines))}
-        assert set(patches) == {f.stem for f in (setup / "reports").glob("*.json")}
-        assert len(patches) == 20 and all(patches.values())
+        empty = {t for t, p in patches.items() if not p.strip()}
+        assert {(setup.name, t) for t in empty} <= EMPTY
+        assert set(patches) - empty == {f.stem for f in (setup / "reports").glob("*.json")}
+        assert len(patches) == 20
 
 
 def test_the_published_claims_match_the_logs():

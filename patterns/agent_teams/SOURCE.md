@@ -37,7 +37,7 @@ automatically with its final answer.
 | Direct messages, one recipient each | "send a message to one specific teammate by name. To reach everyone, send one message per recipient." | `send_message(to, text)`, no broadcast; any member can message any other or the lead |
 | Automatic delivery | "when teammates send messages, they're delivered automatically to recipients." ; changelog.md: "a busy teammate or lead reads a message when its turn ends". | mail waits until the recipient's turn ends, then starts its next turn; an idle recipient is woken at once |
 | Waking an idle teammate | "When Claude messages an in-process teammate that is no longer running, Claude Code brings it back in the same session, restores any conversation saved for it, and gives it the message as its next prompt." | idle teammate thread waits; a message resumes the same conversation with `send(mail)` |
-| Messages are marked as from another agent | "Claude Code tells the receiving agent the message came from another Claude session, not from you." | mail is shown as "Message from X (another agent on the team)" |
+| Messages are marked as from another agent | "Claude Code tells the receiving agent the message came from another Claude session, not from you." | mail is shown as "Message from X (another agent on the team)". (The quoted sentence was no longer on the docs page when rechecked on 2026-12-28.) |
 | Idle notifications to the lead | "when a teammate finishes and stops, it automatically notifies the lead and includes its final answer in the notification. A teammate whose turn ends on an API error notifies the lead that it failed and includes the error text." | on turn end the lead's inbox gets "X went idle. Final message: ..."; on an exception, "X failed: <error>" |
 | Lead woken by notifications | cross-session-messaging.md: "If the asking session is idle, Claude Code starts a new turn with the notice." (about idle notices between sessions) | when the lead has ended its turn, each batch of mail/notifications starts a new lead turn |
 | Lead synthesizes | "Claude populates a shared task list ..., spawns teammates for each perspective, has them explore the problem, and synthesizes findings when finished." | lead prompt; final lead turn (see adapter) |
@@ -99,7 +99,7 @@ The docs report no benchmark results. Stated costs and limits (https://code.clau
 - "Task status can lag: teammates sometimes fail to mark tasks as completed, which blocks dependent tasks."
 - "The lead can stop early too, deciding the team is finished before all tasks are actually complete."
 - "Sometimes the lead starts implementing tasks itself instead of waiting for teammates."
-- "Teammates may stop after encountering errors instead of recovering."
+- "Teammates may stop after encountering errors instead of recovering." (No longer on the docs page when rechecked on 2026-12-28.)
 - "Two teammates editing the same file leads to overwrites."
 - "No nested teams: teammates cannot spawn their own teammates." ; "Lead is fixed" ; "One team per session".
 - costs.md (https://code.claude.com/docs/en/costs): "Agent teams use approximately 7x more tokens than standard

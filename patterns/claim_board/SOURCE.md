@@ -29,7 +29,7 @@ Carlini ran 16 Claude instances ("agent teams") on one shared codebase with no h
 
 | parameter | value used | from source, or "our choice" and why |
 |---|---|---|
-| agents | 4 | Source: "I tasked 16 agents". Scaled down so 4 parallel loops fit one run's 2M-token budget (harness `max_parallel` is 6). |
+| agents | 4 | Source: "I tasked 16 agents". Scaled down so 4 parallel loops fit one run's 2M-token budget (harness `max_parallel` is 6). In the published SWE-bench runs at most 2 ran at the same moment (`max_parallel` 2, to fit one laptop). |
 | sessions per agent | 3 | Our choice. The source loop "runs forever" (nearly 2,000 sessions in total). Three sessions show the restart-with-fresh-context mechanism and keep the run bounded. |
 | operator stop | at 70% of the run's token budget: no new sessions start, and running sessions end after their current tool call | Our choice. It stands in for the human who stops the loop, and leaves budget for the final adapter step. |
 | turns per session | harness default (`max_turns` 40) | Not specified by the source; harness setting. |

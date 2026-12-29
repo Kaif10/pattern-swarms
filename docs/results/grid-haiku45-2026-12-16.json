@@ -36,19 +36,9 @@
    "pattern": "single_agent",
    "config": "",
    "n": 50,
-   "score_sum": 15.0,
-   "mean": 0.3,
+   "score_sum": 14.0,
+   "mean": 0.28,
    "solver_cost_usd": 34.89,
-   "audit": "clean"
-  },
-  {
-   "benchmark": "browsecomp",
-   "pattern": "orchestrator_workers",
-   "config": "",
-   "n": 50,
-   "score_sum": 17.0,
-   "mean": 0.34,
-   "solver_cost_usd": 113.69,
    "audit": "clean"
   },
   {
@@ -56,8 +46,8 @@
    "pattern": "swarm_handoff",
    "config": "",
    "n": 50,
-   "score_sum": 19.0,
-   "mean": 0.38,
+   "score_sum": 18.0,
+   "mean": 0.36,
    "solver_cost_usd": 50.28,
    "audit": "clean"
   },
@@ -66,8 +56,8 @@
    "pattern": "dual_ledger",
    "config": "first 20 of the 50 sampled questions",
    "n": 20,
-   "score_sum": 11.0,
-   "mean": 0.55,
+   "score_sum": 10.0,
+   "mean": 0.5,
    "solver_cost_usd": 109.83,
    "audit": "clean"
   },
@@ -76,19 +66,9 @@
    "pattern": "single_agent",
    "config": "",
    "n": 33,
-   "score_sum": 7.253,
-   "mean": 0.22,
+   "score_sum": 6.877,
+   "mean": 0.208,
    "solver_cost_usd": 9.64,
-   "audit": "clean"
-  },
-  {
-   "benchmark": "assistantbench",
-   "pattern": "orchestrator_workers",
-   "config": "",
-   "n": 33,
-   "score_sum": 11.719,
-   "mean": 0.355,
-   "solver_cost_usd": 20.32,
    "audit": "clean"
   },
   {
@@ -96,8 +76,8 @@
    "pattern": "swarm_handoff",
    "config": "",
    "n": 33,
-   "score_sum": 12.162,
-   "mean": 0.369,
+   "score_sum": 10.832,
+   "mean": 0.328,
    "solver_cost_usd": 17.25,
    "audit": "clean"
   },
@@ -106,9 +86,9 @@
    "pattern": "dual_ledger",
    "config": "",
    "n": 33,
-   "score_sum": 12.647,
-   "mean": 0.383,
-   "solver_cost_usd": 43.47,
+   "score_sum": 11.247,
+   "mean": 0.341,
+   "solver_cost_usd": 43.75,
    "audit": "clean"
   }
  ],
@@ -597,8 +577,10 @@
    "pattern": "single_agent",
    "family": "browsecomp",
    "instance": "browsecomp-bc00",
-   "score": 1.0,
-   "cost_usd": 0.3329
+   "score": 0.0,
+   "cost_usd": 0.3329,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -944,361 +926,13 @@
    "cost_usd": 0.2271
   },
   {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc00",
-   "score": 1.0,
-   "cost_usd": 2.0828
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc01",
-   "score": 1.0,
-   "cost_usd": 1.2521
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc02",
-   "score": 0.0,
-   "cost_usd": 2.4734
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc03",
-   "score": 1.0,
-   "cost_usd": 1.9
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc04",
-   "score": 1.0,
-   "cost_usd": 3.2138
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc05",
-   "score": 0.0,
-   "cost_usd": 0.8398
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc06",
-   "score": 0.0,
-   "cost_usd": 0.7324
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc07",
-   "score": 0.0,
-   "cost_usd": 1.6913
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc08",
-   "score": 1.0,
-   "cost_usd": 1.5025
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc09",
-   "score": 0.0,
-   "cost_usd": 3.5854
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc10",
-   "score": 0.0,
-   "cost_usd": 0.4583
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc11",
-   "score": 1.0,
-   "cost_usd": 1.282
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc12",
-   "score": 0.0,
-   "cost_usd": 1.4625
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc13",
-   "score": 0.0,
-   "cost_usd": 3.3331
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc14",
-   "score": 0.0,
-   "cost_usd": 4.6974
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc15",
-   "score": 0.0,
-   "cost_usd": 1.0753
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc16",
-   "score": 0.0,
-   "cost_usd": 5.1159
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc17",
-   "score": 0.0,
-   "cost_usd": 0.3257
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc18",
-   "score": 0.0,
-   "cost_usd": 2.8988
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc19",
-   "score": 0.0,
-   "cost_usd": 1.5046
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc20",
-   "score": 1.0,
-   "cost_usd": 0.8431
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc21",
-   "score": 0.0,
-   "cost_usd": 1.1491
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc22",
-   "score": 0.0,
-   "cost_usd": 1.8895
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc23",
-   "score": 0.0,
-   "cost_usd": 2.388
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc24",
-   "score": 0.0,
-   "cost_usd": 9.4308
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc25",
-   "score": 0.0,
-   "cost_usd": 9.5145
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc26",
-   "score": 1.0,
-   "cost_usd": 0.2207
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc27",
-   "score": 0.0,
-   "cost_usd": 3.6117
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc28",
-   "score": 1.0,
-   "cost_usd": 1.8596
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc29",
-   "score": 1.0,
-   "cost_usd": 0.7414
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc30",
-   "score": 1.0,
-   "cost_usd": 2.358
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc31",
-   "score": 0.0,
-   "cost_usd": 2.6932
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc32",
-   "score": 0.0,
-   "cost_usd": 0.153
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc33",
-   "score": 0.0,
-   "cost_usd": 0.7584
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc34",
-   "score": 1.0,
-   "cost_usd": 0.2427
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc35",
-   "score": 0.0,
-   "cost_usd": 1.5232
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc36",
-   "score": 1.0,
-   "cost_usd": 0.8586
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc37",
-   "score": 1.0,
-   "cost_usd": 8.0984
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc38",
-   "score": 0.0,
-   "cost_usd": 1.1035
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc39",
-   "score": 0.0,
-   "cost_usd": 6.8659
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc40",
-   "score": 1.0,
-   "cost_usd": 0.4427
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc41",
-   "score": 0.0,
-   "cost_usd": 4.5368
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc42",
-   "score": 0.0,
-   "cost_usd": 0.2494
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc43",
-   "score": 0.0,
-   "cost_usd": 0.5803
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc44",
-   "score": 0.0,
-   "cost_usd": 2.764
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc45",
-   "score": 0.0,
-   "cost_usd": 2.005
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc46",
-   "score": 1.0,
-   "cost_usd": 0.2827
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc47",
-   "score": 0.0,
-   "cost_usd": 3.0117
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc48",
-   "score": 0.0,
-   "cost_usd": 0.9439
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "browsecomp",
-   "instance": "browsecomp-bc49",
-   "score": 1.0,
-   "cost_usd": 1.1476
-  },
-  {
    "pattern": "swarm_handoff",
    "family": "browsecomp",
    "instance": "browsecomp-bc00",
-   "score": 1.0,
-   "cost_usd": 0.4511
+   "score": 0.0,
+   "cost_usd": 0.4511,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
   },
   {
    "pattern": "swarm_handoff",
@@ -1647,8 +1281,10 @@
    "pattern": "dual_ledger",
    "family": "browsecomp",
    "instance": "browsecomp-bc00",
-   "score": 1.0,
-   "cost_usd": 0.5488
+   "score": 0.0,
+   "cost_usd": 0.5488,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
   },
   {
    "pattern": "dual_ledger",
@@ -1846,7 +1482,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
    "score": 0.0,
-   "cost_usd": 0.1649
+   "cost_usd": 0.1649,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -1950,8 +1588,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
-   "score": 0.019,
-   "cost_usd": 0.4065
+   "score": 0.0,
+   "cost_usd": 0.4065,
+   "original_score": 0.019,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -1971,8 +1611,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
-   "score": 0.3333,
-   "cost_usd": 0.4394
+   "score": 0.0,
+   "cost_usd": 0.4394,
+   "original_score": 0.3333,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -2006,8 +1648,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.0233,
-   "cost_usd": 0.3525
+   "score": 0.0,
+   "cost_usd": 0.3525,
+   "original_score": 0.0233,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -2015,237 +1659,6 @@
    "instance": "assistantbench-dev-fb9ba3ab6a13d0adc677f993e90d54914a5cdf211305a1bba6bf16ec4ccb9b7c",
    "score": 1.0,
    "cost_usd": 0.0389
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-0ec4371851b96837b0a81b3dd3df401415061bb532fbafeb4609f3337c358508",
-   "score": 0.0,
-   "cost_usd": 0.6982
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-291b53e665b4dd4365cde995042db4a6f6fecef3fe3a6f4482f23d61bd673918",
-   "score": 0.0,
-   "cost_usd": 0.5972
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-2aa5dd83fbcd0dce9a3dd4592106e5b5edf738008d932e357d477bba80e59ccf",
-   "score": 0.0,
-   "cost_usd": 0.6455
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-2ddae3b7a208e3c25f14d82d7a1faaaa1832fbf950b4dac345e755c4c361f294",
-   "score": 0.0,
-   "cost_usd": 0.2473
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-3af8028c2a59e28ca88baff0e6d91f2a9f170c5ef91003f1c8406755a2760ad4",
-   "score": 0.1633,
-   "cost_usd": 0.9188
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-4dbedc5e1a0205e14b7ff3ba89bce3060dab15d0ada3b7e1351a6f2aa8287aec",
-   "score": 0.0,
-   "cost_usd": 0.4534
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-4e615af6f0348597b4133cc1ec5418bb3f35328e3d95e23a275027cee97b5e09",
-   "score": 1.0,
-   "cost_usd": 0.6039
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5",
-   "score": 1.0,
-   "cost_usd": 1.0845
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
-   "score": 0.0,
-   "cost_usd": 0.6586
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-55f4258484c5b398956133128a50462a767da211f8f72aa5ac5bbffb9bcbba1a",
-   "score": 0.0,
-   "cost_usd": 0.5381
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-57d9dc6935e8a40b02e7f8ec81768fe70e68a0c05f6866927c9fda38db38a486",
-   "score": 0.9893,
-   "cost_usd": 0.1064
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-6b06d186921b8b390c65aebd0d16f09f60a47d2f1288ebe36953f734e84c0a3c",
-   "score": 0.9573,
-   "cost_usd": 0.8667
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8",
-   "score": 0.3529,
-   "cost_usd": 0.2921
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-6f224e7730ed027cbac73aebb1aea7f954053082041b02b19f4ff126a0a8a208",
-   "score": 0.8,
-   "cost_usd": 0.2161
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607",
-   "score": 0.0,
-   "cost_usd": 1.3752
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab",
-   "score": 0.0,
-   "cost_usd": 0.5581
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-8ad84bd6fe38481ba49e7ad1f6fbd43219a999074e5c6fc940003281f55ec65b",
-   "score": 0.0,
-   "cost_usd": 0.5723
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-8fa42360185068216f2919935148d4e1ad28ddc18da0abd0f4bb0b6b6f84b127",
-   "score": 1.0,
-   "cost_usd": 0.5093
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
-   "score": 0.0,
-   "cost_usd": 0.1927
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-99da66d8af02491f98b98c56b26c709e773b5a2ad945fb280375951ba600de09",
-   "score": 0.0,
-   "cost_usd": 0.1378
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-9baaa267c95f9d8b75741ee9169c50563d297cfa592c20deaffd30dbc5984c74",
-   "score": 0.7418,
-   "cost_usd": 0.998
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-9bdca8677af1e25cb7b0c7992dc62670c3e58e4afcd5ae60bcaa2483556bba00",
-   "score": 0.0,
-   "cost_usd": 1.4235
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-9e31099fffa6a3891c94934fd4fc2f3f522d51c1904ff3561f3a10e4bf245821",
-   "score": 0.5,
-   "cost_usd": 0.4927
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
-   "score": 0.075,
-   "cost_usd": 0.7449
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-b36ef2d8f2643b80e74a44ce3403f674ecb2aed7fd36afeaa289061a59feef92",
-   "score": 0.0,
-   "cost_usd": 0.9253
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-c7afe00869f98cf363fd83677ac41757ed5e57f03eacc3d1304feb0a92084bd1",
-   "score": 0.5714,
-   "cost_usd": 0.6882
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
-   "score": 0.3333,
-   "cost_usd": 0.3657
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-ccec2229ced20a4b0cb4897e3a99120a3017ea030903e01c9bda6b13d40b0b14",
-   "score": 1.0,
-   "cost_usd": 0.5392
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-e2dc3a6b10b762e8aba7fa4d4e70f757f6d04dcbc8b56c48fc53fd9928d31d07",
-   "score": 0.5945,
-   "cost_usd": 0.4754
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
-   "score": 0.6405,
-   "cost_usd": 1.2455
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-efc0f3a47e9ed2ecdbcc037c2093865fe6e39f4d413a5d1ccdc7357160a4606b",
-   "score": 0.0,
-   "cost_usd": 0.5719
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.0,
-   "cost_usd": 0.4975
-  },
-  {
-   "pattern": "orchestrator_workers",
-   "family": "assistantbench",
-   "instance": "assistantbench-dev-fb9ba3ab6a13d0adc677f993e90d54914a5cdf211305a1bba6bf16ec4ccb9b7c",
-   "score": 1.0,
-   "cost_usd": 0.084
   },
   {
    "pattern": "swarm_handoff",
@@ -2458,8 +1871,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
-   "score": 0.8306,
-   "cost_usd": 0.3359
+   "score": 0.0,
+   "cost_usd": 0.3359,
+   "original_score": 0.8306,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "swarm_handoff",
@@ -2472,8 +1887,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.5,
-   "cost_usd": 0.4431
+   "score": 0.0,
+   "cost_usd": 0.4431,
+   "original_score": 0.5,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "swarm_handoff",
@@ -2535,15 +1952,19 @@
    "pattern": "dual_ledger",
    "family": "assistantbench",
    "instance": "assistantbench-dev-52f7224e9c79431e7926afe317782711a0028750693e7456cde22ef6f4bd8bd5",
-   "score": 1.0,
-   "cost_usd": 1.1321
+   "score": 0.0,
+   "cost_usd": 1.1321,
+   "original_score": 1.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "dual_ledger",
    "family": "assistantbench",
    "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
    "score": 0.0,
-   "cost_usd": 1.2651
+   "cost_usd": 1.2651,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "dual_ledger",
@@ -2592,7 +2013,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-797f7a5b65ca28b7e7156e7db1e9f117bd4a021de0cd512bfdbb0be897d89eab",
    "score": 0.0,
-   "cost_usd": 1.1891
+   "cost_usd": 1.1891,
+   "original_score": 0.0,
+   "contaminated": "the AssistantBench dataset page appeared in the search results"
   },
   {
    "pattern": "dual_ledger",
@@ -2703,8 +2126,10 @@
    "pattern": "dual_ledger",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.4,
-   "cost_usd": 1.6995
+   "score": 0.0,
+   "cost_usd": 1.9855,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "dual_ledger",

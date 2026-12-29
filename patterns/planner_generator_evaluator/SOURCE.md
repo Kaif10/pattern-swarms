@@ -46,7 +46,7 @@ The sprint contract was defined per sprint ("Before each sprint, the generator a
 | Early stop | when every criterion is at or above the threshold | Our reading of "if any one fell below it, the sprint failed and the generator got detailed feedback": a round that passes needs no more feedback |
 | Score scale | 1-10 per criterion | Our choice. The source mentions scores and "detailed score breakdowns" but gives no scale |
 | Threshold | 7/10 for every criterion | Our choice. The source says "Each criterion had a hard threshold" but gives no values |
-| Criteria | product depth, functionality | From source (two of the four). Our one-line definitions paraphrase the source's purpose for them: catching stubbed or "display-only" features, and bugs found by actually using the work |
+| Criteria | product depth, functionality | (In the published SWE-bench runs, a grade spelled `product_depth` was wrongly read as missing; see docs/RESULTS.md. Fixed on 2026-12-29.) From source (two of the four). Our one-line definitions paraphrase the source's purpose for them: catching stubbed or "display-only" features, and bugs found by actually using the work |
 | Planner tools | list_files, read_file | Our choice, so the planner can see the task's input files. The source gave its planner a frontend design skill |
 | Evaluator tools | list_files, read_file, run_python | Our choice, as the closest task-general stand-in for Playwright. write_file is withheld because the evaluator only reports |
 | Generator tools | all four standard tools | Harness standard |

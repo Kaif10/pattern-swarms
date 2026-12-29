@@ -6,8 +6,8 @@
    "pattern": "single_agent",
    "config": "",
    "n": 33,
-   "score_sum": 7.253,
-   "mean": 0.22,
+   "score_sum": 6.877,
+   "mean": 0.208,
    "solver_cost_usd": 9.64,
    "audit": "clean"
   },
@@ -16,8 +16,8 @@
    "pattern": "single_agent_research_prompt",
    "config": "",
    "n": 33,
-   "score_sum": 4.656,
-   "mean": 0.141,
+   "score_sum": 4.631,
+   "mean": 0.14,
    "solver_cost_usd": 15.29,
    "audit": "clean"
   },
@@ -26,8 +26,8 @@
    "pattern": "swarm_handoff",
    "config": "",
    "n": 33,
-   "score_sum": 12.162,
-   "mean": 0.369,
+   "score_sum": 10.832,
+   "mean": 0.328,
    "solver_cost_usd": 17.25,
    "audit": "clean"
   }
@@ -96,7 +96,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-557e78eceec08ca8b0da5f9fdaca6e1c7ec6140a8ce600983ee716327dab005e",
    "score": 0.0,
-   "cost_usd": 0.1649
+   "cost_usd": 0.1649,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -200,8 +202,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-a9074997e698f912b9e751779ea19c1e92fa148404e90e0ae997acea3f9559b0",
-   "score": 0.019,
-   "cost_usd": 0.4065
+   "score": 0.0,
+   "cost_usd": 0.4065,
+   "original_score": 0.019,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -221,8 +225,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-cca4776df3c73e7f9430a2e624aafad056b14322a0b7ca6c0c22b7e7f3f0890a",
-   "score": 0.3333,
-   "cost_usd": 0.4394
+   "score": 0.0,
+   "cost_usd": 0.4394,
+   "original_score": 0.3333,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -256,8 +262,10 @@
    "pattern": "single_agent",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.0233,
-   "cost_usd": 0.3525
+   "score": 0.0,
+   "cost_usd": 0.3525,
+   "original_score": 0.0233,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent",
@@ -355,7 +363,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-6e3be83d1949fa52cba03fb1ce4b5b3bf7e37a83fd7d67694b10b2e439d90cf8",
    "score": 0.0,
-   "cost_usd": 0.6784
+   "cost_usd": 0.6784,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent_research_prompt",
@@ -369,7 +379,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-748899d9d70c09beb3bd48ac8a3658bdcfd2f9114fe6dc4c4b8d2f9541ef4607",
    "score": 0.0,
-   "cost_usd": 0.4177
+   "cost_usd": 0.4177,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent_research_prompt",
@@ -397,7 +409,9 @@
    "family": "assistantbench",
    "instance": "assistantbench-dev-929b45f34805280d77c61d1e093e3d4e551d77ddb6ecd73552b12b1af286388d",
    "score": 0.0,
-   "cost_usd": 0.4963
+   "cost_usd": 0.4963,
+   "original_score": 0.0,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent_research_prompt",
@@ -487,8 +501,10 @@
    "pattern": "single_agent_research_prompt",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.0253,
-   "cost_usd": 0.6099
+   "score": 0.0,
+   "cost_usd": 0.6099,
+   "original_score": 0.0253,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "single_agent_research_prompt",
@@ -708,8 +724,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-e6bc98089608217e45b6956a46518fe3cce64a799b3ac43c6974c449ae14c408",
-   "score": 0.8306,
-   "cost_usd": 0.3359
+   "score": 0.0,
+   "cost_usd": 0.3359,
+   "original_score": 0.8306,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "swarm_handoff",
@@ -722,8 +740,10 @@
    "pattern": "swarm_handoff",
    "family": "assistantbench",
    "instance": "assistantbench-dev-f88066d274e265edd6cd9d61cd80a41accb3a14baf2297652fdd05cdf716d455",
-   "score": 0.5,
-   "cost_usd": 0.4431
+   "score": 0.0,
+   "cost_usd": 0.4431,
+   "original_score": 0.5,
+   "contaminated": "a Hugging Face dataset that reprints this question with its answer (Kevin355/Who_and_When) appeared in the search results"
   },
   {
    "pattern": "swarm_handoff",

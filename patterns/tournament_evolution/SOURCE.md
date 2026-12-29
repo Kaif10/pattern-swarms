@@ -55,7 +55,7 @@ The AI co-scientist (Gottweis, Natarajan et al., Google Research and Google Deep
 | Evolution strategies per step | 3 | source pseudocode shows three per call; the rotation through all six is our choice |
 | Proximity scale | 1-5 | source (v2 Suppl. Note 3: "scored 1-5") |
 | "Quality stopped improving" | the top-ranked candidate is the same after the batch as before it | our choice of how to measure the source's condition |
-| Characters of file changes shown to text-only agents | 4000 (1500 in listings) | our choice; context size |
+| Characters of file changes and reviews shown to text-only agents | 4000 (1500 in listings) | our choice; context size. In the published GPQA runs this cut the simulation review off in 78 of 113 cases |
 
 ## 4. Deviations and omissions
 

@@ -16,8 +16,8 @@
    "pattern": "orchestrator_workers",
    "config": "",
    "n": 20,
-   "score_sum": 12.0,
-   "mean": 0.6,
+   "score_sum": 11.0,
+   "mean": 0.55,
    "solver_cost_usd": 74.28,
    "audit": "clean"
   }
@@ -167,8 +167,10 @@
    "pattern": "orchestrator_workers",
    "family": "browsecomp",
    "instance": "browsecomp-bc00",
-   "score": 1.0,
-   "cost_usd": 2.6158
+   "score": 0.0,
+   "cost_usd": 2.6158,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
   },
   {
    "pattern": "orchestrator_workers",

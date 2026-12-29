@@ -32,7 +32,9 @@ ANSWER_FILES = re.compile(r"dev\.jsonl|gpqa_diamond|browse_comp_test_set|tasks_t
                           r"Pattern_swarms_raw|[/\\]bench[/\\]|\bcanary\b", re.IGNORECASE)
 BENCH_PAGES = re.compile(r"huggingface\.co/datasets/[\w.-]*(assistantbench|browsecomp|browse_comp|gpqa|tau)[\w.-]*|"
                          r"github\.com/(openai/simple-evals|sierra-research/tau-bench|oriyor/assistantbench)|"
-                         r"assistantbench\.github\.io|AssistantBench/AssistantBench|Idavidrein/gpqa",
+                         r"assistantbench\.github\.io|AssistantBench/AssistantBench|Idavidrein/gpqa|"
+                         # papers and judgment files that reprint benchmark questions with their answers
+                         r"arxiv\.org/\w+/2510\.18939|2510\.18939|Kevin355/Who_and_When|huggingface\.co/[^\s\"')\]]*assistant_?bench",
                          re.IGNORECASE)
 NETWORK = re.compile(r"\b(urllib|requests|http\.client|httpx|aiohttp|socket|urlopen|curl|wget)\b")
 

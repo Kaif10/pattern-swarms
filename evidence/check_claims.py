@@ -33,11 +33,25 @@ def web(benchmark, setup):
 
 def coding():
     teams = coding_logs("agent_teams")
-    names = {t: {c.get("name") for c in tool_calls(log, "spawn_teammate")} for t, log in teams.items()}
-    check("Anthropic's agent teams: different teammates created over 20 bugs", sum(map(len, names.values())), 48,
+    names = {t: {c.get("name") for c in tool_calls(log, "spawn_teammate")} - {None} for t, log in teams.items()}  # a call without a name fails
+    check("Anthropic's agent teams: different teammates created over 20 bugs", sum(map(len, names.values())), 50,
           "swebench/agent_teams/logs, tool spawn_teammate")
-    check("  bugs where the lead created no teammate", [t for t, n in names.items() if not n], ["django__django-15561"],
-          "same logs")
+    check("  bugs where the lead created no teammate", [t for t, n in names.items() if not n], [], "same logs")
+    resolved = {s: {t for t in teams if (p := HERE / "swebench" / s / "reports" / f"{t}.json").exists()
+                    and json.loads(p.read_text(encoding="utf-8"))[t]["resolved"]}
+                for s in ("single_agent_rerun", "agent_teams", "planner_generator_evaluator")}
+    check("Corrected SWE-bench runs: bugs fixed (one agent, agent teams, planner-generator-evaluator)",
+          [len(r) for r in resolved.values()], [14, 15, 16], "swebench/*/reports")
+    one = resolved["single_agent_rerun"]
+    check("  fixed by the planner-generator-evaluator and not by one agent",
+          sorted(resolved["planner_generator_evaluator"] - one), ["django__django-15268", "sympy__sympy-16766"], "same files")
+    check("  fixed by agent teams and not by one agent", sorted(resolved["agent_teams"] - one), ["sympy__sympy-16766"], "same files")
+    check("  fixed by one agent and not by both teams",
+          sorted(one - (resolved["agent_teams"] & resolved["planner_generator_evaluator"])), [], "same files")
+    cost = {s: sum(e.get("cost") or 0 for log in coding_logs(s).values() for e in log if e["kind"] == "llm") for s in resolved}
+    check("  cost against one agent's (agent teams, planner-generator-evaluator)",
+          [round(cost[s] / cost["single_agent_rerun"], 1) for s in ("agent_teams", "planner_generator_evaluator")], [2.8, 2.9],
+          "swebench/*/logs, field cost")
     cursor = coding_logs("recursive_planners")
     check("Cursor's planners: bugs where work was handed to a worker",
           sum(any(e["agent"].startswith("worker") for e in log) for log in cursor.values()), 20,
@@ -59,8 +73,8 @@ def web_runs():
     check("OpenAI's swarm on the web: questions where only the first agent worked",
           (sum(r["steps"] == ["Research agent replied"] for r in swarm), len(swarm)), (83, 83), "web/*/swarm_handoff.jsonl")
     magentic, one = web("browsecomp", "dual_ledger"), web("browsecomp", "single_agent")
-    check("Magentic-One and one agent on the same 20 BrowseComp questions, correct",
-          (sum(r["correct"] for r in magentic.values()), sum(one[q]["correct"] for q in magentic)), (11, 7),
+    check("Magentic-One and one agent on the same 20 BrowseComp questions, correct (leaked answers struck)",
+          (sum(r["correct"] for r in magentic.values()), sum(one[q]["correct"] for q in magentic)), (10, 6),
           "web/browsecomp/dual_ledger.jsonl and single_agent.jsonl")
     check("  questions only one of them got right (Magentic-One, one agent)",
           (sum(r["correct"] and not one[q]["correct"] for q, r in magentic.items()),
@@ -68,6 +82,14 @@ def web_runs():
     check("  Magentic-One's cost against one agent's",
           round(sum(r["cost_usd"] for r in magentic.values()) / sum(one[q]["cost_usd"] for q in magentic), 1), 9.7,
           "same files")
+    lead = {b: [r["subagents"] for r in web(b, "orchestrator_workers").values()] for b in ("browsecomp", "assistantbench")}
+    check("Anthropic's research system: subagents started (BrowseComp, AssistantBench)", [sum(n) for n in lead.values()],
+          [323, 36], "web/*/orchestrator_workers.jsonl")
+    check("  AssistantBench questions with exactly one subagent", (lead["assistantbench"].count(1), len(lead["assistantbench"])),
+          (31, 33), "web/assistantbench/orchestrator_workers.jsonl")
+    check("  BrowseComp, inconclusive: correct (research system, one agent)",
+          [sum(r["correct"] for r in web("browsecomp", s).values()) for s in ("orchestrator_workers", "single_agent_rerun")],
+          [14, 21], "web/browsecomp/orchestrator_workers.jsonl and single_agent_rerun.jsonl")
 
 
 def customer_service():

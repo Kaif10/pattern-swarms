@@ -1,0 +1,517 @@
+{
+ "run": "SWE-bench Verified rerun, 28-29 Dec 2026 (20 tasks, random.Random(0) sample): every agent Haiku 4.5 (claude-haiku-4-5) via claude -p on the repo's harness with real tools (commit c4ab595); official swebench 5.0.2 scoring in Docker",
+ "summary": [
+  {
+   "benchmark": "swebench_verified",
+   "pattern": "single_agent",
+   "config": "One agent, four workspace tools",
+   "n": 20,
+   "score_sum": 14.0,
+   "mean": 0.7,
+   "solver_cost_usd": 32.55,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "swebench_verified",
+   "pattern": "agent_teams",
+   "config": "Anthropic: Claude Code agent teams",
+   "n": 20,
+   "score_sum": 15.0,
+   "mean": 0.75,
+   "solver_cost_usd": 90.79,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "swebench_verified",
+   "pattern": "planner_generator_evaluator",
+   "config": "Anthropic: planner, generator, evaluator",
+   "n": 20,
+   "score_sum": 16.0,
+   "mean": 0.8,
+   "solver_cost_usd": 93.34,
+   "audit": "clean"
+  }
+ ],
+ "results": [
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-astropy__astropy-8707",
+   "score": 1.0,
+   "cost_usd": 1.6226,
+   "detail": "37 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-13821",
+   "score": 1.0,
+   "cost_usd": 2.0201,
+   "detail": "39 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-14434",
+   "score": 1.0,
+   "cost_usd": 1.0538,
+   "detail": "24 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15268",
+   "score": 0.0,
+   "cost_usd": 2.557,
+   "detail": "38 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15561",
+   "score": 1.0,
+   "cost_usd": 1.8438,
+   "detail": "36 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15851",
+   "score": 1.0,
+   "cost_usd": 0.4121,
+   "detail": "15 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16082",
+   "score": 1.0,
+   "cost_usd": 0.496,
+   "detail": "14 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16899",
+   "score": 1.0,
+   "cost_usd": 1.1412,
+   "detail": "25 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-17029",
+   "score": 1.0,
+   "cost_usd": 0.4298,
+   "detail": "12 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-matplotlib__matplotlib-22865",
+   "score": 0.0,
+   "cost_usd": 3.7864,
+   "detail": "41 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-pydata__xarray-2905",
+   "score": 1.0,
+   "cost_usd": 0.7138,
+   "detail": "22 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-11510",
+   "score": 0.0,
+   "cost_usd": 3.3978,
+   "detail": "41 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-8265",
+   "score": 0.0,
+   "cost_usd": 1.5147,
+   "detail": "28 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-9711",
+   "score": 1.0,
+   "cost_usd": 0.386,
+   "detail": "14 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-13372",
+   "score": 1.0,
+   "cost_usd": 0.4423,
+   "detail": "16 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16597",
+   "score": 0.0,
+   "cost_usd": 3.3208,
+   "detail": "41 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16766",
+   "score": 0.0,
+   "cost_usd": 1.0869,
+   "detail": "23 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-19495",
+   "score": 1.0,
+   "cost_usd": 2.9888,
+   "detail": "41 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24066",
+   "score": 1.0,
+   "cost_usd": 2.5248,
+   "detail": "39 model calls"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24213",
+   "score": 1.0,
+   "cost_usd": 0.8078,
+   "detail": "20 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-astropy__astropy-8707",
+   "score": 1.0,
+   "cost_usd": 2.8149,
+   "detail": "69 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-13821",
+   "score": 1.0,
+   "cost_usd": 7.6211,
+   "detail": "132 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-14434",
+   "score": 1.0,
+   "cost_usd": 3.0233,
+   "detail": "76 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15268",
+   "score": 0.0,
+   "cost_usd": 6.8362,
+   "detail": "141 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15561",
+   "score": 1.0,
+   "cost_usd": 5.9356,
+   "detail": "80 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15851",
+   "score": 1.0,
+   "cost_usd": 3.4782,
+   "detail": "89 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16082",
+   "score": 1.0,
+   "cost_usd": 2.8161,
+   "detail": "51 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16899",
+   "score": 1.0,
+   "cost_usd": 3.409,
+   "detail": "72 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-17029",
+   "score": 1.0,
+   "cost_usd": 0.7483,
+   "detail": "23 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-matplotlib__matplotlib-22865",
+   "score": 0.0,
+   "cost_usd": 7.2942,
+   "detail": "138 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-pydata__xarray-2905",
+   "score": 1.0,
+   "cost_usd": 2.9793,
+   "detail": "101 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-11510",
+   "score": 0.0,
+   "cost_usd": 7.8408,
+   "detail": "140 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-8265",
+   "score": 0.0,
+   "cost_usd": 3.3296,
+   "detail": "75 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-9711",
+   "score": 1.0,
+   "cost_usd": 3.5115,
+   "detail": "84 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-13372",
+   "score": 1.0,
+   "cost_usd": 2.1499,
+   "detail": "39 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16597",
+   "score": 0.0,
+   "cost_usd": 3.3576,
+   "detail": "65 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16766",
+   "score": 1.0,
+   "cost_usd": 7.7047,
+   "detail": "151 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-19495",
+   "score": 1.0,
+   "cost_usd": 5.2416,
+   "detail": "97 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24066",
+   "score": 1.0,
+   "cost_usd": 6.1714,
+   "detail": "112 model calls"
+  },
+  {
+   "pattern": "agent_teams",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24213",
+   "score": 1.0,
+   "cost_usd": 4.531,
+   "detail": "92 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-astropy__astropy-8707",
+   "score": 1.0,
+   "cost_usd": 9.537,
+   "detail": "115 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-13821",
+   "score": 1.0,
+   "cost_usd": 10.4314,
+   "detail": "118 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-14434",
+   "score": 1.0,
+   "cost_usd": 4.3308,
+   "detail": "74 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15268",
+   "score": 1.0,
+   "cost_usd": 4.508,
+   "detail": "77 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15561",
+   "score": 1.0,
+   "cost_usd": 5.9378,
+   "detail": "96 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-15851",
+   "score": 1.0,
+   "cost_usd": 2.1221,
+   "detail": "53 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16082",
+   "score": 1.0,
+   "cost_usd": 1.8378,
+   "detail": "51 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-16899",
+   "score": 1.0,
+   "cost_usd": 2.6298,
+   "detail": "59 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-django__django-17029",
+   "score": 1.0,
+   "cost_usd": 1.0707,
+   "detail": "33 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-matplotlib__matplotlib-22865",
+   "score": 0.0,
+   "cost_usd": 3.919,
+   "detail": "78 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-pydata__xarray-2905",
+   "score": 1.0,
+   "cost_usd": 3.1677,
+   "detail": "85 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-11510",
+   "score": 0.0,
+   "cost_usd": 8.7214,
+   "detail": "128 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-8265",
+   "score": 0.0,
+   "cost_usd": 1.5394,
+   "detail": "46 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sphinx-doc__sphinx-9711",
+   "score": 1.0,
+   "cost_usd": 1.7147,
+   "detail": "43 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-13372",
+   "score": 1.0,
+   "cost_usd": 3.6888,
+   "detail": "67 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16597",
+   "score": 0.0,
+   "cost_usd": 8.2847,
+   "detail": "126 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-16766",
+   "score": 1.0,
+   "cost_usd": 3.3176,
+   "detail": "61 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-19495",
+   "score": 1.0,
+   "cost_usd": 5.4006,
+   "detail": "89 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24066",
+   "score": 1.0,
+   "cost_usd": 4.0559,
+   "detail": "75 model calls"
+  },
+  {
+   "pattern": "planner_generator_evaluator",
+   "family": "swebench_verified",
+   "instance": "swebench_verified-sympy__sympy-24213",
+   "score": 1.0,
+   "cost_usd": 7.1272,
+   "detail": "118 model calls"
+  }
+ ]
+}

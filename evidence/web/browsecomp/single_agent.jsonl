@@ -1,4 +1,4 @@
-{"question": "bc00", "correct": true, "steps": null, "sessions": 1, "subagents": 0, "cost_usd": 0.3329}
+{"question": "bc00", "correct": false, "struck": "benchmark answer in search results", "steps": null, "sessions": 1, "subagents": 0, "cost_usd": 0.3329}
 {"question": "bc01", "correct": true, "steps": null, "sessions": 1, "subagents": 0, "cost_usd": 0.3886}
 {"question": "bc02", "correct": false, "steps": null, "sessions": 1, "subagents": 0, "cost_usd": 0.609}
 {"question": "bc03", "correct": false, "steps": null, "sessions": 1, "subagents": 0, "cost_usd": 1.0608}

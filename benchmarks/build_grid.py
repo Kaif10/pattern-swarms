@@ -130,15 +130,18 @@ def swe_cell(cfg, cell, problems):
             preds[d["instance_id"]] = d["model_patch"]
     for iid in sorted(preds):
         d = json.load(open(os.path.join(base, iid + ".json"), encoding="utf-8"))
-        rep, folder = report(cell["pattern"], iid)
         gold, _ = report("gold", iid)
+        if norm(preds[iid]):
+            rep, folder = report(cell["pattern"], iid)
+        else:  # the official harness doesn't test an empty patch: it lists it as empty and counts it unresolved
+            rep, folder = {"resolved": False}, None
         if not rep or not gold:
             continue
         if not gold["resolved"]:
             problems.append(f"{iid}: the benchmark's own fix did not pass")
         if rep.get("infra_failure"):
             problems.append(f"{iid}: harness infrastructure failure")
-        if norm(open(os.path.join(folder, "patch.diff"), encoding="utf-8", newline="").read()) != norm(preds[iid]):
+        if folder and norm(open(os.path.join(folder, "patch.diff"), encoding="utf-8", newline="").read()) != norm(preds[iid]):
             problems.append(f"{iid}: the scored patch is not the run's patch")
         if d.get("failed_calls"):
             problems.append(f"{iid}: {d['failed_calls']} failed calls")

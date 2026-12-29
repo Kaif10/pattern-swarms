@@ -1,12 +1,12 @@
 {"question": "0ec4371851b9", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.7289}
-{"question": "291b53e665b4", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1218}
+{"question": "291b53e665b4", "correct": null, "struck": "benchmark answer in search results", "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1218}
 {"question": "2aa5dd83fbcd", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.0791}
 {"question": "2ddae3b7a208", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.2186}
 {"question": "3af8028c2a59", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.5853}
 {"question": "4dbedc5e1a02", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.2866}
 {"question": "4e615af6f034", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.2788}
 {"question": "52f7224e9c79", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.4016}
-{"question": "557e78eceec0", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1649}
+{"question": "557e78eceec0", "correct": null, "struck": "benchmark answer in search results", "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1649}
 {"question": "55f4258484c5", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.593}
 {"question": "57d9dc6935e8", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.0729}
 {"question": "6b06d186921b", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.102}
@@ -21,13 +21,13 @@
 {"question": "9baaa267c95f", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.6443}
 {"question": "9bdca8677af1", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.514}
 {"question": "9e31099fffa6", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.2883}
-{"question": "a9074997e698", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.4065}
+{"question": "a9074997e698", "correct": null, "struck": "benchmark answer in search results", "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.4065}
 {"question": "b36ef2d8f264", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.102}
 {"question": "c7afe00869f9", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1557}
-{"question": "cca4776df3c7", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.4394}
+{"question": "cca4776df3c7", "correct": null, "struck": "benchmark answer in search results", "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.4394}
 {"question": "ccec2229ced2", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.5915}
 {"question": "e2dc3a6b10b7", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1179}
 {"question": "e6bc98089608", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.1755}
 {"question": "efc0f3a47e9e", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.5561}
-{"question": "f88066d274e2", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.3525}
+{"question": "f88066d274e2", "correct": null, "struck": "benchmark answer in search results", "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.3525}
 {"question": "fb9ba3ab6a13", "correct": null, "steps": [], "sessions": 1, "subagents": null, "cost_usd": 0.0389}

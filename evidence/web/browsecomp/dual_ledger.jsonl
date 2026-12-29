@@ -1,4 +1,4 @@
-{"question": "bc00", "correct": true, "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.5488}
+{"question": "bc00", "correct": false, "struck": "benchmark answer in search results", "steps": ["WebSurfer", "satisfied"], "sessions": 6, "subagents": null, "cost_usd": 0.5488}
 {"question": "bc01", "correct": true, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 1.7598}
 {"question": "bc02", "correct": false, "steps": ["WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 1", "WebSurfer", "WebSurfer", "replan 2", "WebSurfer", "WebSurfer", "WebSurfer", "WebSurfer", "replan 3", "WebSurfer", "WebSurfer", "Coder", "replan 4"], "sessions": 39, "subagents": null, "cost_usd": 13.0128}
 {"question": "bc03", "correct": true, "steps": ["WebSurfer", "WebSurfer", "satisfied"], "sessions": 8, "subagents": null, "cost_usd": 2.7356}

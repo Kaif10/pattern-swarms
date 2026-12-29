@@ -13,6 +13,8 @@ Source: Anthropic, "Harness design for long-running application development", Pr
 (anthropic.com/engineering/harness-design-long-running-apps). See SOURCE.md for what is from the source and what is not.
 """
 CATEGORY = "swarm"
+import re
+
 from swarmbench import ARR, INT, STR, obj
 
 # Two of the source's four full-stack criteria carry over to every task family; visual design and code quality do not.
@@ -77,7 +79,7 @@ def _qa_file_text(n, grade, failed):
 def _failed_criteria(grade):
     scores = {}
     for s in grade.get("scores", []):
-        name = str(s.get("criterion", "")).strip().lower()
+        name = " ".join(re.split(r"[\s_-]+", str(s.get("criterion", "")).strip().lower()))  # "product_depth" is "product depth"
         try:
             scores[name] = int(s.get("score", 0))
         except (TypeError, ValueError):

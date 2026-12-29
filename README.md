@@ -11,23 +11,26 @@ Each row compares a design with a single agent on the same tasks, using the benc
 <!-- publish:summary -->
 | Task | Design | Team | One agent | Team's cost |
 |---|---|---|---|---|
+| Fix GitHub bugs (SWE-bench Verified) | [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 16 of 20 | 14 of 20 | 2.9× |
+| Fix GitHub bugs (SWE-bench Verified) | [agent_teams](patterns/agent_teams/README.md) | 15 of 20 | 14 of 20 | 2.8× |
 | Fix GitHub bugs (SWE-bench Verified) | [single_writer_reviewer](patterns/single_writer_reviewer/README.md) | 16 of 20 | 14 of 20 | 1.0× |
 | Fix GitHub bugs (SWE-bench Verified) | [recursive_planners](patterns/recursive_planners/README.md) | 16 of 20 | 14 of 20 | 1.8× |
 | Fix GitHub bugs (SWE-bench Verified) | [claim_board](patterns/claim_board/README.md) | 16 of 20 | 14 of 20 | 7.5× |
-| Fix GitHub bugs (SWE-bench Verified) | [planner_generator_evaluator](patterns/planner_generator_evaluator/README.md) | 15 of 20 | 14 of 20 | 1.3× |
-| Fix GitHub bugs (SWE-bench Verified) | [agent_teams](patterns/agent_teams/README.md) | 14 of 20 | 14 of 20 | 1.1× |
 | Science questions (GPQA Diamond) | [tournament_evolution](patterns/tournament_evolution/README.md) | 18 of 20 | 14 of 20 | 62× |
-| Hard web search (BrowseComp) | [dual_ledger](patterns/dual_ledger/README.md) | 11 of 20 | 7 of 20 | 9.7× |
-| Hard web search (BrowseComp) | [swarm_handoff](patterns/swarm_handoff/README.md) | 19 of 50 | 15 of 50 | 1.4× |
-| Hard web search (BrowseComp) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 17 of 50 | 15 of 50 | 3.3× |
-| Web research (AssistantBench) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.46 | 0.33 | 2.1× |
-| Web research (AssistantBench) | [dual_ledger](patterns/dual_ledger/README.md) | 0.41 | 0.33 | 4.5× |
-| Web research (AssistantBench) | [swarm_handoff](patterns/swarm_handoff/README.md) | 0.37 | 0.33 | 1.8× |
+| Hard web search (BrowseComp) | [dual_ledger](patterns/dual_ledger/README.md) | 10 of 20 | 6 of 20 | 9.7× |
+| Hard web search (BrowseComp) | [swarm_handoff](patterns/swarm_handoff/README.md) | 18 of 50 | 14 of 50 | 1.4× |
+| Web research (AssistantBench) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 0.40 | 0.38 | 2.0× |
+| Web research (AssistantBench) | [dual_ledger](patterns/dual_ledger/README.md) | 0.37 | 0.32 | 4.5× |
+| Web research (AssistantBench) | [swarm_handoff](patterns/swarm_handoff/README.md) | 0.33 | 0.32 | 1.8× |
 | Customer service (τ-bench retail) | [orchestrator_workers](patterns/orchestrator_workers/README.md) | 18 of 20 | 18 of 20 | 1.3× |
 | Customer service (τ-bench retail) | [swarm_handoff](patterns/swarm_handoff/README.md) | 14 of 20 | 18 of 20 | 1.2× |
 <!-- /publish -->
 
-**Four rows are invalid and being rerun:** planner_generator_evaluator, agent_teams, and both web rows of orchestrator_workers. [What went wrong](docs/RESULTS.md#invalid-and-being-rerun-found-2026-12-28).
+**Read these with care:**
+- **Short tasks.** Several of these designs were built for projects that take days. We tested them on single bugs and questions. [How our setup differs from the labs'](docs/HARNESSES.md).
+- **tournament_evolution** has a [fault in our build](docs/RESULTS.md#gpqa-diamond-googles-ai-co-scientist-2026-12-23), and it's 18 against 15 once correct answers in the wrong format count.
+- **orchestrator_workers on BrowseComp** is left out: our setup gave the two sides [unequal search instructions](docs/RESULTS.md#browsecomp-anthropics-research-system-inconclusive).
+- **Some runs were redone** after we found faults in our own setup. [What and why](docs/RESULTS.md#what-was-rerun-and-why-28-29-december-2026).
 
 AssistantBench is scored from 0 to 1, with every answer put in the same format first. Small samples, one run per task. [Check the claims against the agents' logs](evidence/README.md) · [Why the results came out this way](docs/RESULTS.md#why-the-results-came-out-this-way) · [Full results, statistics and limitations](docs/RESULTS.md).
 
@@ -87,6 +90,7 @@ uv run swarmbench run --llm claude-code --patterns agent_teams --tasks bug_hunt
 ## Read more
 
 - [Results](docs/RESULTS.md): setup, statistics, costs, limitations
+- [Labs' setups against ours](docs/HARNESSES.md): what differs for each design, and commands to run it yourself
 - [Guide](docs/GUIDE.md): how the designs relate, how the harness works, all run options, adding your own
 - [Architectures](docs/ARCHITECTURES.md): how the nine were chosen, and what was left out
 - [Design rules](docs/DESIGN.md) and [threat model](docs/SECURITY.md): how the comparisons are kept fair

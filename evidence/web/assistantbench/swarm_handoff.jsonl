@@ -1,5 +1,5 @@
 {"question": "0ec4371851b9", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.9421}
-{"question": "291b53e665b4", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.534}
+{"question": "291b53e665b4", "correct": null, "struck": "benchmark answer in search results", "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.534}
 {"question": "2aa5dd83fbcd", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.7329}
 {"question": "2ddae3b7a208", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.1735}
 {"question": "3af8028c2a59", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.4149}
@@ -22,12 +22,12 @@
 {"question": "9bdca8677af1", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.856}
 {"question": "9e31099fffa6", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.6434}
 {"question": "a9074997e698", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.7973}
-{"question": "b36ef2d8f264", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.562}
+{"question": "b36ef2d8f264", "correct": null, "struck": "benchmark answer in search results", "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.562}
 {"question": "c7afe00869f9", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.1932}
 {"question": "cca4776df3c7", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.2481}
 {"question": "ccec2229ced2", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.8388}
 {"question": "e2dc3a6b10b7", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.2079}
-{"question": "e6bc98089608", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.3359}
+{"question": "e6bc98089608", "correct": null, "struck": "benchmark answer in search results", "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.3359}
 {"question": "efc0f3a47e9e", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.9047}
-{"question": "f88066d274e2", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.4431}
+{"question": "f88066d274e2", "correct": null, "struck": "benchmark answer in search results", "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.4431}
 {"question": "fb9ba3ab6a13", "correct": null, "steps": ["Research agent replied"], "sessions": 1, "subagents": null, "cost_usd": 0.0607}

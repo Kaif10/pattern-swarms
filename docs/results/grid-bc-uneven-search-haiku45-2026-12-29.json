@@ -1,0 +1,731 @@
+{
+ "run": "Rerun of 29 Dec 2026: Haiku 4.5 (claude-haiku-4-5-20251001) for every agent; BrowseComp judge Sonnet 4.6",
+ "summary": [
+  {
+   "benchmark": "browsecomp",
+   "pattern": "single_agent",
+   "config": "",
+   "n": 50,
+   "score_sum": 21.0,
+   "mean": 0.42,
+   "solver_cost_usd": 38.65,
+   "audit": "clean"
+  },
+  {
+   "benchmark": "browsecomp",
+   "pattern": "orchestrator_workers",
+   "config": "",
+   "n": 50,
+   "score_sum": 14.0,
+   "mean": 0.28,
+   "solver_cost_usd": 198.69,
+   "audit": "clean"
+  }
+ ],
+ "results": [
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc00",
+   "score": 0.0,
+   "cost_usd": 0.374,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc01",
+   "score": 1.0,
+   "cost_usd": 0.9069
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc02",
+   "score": 0.0,
+   "cost_usd": 1.0143
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc03",
+   "score": 0.0,
+   "cost_usd": 0.8788
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc04",
+   "score": 1.0,
+   "cost_usd": 0.5924
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc05",
+   "score": 1.0,
+   "cost_usd": 0.5219
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc06",
+   "score": 1.0,
+   "cost_usd": 0.2771
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc07",
+   "score": 0.0,
+   "cost_usd": 1.4986
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc08",
+   "score": 1.0,
+   "cost_usd": 0.4765
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc09",
+   "score": 0.0,
+   "cost_usd": 1.673
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc10",
+   "score": 0.0,
+   "cost_usd": 0.2967
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc11",
+   "score": 1.0,
+   "cost_usd": 0.1192
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc12",
+   "score": 1.0,
+   "cost_usd": 0.4558
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc13",
+   "score": 0.0,
+   "cost_usd": 0.8502
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc14",
+   "score": 0.0,
+   "cost_usd": 1.0179
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc15",
+   "score": 0.0,
+   "cost_usd": 0.8661
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc16",
+   "score": 0.0,
+   "cost_usd": 1.2644
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc17",
+   "score": 1.0,
+   "cost_usd": 0.1533
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc18",
+   "score": 0.0,
+   "cost_usd": 1.1705
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc19",
+   "score": 0.0,
+   "cost_usd": 0.7197
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc20",
+   "score": 0.0,
+   "cost_usd": 0.3907
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc21",
+   "score": 0.0,
+   "cost_usd": 0.6593
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc22",
+   "score": 1.0,
+   "cost_usd": 0.3891
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc23",
+   "score": 0.0,
+   "cost_usd": 1.3388
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc24",
+   "score": 0.0,
+   "cost_usd": 1.3741
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc25",
+   "score": 1.0,
+   "cost_usd": 1.0104
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc26",
+   "score": 1.0,
+   "cost_usd": 0.1378
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc27",
+   "score": 1.0,
+   "cost_usd": 1.3261
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc28",
+   "score": 1.0,
+   "cost_usd": 0.3338
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc29",
+   "score": 0.0,
+   "cost_usd": 1.6981
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc30",
+   "score": 1.0,
+   "cost_usd": 1.1395
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc31",
+   "score": 1.0,
+   "cost_usd": 1.3985
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc32",
+   "score": 0.0,
+   "cost_usd": 0.3072
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc33",
+   "score": 1.0,
+   "cost_usd": 0.587
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc34",
+   "score": 0.0,
+   "cost_usd": 0.238
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc35",
+   "score": 0.0,
+   "cost_usd": 0.5307
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc36",
+   "score": 0.0,
+   "cost_usd": 1.2074
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc37",
+   "score": 1.0,
+   "cost_usd": 0.6699
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc38",
+   "score": 0.0,
+   "cost_usd": 0.5611
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc39",
+   "score": 0.0,
+   "cost_usd": 1.2
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc40",
+   "score": 1.0,
+   "cost_usd": 0.3534
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc41",
+   "score": 0.0,
+   "cost_usd": 1.0798
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc42",
+   "score": 0.0,
+   "cost_usd": 0.7403
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc43",
+   "score": 0.0,
+   "cost_usd": 0.6794
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc44",
+   "score": 0.0,
+   "cost_usd": 1.2884
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc45",
+   "score": 1.0,
+   "cost_usd": 0.7358
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc46",
+   "score": 1.0,
+   "cost_usd": 0.1191
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc47",
+   "score": 0.0,
+   "cost_usd": 1.3074
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc48",
+   "score": 0.0,
+   "cost_usd": 0.4334
+  },
+  {
+   "pattern": "single_agent",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc49",
+   "score": 1.0,
+   "cost_usd": 0.289
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc00",
+   "score": 0.0,
+   "cost_usd": 1.5741,
+   "original_score": 1.0,
+   "contaminated": "a paper that reprints this benchmark question with its answer (arXiv 2510.18939) appeared in the search results"
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc01",
+   "score": 0.0,
+   "cost_usd": 3.2828
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc02",
+   "score": 0.0,
+   "cost_usd": 0.4604
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc03",
+   "score": 1.0,
+   "cost_usd": 1.6503
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc04",
+   "score": 1.0,
+   "cost_usd": 2.0543
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc05",
+   "score": 0.0,
+   "cost_usd": 2.9347
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc06",
+   "score": 0.0,
+   "cost_usd": 2.5275
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc07",
+   "score": 0.0,
+   "cost_usd": 9.0415
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc08",
+   "score": 1.0,
+   "cost_usd": 0.8855
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc09",
+   "score": 0.0,
+   "cost_usd": 10.9816
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc10",
+   "score": 0.0,
+   "cost_usd": 0.7016
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc11",
+   "score": 1.0,
+   "cost_usd": 2.2654
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc12",
+   "score": 0.0,
+   "cost_usd": 1.5255
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc13",
+   "score": 0.0,
+   "cost_usd": 3.4481
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc14",
+   "score": 0.0,
+   "cost_usd": 0.7729
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc15",
+   "score": 0.0,
+   "cost_usd": 4.8207
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc16",
+   "score": 1.0,
+   "cost_usd": 4.5795
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc17",
+   "score": 0.0,
+   "cost_usd": 1.1061
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc18",
+   "score": 0.0,
+   "cost_usd": 8.3518
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc19",
+   "score": 0.0,
+   "cost_usd": 3.0266
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc20",
+   "score": 0.0,
+   "cost_usd": 1.496
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc21",
+   "score": 0.0,
+   "cost_usd": 10.8138
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc22",
+   "score": 0.0,
+   "cost_usd": 5.6063
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc23",
+   "score": 0.0,
+   "cost_usd": 2.198
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc24",
+   "score": 0.0,
+   "cost_usd": 11.6072
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc25",
+   "score": 1.0,
+   "cost_usd": 7.6991
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc26",
+   "score": 0.0,
+   "cost_usd": 1.3568
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc27",
+   "score": 1.0,
+   "cost_usd": 7.2435
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc28",
+   "score": 1.0,
+   "cost_usd": 1.3738
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc29",
+   "score": 0.0,
+   "cost_usd": 7.4229
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc30",
+   "score": 0.0,
+   "cost_usd": 4.8663
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc31",
+   "score": 1.0,
+   "cost_usd": 3.145
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc32",
+   "score": 0.0,
+   "cost_usd": 2.4291
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc33",
+   "score": 0.0,
+   "cost_usd": 2.9134
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc34",
+   "score": 0.0,
+   "cost_usd": 1.2207
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc35",
+   "score": 0.0,
+   "cost_usd": 1.1601
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc36",
+   "score": 0.0,
+   "cost_usd": 13.5565
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc37",
+   "score": 1.0,
+   "cost_usd": 3.918
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc38",
+   "score": 0.0,
+   "cost_usd": 0.6202
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc39",
+   "score": 0.0,
+   "cost_usd": 9.5391
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc40",
+   "score": 1.0,
+   "cost_usd": 0.8648
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc41",
+   "score": 0.0,
+   "cost_usd": 7.4721
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc42",
+   "score": 0.0,
+   "cost_usd": 7.0926
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc43",
+   "score": 0.0,
+   "cost_usd": 1.547
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc44",
+   "score": 0.0,
+   "cost_usd": 1.8037
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc45",
+   "score": 1.0,
+   "cost_usd": 2.3499
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc46",
+   "score": 1.0,
+   "cost_usd": 0.3107
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc47",
+   "score": 0.0,
+   "cost_usd": 9.2619
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc48",
+   "score": 0.0,
+   "cost_usd": 0.6885
+  },
+  {
+   "pattern": "orchestrator_workers",
+   "family": "browsecomp",
+   "instance": "browsecomp-bc49",
+   "score": 1.0,
+   "cost_usd": 1.1247
+  }
+ ]
+}
