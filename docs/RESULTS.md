@@ -114,6 +114,8 @@ Read from the run logs after scoring. The logs are in [`evidence/`](../evidence/
 
 **Not used as evidence.** 16 of the 105 subagents were Claude Code's own helpers, without Anthropic's subagent prompt, and the subagents got weaker search advice than the lead ([details](#browsecomp-anthropics-research-system-inconclusive)). It was not rerun. The numbers are kept for the record.
 
+**The fault is in the team's runs, not the single agent's.** The single Sonnet 4.6 agent had no subagents, so neither problem applies to it, and its 17/20 can still be read as one agent's score on these 20 questions. It is the comparison with the team that isn't used.
+
 ### Setup
 
 - **Question:** Anthropic's research system used a stronger lead than its subagents: "a multi-agent system with Claude Opus 4 as the lead agent and Claude Sonnet 4 subagents outperformed single-agent Claude Opus 4 by 90.2% on our internal research eval" ([SOURCE.md](../patterns/orchestrator_workers/SOURCE.md)). The main grid gives every agent Haiku 4.5. This run copies the published shape, a stronger lead with weaker subagents, and compares it, as Anthropic did, with a single agent on the lead's model.
@@ -132,7 +134,7 @@ One of the design's answers (bc00) is struck because a paper that reprints the q
 
 ### What it shows
 
-- **A stronger model mattered far more than the architecture:** with Haiku for every agent, the single agent got 6 of these 20 questions right; with Sonnet it got 17.
+- **A stronger model mattered far more than the architecture:** on Haiku, the single agent got 6 of these 20 questions right (8 in the later [rerun](#browsecomp-anthropics-research-system-inconclusive)); on Sonnet it got 17. The Sonnet agent cost $80.40 in total, less than Magentic-One's $109.83 on Haiku for 10 right.
 - **Not a reproduction of Anthropic's 90.2%.** Their figure is on an internal eval with Opus 4 and Sonnet 4; this is 20 BrowseComp questions with Sonnet 4.6 and Haiku 4.5. A likely factor: the subagents here are a weaker model doing the actual searching, and on BrowseComp the searching is most of the work.
 - Contamination scan: no answer-key access in any of the 267 sessions; one page reprinting a question, struck as above.
 - Raw data: [grid-bc-modelmix-2026-12-23.json](results/grid-bc-modelmix-2026-12-23.json).
